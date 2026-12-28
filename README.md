@@ -52,9 +52,9 @@ Official companion repository for **[1World-Dashboard](https://github.com/1World
 
 ---
 
-## Want to Build Your Own Theme Pack?
+## Want to Build Your Own Personal or Public Theme Pack?
 
-Read the complete **[Theme Creator Guide](THEME-CREATOR-GUIDE.md)**!
+You don't need to be a mod publisher or know a single line of C++ — whether you want to craft a **one-of-a-kind custom cockpit exclusively for your own personal playthrough** (your real-life car's cluster, custom PNG art, or a signature theme for just one car in `My Garage`) or release a full theme pack for the community, read the complete **[Theme Creator Guide](THEME-CREATOR-GUIDE.md)**!
 
 You can build a full custom theme pack using:
 - **Custom transparent PNG artwork** (created in Photoshop, Figma, GIMP, Aseprite, etc.) for dial faces, rotating needles, or sliding clip-bars — with automatic `20%–100%` in-game opacity scaling and **zero file locking** while editing live!
