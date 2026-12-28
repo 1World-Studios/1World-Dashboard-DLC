@@ -1,104 +1,459 @@
 # 1World-Dashboard Theme Creator Guide (`apiVersion: 1`)
 
-Everything you need to design, test, and distribute external **Theme DLC Packs** for **1World-Dashboard `v3.0.0+`** — using transparent PNG art, pure JSON vector primitives, or a hybrid of both.
+Welcome! This guide walks you through creating your own external **Theme DLC Packs** for **1World-Dashboard `v3.0.0+`** — whether you want to design a one-of-a-kind cockpit just for your personal playthrough or publish full multi-vehicle theme packs for other players.
+
+**You do not need to know how to program.** If you can edit a text file (Notepad, Notepad++, or VS Code) and optionally draw transparent PNG images in Photoshop, GIMP, Paint.NET, or Figma, you already have everything you need.
 
 ---
 
-## 1. Pack Folder Layout
+## Table of Contents
 
-Every Theme DLC Pack lives inside its own subfolder under `plugins\1World-Dashboard-Themes\`:
+- [How 1World-Dashboard Themes Actually Work](#how-1world-dashboard-themes-actually-work)
+- [Part 1: Hands-On Beginner Tutorial (Build Your First Theme Step-by-Step)](#part-1-hands-on-beginner-tutorial-build-your-first-theme-step-by-step)
+  - [Step 1: Set Up Your Practice Pack Folder](#step-1-set-up-your-practice-pack-folder)
+  - [Step 2: Create `pack.json` (Your Pack's ID Card)](#step-2-create-packjson-your-packs-id-card)
+  - [Step 3: Create `my_brass.json` With a Color Palette & Background PNG](#step-3-create-my_brassjson-with-a-color-palette--background-png)
+  - [Step 4: Load It Live In-Game (Hot-Reload Workflow)](#step-4-load-it-live-in-game-hot-reload-workflow)
+  - [Step 5: Bring the Speedometer to Life (Arc, Ticks, Text, Needle & Fuel Bar)](#step-5-bring-the-speedometer-to-life-arc-ticks-text-needle--fuel-bar)
+  - [Step 6: Add a Digital Speedometer & Compare With the Finished Starter Pack](#step-6-add-a-digital-speedometer--compare-with-the-finished-starter-pack)
+- [Part 2: Practical Design Recipes & Art Tips](#part-2-practical-design-recipes--art-tips)
+  - [Recipe A: Show or Hide Layers Automatically (`showIf` / `hideIf`)](#recipe-a-show-or-hide-layers-automatically-showif--hideif)
+  - [Recipe B: Two-Way Center-Zero Bars (EV Regen/Power & Road Grade)](#recipe-b-two-way-center-zero-bars-ev-regenpower--road-grade)
+  - [Recipe C: Automatic Shared Widgets (Zero Copy-Paste Across Vehicle Types)](#recipe-c-automatic-shared-widgets-zero-copy-paste-across-vehicle-types)
+  - [Recipe D: PNG Artwork Checklist (Photoshop / GIMP / Figma)](#recipe-d-png-artwork-checklist-photoshop--gimp--figma)
+- [Part 3: Troubleshooting & Common Mistakes](#part-3-troubleshooting--common-mistakes)
+- [Part 4: Complete Creator Reference (Cheat Sheet)](#part-4-complete-creator-reference-cheat-sheet)
+  - [4.1 Pack Manifest (`pack.json`) & Rules](#41-pack-manifest-packjson--rules)
+  - [4.2 Widget Keys & Recommended Canvas Sizes](#42-widget-keys--recommended-canvas-sizes)
+  - [4.3 The 18 Layer Primitives](#43-the-18-layer-primitives)
+  - [4.4 Live Telemetry Bindings (`bind`)](#44-live-telemetry-bindings-bind)
+  - [4.5 Text `{tokens}` & Boolean Conditions (`showIf` / `hideIf`)](#45-text-tokens--boolean-conditions-showif--hideif)
+  - [4.6 Built-In Icons & Domain Graphics](#46-built-in-icons--domain-graphics)
+
+---
+
+## How 1World-Dashboard Themes Actually Work
+
+Before touching a single file, there are only **4 simple concepts** to know:
+
+### 1. Every Widget Is a Small Transparent Canvas With Stacked Layers
+Think of each widget (like a speedometer or GPS bar) like a Photoshop document — for example, `320` pixels wide by `300` pixels tall:
+- `(0, 0)` is the **top-left corner**.
+- **`x`** moves **right** (from `0` to `320`).
+- **`y`** moves **down** (from `0` to `300`).
+- Layers draw **from top to bottom in your JSON list** — meaning the **first** layer is at the back (dial background) and the **last** layer is on top (needle, glare, or foreground text).
+
+### 2. How Dial Angles Work (`startDeg` & `sweepDeg`)
+Angles run **clockwise**, starting with `0°` pointing straight **Right (3 o'clock)**:
+
+```text
+                270° (12 o'clock / Top)
+                       |
+   180° (9 o'clock) ---+--- 0° (3 o'clock / Right)
+                       |
+                 90° (6 o'clock / Bottom)
+```
+
+So a classic car speedometer that starts at the bottom-left (`7:30`), sweeps up over the top, and ends at the bottom-right (`4:30`) uses:
+- `"startDeg": 135` *(bottom-left)*
+- `"sweepDeg": 270` *(sweeps 270° clockwise to `405°`, which is `45°` / bottom-right)*
+
+### 3. Partial Packs Are 100% Supported
+You **never** have to build all 90 widgets across all 8 vehicle types just to make a theme! If you only want to design a custom **Land Analog Speedometer** (`land_w0_analog`) and **Land Digital Speedometer** (`land_w0_digital`), define just those two. Every widget you leave out automatically uses your `fallbackTheme` (any of the 15 built-in Core themes).
+
+### 4. JSON Comments & Trailing Commas Are Allowed
+Standard JSON is picky, so `1World-Dashboard` relaxes the two most annoying rules: you can write `// notes to yourself` or `/* block comments */`, and leaving a trailing comma on the last item won't break your file.
+
+---
+
+## Part 1: Hands-On Beginner Tutorial (Build Your First Theme Step-by-Step)
+
+In this walkthrough, you are going to build your own working version of our **`Luxury Brass`** theme from scratch using the sample PNG images already included in this repository (`1World-Dashboard-Themes\StarterPack\assets\`).
+
+By the end, you will have a live, working theme in-game — and you can open the finished `StarterPack\themes\luxury_brass.json` side-by-side to compare your work!
+
+### Step 1: Set Up Your Practice Pack Folder
+
+Navigate to your game's `plugins\1World-Dashboard-Themes\` folder (create `1World-Dashboard-Themes` inside `plugins\` if it doesn't exist yet) and create a brand-new folder called **`MyFirstPack`** with two subfolders: `themes` and `assets`.
+
+Copy 4 sample PNG files from this repo's `1World-Dashboard-Themes\StarterPack\assets\` into your new `MyFirstPack\assets\` folder so your folder looks like this:
 
 ```text
 plugins\
   1World-Dashboard.asi
   1World-Dashboard-Themes\
-    MyCustomPack\
-      pack.json                  <-- Required pack manifest
+    MyFirstPack\
+      pack.json                      <-- We will create this in Step 2
       themes\
-        retro_neon.json          <-- One JSON file per theme (recommended)
-        vintage_wood.json
+        my_brass.json                <-- We will create this in Step 3
       assets\
-        dial_face.png            <-- Optional transparent 32-bit PNG sprites
-        needle.png
+        brass_dial_face.png          <-- Copied from StarterPack\assets\
+        brass_needle.png             <-- Copied from StarterPack\assets\
+        brass_fuel_bar.png           <-- Copied from StarterPack\assets\
+        brass_wide_plaque.png        <-- Copied from StarterPack\assets\
 ```
 
-> [!IMPORTANT]
-> **Security & Portability Rules:**
-> - All asset and theme paths MUST be relative to your pack folder (e.g. `"assets/dial_face.png"`). Absolute paths, drive letters (`C:`), and parent traversal (`..`) are rejected automatically.
-> - Pack and theme `id` values may contain only lowercase letters `a-z`, digits `0-9`, underscores `_`, and hyphens `-` (max 48 characters). `"core"` is reserved for built-in themes.
-> - Both `// line comments` and `/* block comments */` (plus trailing commas) are supported in all JSON files!
+> [!TIP]
+> Keep `StarterPack` installed next to `MyFirstPack` if you want! Both packs will show up separately in the in-game Theme Pack selector so you can flip back and forth to compare yours with the finished version.
 
 ---
 
-## 2. Manifest Format (`pack.json`)
+### Step 2: Create `pack.json` (Your Pack's ID Card)
+
+Inside `MyFirstPack\`, create a new text file named **`pack.json`** (make sure Windows doesn't name it `pack.json.txt`!) and paste this in:
 
 ```json
 {
   "apiVersion": 1,
-  "id": "my_custom_pack",
-  "name": "My Custom Pack",
+  "id": "my_first_pack",
+  "name": "My First Pack",
   "author": "YourName",
   "version": "1.0.0",
-  "fallbackTheme": "Default",
+  "fallbackTheme": "BauhausGT",
   "themes": [
-    "themes/retro_neon.json",
-    "themes/vintage_wood.json"
+    "themes/my_brass.json"
   ]
 }
 ```
 
-| Field | Required | Description |
-| :--- | :---: | :--- |
-| `apiVersion` | Yes | Must be `1`. |
-| `id` | Yes | Unique pack identifier (used in saved `.ini` keys as `"pack_id:theme_id"`). Never change this after release or players' saved layouts will reset to Core. |
-| `name` | Yes | Display name shown in the `Theme Pack` menu and `[P] PACK` editor chip (trimmed to 26 chars). |
-| `author` | No | Pack creator name. |
-| `version` | No | Pack version string (e.g. `"1.0.0"`). |
-| `fallbackTheme` | No | Built-in Core theme used for any widget or domain your pack chooses not to define (`Default`, `Coastline`, `StreetScene`, `BauhausGT`, `Phosphor84`, `Autobahn`, `Corsa`, `Cyber86`, `NordicGlass`, `Rustbelt`, `RetroChrome`, `ApexF1`, `Outback`, `TacticalMIL`, `Tokyo88`). |
-| `themes` | Yes | Array of relative `.json` file paths (or inline theme objects). |
+**What each line does:**
+- `"apiVersion": 1` — Tells `1World-Dashboard` which DLC format version this pack uses (always `1`).
+- `"id": "my_first_pack"` — Your pack's permanent internal ID (lowercase letters, numbers, `_`, or `-` only). Saved player layouts remember themes using `"pack_id:theme_id"`, so once you share a pack publicly, never change its `id`.
+- `"name": "My First Pack"` — The friendly name displayed inside the in-game Quick Menu and `[P] PACK` editor chip.
+- `"fallbackTheme": "BauhausGT"` — Any widget or vehicle type you haven't built yet will seamlessly draw using this built-in Core theme instead of appearing blank.
+- `"themes"` — The list of theme JSON files inside your pack. One pack can hold as many themes as you like!
 
 ---
 
-## 3. Theme File Structure (`themes/*.json`)
+### Step 3: Create `my_brass.json` With a Color Palette & Background PNG
+
+Inside `MyFirstPack\themes\`, create **`my_brass.json`**. Let's start small — just a **color palette** and **one single background image layer** for the Land Analog Speedometer (`land_w0_analog`):
 
 ```json
 {
-  "id": "retro_neon",
-  "name": "Retro Neon",
-  "swatch": "#5AE8FF",
-  "fallbackTheme": "Coastline",
+  "id": "my_brass",
+  "name": "My Brass Practice",
+  "swatch": "#E2B962",
+  "fallbackTheme": "BauhausGT",
+
+  // Reusable colors — reference any of these below using a "$" sign (like "$brass")
   "palette": {
-    "cyan": "#5AE8FF",
-    "bgTop": "#EC0C1628",
-    "bgBot": "#F4060B16"
+    "brass": "#E2B962",
+    "brassDim": "#947438",
+    "ivory": "#FFF3D8",
+    "track": "#C8241A12",
+    "crimson": "#E04434",
+    "emerald": "#52D89A",
+    "amber": "#F2B642"
   },
+
   "widgets": {
     "land_w0_analog": {
       "width": 320,
       "height": 300,
       "circularAnalog": true,
-      "layers": [ ... ]
+      "layers": [
+        // Layer 1: Dial background PNG
+        {
+          "type": "image",
+          "src": "assets/brass_dial_face.png",
+          "x": 0, "y": 0, "w": 320, "h": 300,
+          "scaleOpacity": true
+        }
+      ]
     }
   }
 }
 ```
 
-- **`swatch`:** Accent dot color displayed next to your theme name in the Quick Menu & Layout Editor.
-- **`fallbackTheme`:** Optional per-theme override of the pack's `fallbackTheme`. **Partial packs are 100% supported!** If you only want to skin Land Speedo + GPS Nav Bar, leave Sea/Air/Heli/Train omitted and `1World-Dashboard` seamlessly renders your `fallbackTheme` for those widgets.
-- **`palette`:** Reusable named colors referenced anywhere in layers with a `$` prefix (e.g. `"$cyan"`).
-- **Color Formats:**
-  - `"#RRGGBB"` (opaque)
-  - `"#AARRGGBB"` (with alpha — e.g. `"#E8141822"`)
-  - `[R, G, B]` or `[A, R, G, B]` integer arrays (`0–255`)
-  - `"$paletteKey"` referencing your theme's `palette` dictionary
+**Three key details to notice right here:**
+1. **Color Codes (`#RRGGBB` vs `#AARRGGBB`):** A 6-digit hex code like `"#E2B962"` is 100% solid. An 8-digit hex code like `"#C8241A12"` adds transparency in the **first two digits** (`00` = invisible, `80` = 50%, `C8` = ~78%, `FF` = solid).
+2. **`"circularAnalog": true`:** Tells the Layout Editor that this widget is a round dial so it stays a true circle instead of stretching into an oval when snapping to the grid.
+3. **`"scaleOpacity": true`:** Very important! When a player lowers their HUD Opacity slider down to `25%`, any layer with `"scaleOpacity": true` fades into sleek translucent glass. Later, we will set `"scaleOpacity": false` on needles, text, and lit bars so they stay bright and readable even at `25%`!
 
 ---
 
-## 4. Widget Keys & Recommended Canvas Sizes
+### Step 4: Load It Live In-Game (Hot-Reload Workflow)
+
+Let's verify your pack loads before adding more layers:
+1. Launch the game and press **`PageDown`** to open the Quick Menu.
+2. Go to **`Display`** and turn **`Preview on Foot: On`** (this lets you see and edit your Land dashboard even while standing still, with live animated demo telemetry!).
+3. Go to **`Profiles`**:
+   - Set **`Set All Theme Pack`** (or **`Module Theme Pack`**) to **`My First Pack`**.
+   - Make sure Style is set to **`Analog`**.
+4. You should now see the bare **brass dial face PNG** floating in the bottom-right corner — and every other widget (`Dash Warnings`, `GPS Nav`, etc.) smoothly falls back to `BauhausGT`!
+
+**Now here is the best part:** Leave the game running! From now on, whenever you edit and save `my_brass.json`, simply open **`PageDown -> System -> Reload Theme Packs`** and your changes appear in under a second with zero game restarts.
+
+*(If your pack didn't show up, jump briefly to [Part 3: Troubleshooting](#part-3-troubleshooting--common-mistakes) to check `1World-Dashboard.log` for typos!)*
+
+---
+
+### Step 5: Bring the Speedometer to Life (Arc, Ticks, Text, Needle & Fuel Bar)
+
+Now let's build the rest of `land_w0_analog` layer-by-layer inside the `"layers": [ ... ]` array. Notice how each new object is stacked **after** the previous one (separated by a comma):
+
+#### A. Add the Sweeping RPM Arc & Auto-Scaling Speed Ticks
+Inside `brass_dial_face.png`, the circular dial center sits at **`cx: 160, cy: 126`**. Let's draw a live RPM ring at radius `95` and speed ticks right inside it at radius `87`:
+
+```json
+        // Layer 2: Live RPM arc (turns amber above 78% RPM, crimson above 90% redline!)
+        {
+          "type": "arc",
+          "cx": 160, "cy": 126, "r": 95,
+          "startDeg": 135, "sweepDeg": 270,
+          "thickness": 5.5,
+          "bind": "rpmFrac",
+          "color": "$brass",
+          "warnAbove": 0.78, "warnCol": "$amber",
+          "alertAbove": 0.90, "alertCol": "$crimson",
+          "trackCol": "#55382818"
+        },
+
+        // Layer 3: Auto-scaling speed ticks & numbers around the dial
+        {
+          "type": "ticks",
+          "cx": 160, "cy": 126, "r": 87,
+          "startDeg": 135, "sweepDeg": 270,
+          "majorSteps": 8, "minorSteps": 2,
+          "minVal": 0, "maxVal": "autoSpeed",
+          "thickness": 1.6, "fontSize": 10.0,
+          "color": "$ivory", "color2": "$brassDim", "color3": "$crimson",
+          "drawLabels": true
+        },
+```
+
+**Why `"maxVal": "autoSpeed"` is magic:** Instead of hardcoding `240` or `300`, `"autoSpeed"` automatically fits the dial numbers to whatever vehicle you enter (`160` on a truck, `360` on a supercar, `1000` on a jet) and even grows on the fly if you outrun the scale!
+
+#### B. Add the Recessed Speed Box & Live Text Readouts
+Next, let's place a dark recessed plate beneath the center hub (`y: 158`) and draw live `{speed}`, `{speedUnit}`, `{gear}`, and `{rpm}` text on top of it:
+
+```json
+        // Layer 4: Dark recessed box behind the digital speed readout
+        {
+          "type": "roundedRect",
+          "x": 124, "y": 158, "w": 72, "h": 27, "cornerR": 5,
+          "bgTop": "#E018120C", "bgBot": "#F00C0906",
+          "borderW": 1.1, "borderCol": "$brassDim",
+          "scaleOpacity": true
+        },
+
+        // Layers 5-7: Live speed, unit/gear, and RPM text (tokens inside { } update automatically!)
+        { "type": "text", "x": 160, "y": 171, "text": "{speed}", "font": "Bahnschrift", "fontSize": 21, "bold": true, "color": "$ivory", "shadow": true },
+        { "type": "text", "x": 160, "y": 195, "text": "{speedUnit}  •  G{gear}", "font": "Segoe UI", "fontSize": 10, "bold": true, "color": "$brass" },
+        { "type": "text", "x": 160, "y": 84,  "text": "{rpm} RPM", "font": "Segoe UI", "fontSize": 10, "bold": true, "color": "$brassDim" },
+```
+
+*(Note: `"text"` centers on `(x, y)` by default! Add `"align": "left"` or `"align": "right"` whenever you want left- or right-aligned labels.)*
+
+#### C. Add the Live Rotating PNG Needle
+Because the needle should sweep **over** the ticks and RPM arc, we add it **after** them in the list:
+
+```json
+        // Layer 8: Rotating PNG needle anchored at dial center (160, 126)
+        {
+          "type": "image",
+          "src": "assets/brass_needle.png",
+          "x": 0, "y": 0, "w": 320, "h": 300,
+          "pivotX": 160, "pivotY": 126,
+          "startDeg": 135, "sweepDeg": 270,
+          "bind": "speedFrac",
+          "scaleOpacity": false
+        },
+```
+
+- **`pivotX` & `pivotY`** tell the engine the exact center point to spin the image around (`160, 126` — matching our dial center!).
+- **`bind: "speedFrac"`** maps your vehicle's live speed (`0.0` stopped -> `1.0` dial max) smoothly across `startDeg` (`135°`) through `sweepDeg` (`270°`).
+- **`scaleOpacity: false`** keeps the needle bright and visible even when the player turns HUD opacity down to `25%`.
+
+#### D. Add the Clipped PNG Fuel Bar Along the Bottom Pedestal
+Our `brass_dial_face.png` has a neat lower pedestal strip centered at `y: 270`. Let's fill it with a `"FUEL"` label, a dark track well, the **`brass_fuel_bar.png`** clipped dynamically from left to right as fuel drains, and a `{fuelPct}` readout that turns amber below `25%` and crimson below `12%`:
+
+```json
+        // Layers 9-12: Bottom fuel pedestal (label + track + clipped PNG bar + reactive percentage)
+        { "type": "text", "x": 50, "y": 270, "align": "left", "text": "FUEL", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$brass" },
+        { "type": "roundedRect", "x": 86, "y": 263, "w": 152, "h": 14, "cornerR": 4.5, "color": "$track", "borderW": 1.0, "borderCol": "$brassDim", "scaleOpacity": true },
+        {
+          "type": "image",
+          "src": "assets/brass_fuel_bar.png",
+          "x": 86, "y": 263, "w": 152, "h": 14,
+          "bind": "fuelFrac",
+          "clipMode": "leftToRight",
+          "scaleOpacity": false
+        },
+        {
+          "type": "text", "x": 270, "y": 270, "align": "right",
+          "text": "{fuelPct}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$ivory",
+          "bind": "fuelFrac", "warnBelow": 0.25, "warnCol": "$amber", "alertBelow": 0.12, "alertCol": "$crimson"
+        }
+```
+
+**Save `my_brass.json` and click `PageDown -> System -> Reload Theme Packs`!**
+Your entire analog brass speedometer is now alive in-game! Try lowering the **Opacity** slider down to `25%` in `Profiles` to verify the mahogany backing turns glassy while the needle, ticks, fuel bar, and speed stay razor-sharp.
+
+---
+
+### Step 6: Add a Digital Speedometer & Compare With the Finished Starter Pack
+
+Now let's add a completely different **Digital** layout (`land_w0_digital`) right below `land_w0_analog` inside `"widgets": { ... }` (don't forget the comma after `land_w0_analog`'s closing `}`!). This introduces three new layer types: `segmentedBar`, `sevenSeg`, and vector `bar`:
+
+```json
+    "land_w0_digital": {
+      "width": 360,
+      "height": 190,
+      "layers": [
+        // Wide brass frame PNG
+        { "type": "image", "src": "assets/brass_wide_plaque.png", "x": 0, "y": 0, "w": 360, "h": 190, "scaleOpacity": true },
+
+        // 24-segment RPM bar across the top (brass -> amber -> crimson)
+        { "type": "segmentedBar", "x": 24, "y": 22, "w": 312, "h": 14, "segments": 24, "gapDeg": 3, "cornerR": 2, "bind": "rpmFrac", "color": "$brass", "color2": "$amber", "color3": "$crimson", "trackCol": "$track" },
+
+        // Classic slanted 7-segment digital speed (zero-padded 3 digits via {speed3})
+        { "type": "sevenSeg", "x": 136, "y": 92, "fontSize": 56, "skew": 0.10, "text": "{speed3}", "color": "$ivory" },
+        { "type": "text", "x": 234, "y": 76, "align": "left", "text": "{speedUnit}", "font": "Segoe UI", "fontSize": 11, "bold": true, "color": "$brass" },
+        { "type": "text", "x": 234, "y": 96, "align": "left", "text": "{rpmK}K RPM", "font": "Bahnschrift", "fontSize": 13, "bold": true, "color": "$ivory" },
+
+        // Framed Gear box on the right
+        { "type": "roundedRect", "x": 294, "y": 58, "w": 42, "h": 54, "cornerR": 8, "bgTop": "#D022180F", "bgBot": "#F0100B07", "borderW": 1.4, "borderCol": "$brass", "scaleOpacity": true },
+        { "type": "text", "x": 315, "y": 86, "text": "{gear}", "font": "Bahnschrift", "fontSize": 28, "bold": true, "color": "$brass" },
+
+        // Bottom Fuel (clipped PNG) + Engine Health (pure vector bar)
+        { "type": "text", "x": 24, "y": 148, "align": "left", "text": "FUEL {fuelPct}", "font": "Segoe UI", "fontSize": 10, "bold": true, "color": "$brass" },
+        { "type": "image", "src": "assets/brass_fuel_bar.png", "x": 104, "y": 142, "w": 110, "h": 12, "bind": "fuelFrac", "clipMode": "leftToRight", "scaleOpacity": false },
+        { "type": "text", "x": 228, "y": 148, "align": "left", "text": "ENG", "font": "Segoe UI", "fontSize": 10, "bold": true, "color": "$brassDim" },
+        { "type": "bar", "x": 260, "y": 143, "w": 76, "h": 10, "cornerR": 4, "bind": "engineFrac", "color": "$emerald", "warnBelow": 0.45, "warnCol": "$amber", "alertBelow": 0.25, "alertCol": "$crimson", "trackCol": "$track" }
+      ]
+    }
+```
+
+Save, click **`System -> Reload Theme Packs`**, and toggle **Style -> Digital** in `Profiles`!
+
+#### Compare Your Work & Explore Both Starter Pack Examples
+Now you can open the two complete reference themes inside `StarterPack\themes\` and read them like an open book:
+- **`StarterPack\themes\luxury_brass.json`** — The complete **PNG + JSON hybrid** version covering all 8 vehicle domains + EV (Analog & Digital). Compare its `land_w0_analog` and `land_w0_digital` directly with what you just built!
+- **`StarterPack\themes\holo_vector.json`** — A complete **100% PNG-free pure-vector theme** using zero image files — great to study if you want to build futuristic/minimalist themes using only shapes (`circle`, `chamferRect`, `segmentedArc`, `needle`, `ledRow`)!
+
+---
+
+## Part 2: Practical Design Recipes & Art Tips
+
+Once you have the basics down, these 4 real-world patterns cover almost every advanced trick you'll ever want.
+
+### Recipe A: Show or Hide Layers Automatically (`showIf` / `hideIf`)
+
+Any layer can appear or disappear automatically based on live vehicle state! For example:
+
+**1. Flash a crimson warning ring around the Speed Limit when speeding:**
+```json
+{ "type": "circle", "cx": 46, "cy": 53, "r": 32, "bgTop": "#F0281C12", "bgBot": "#F6140D08", "borderW": 2.4, "borderCol": "$brass", "scaleOpacity": true },
+{ "type": "ring", "showIf": "overSpeed", "cx": 46, "cy": 53, "r": 32, "thickness": 3.0, "borderCol": "$crimson" }
+```
+
+**2. Add a conditional Autopilot bay to your GPS Nav Bar (`land_w4_analog` / `land_w4_digital`):**
+Use `"showIf": "roadApEnabled"` so your Autopilot status badge only appears when the player has enabled `Immersion -> Autopilot & Free Cruise` (keeping the GPS bar clean for everyone else!):
+```json
+{ "type": "roundedRect", "showIf": "roadApEnabled", "x": 362, "y": 6, "w": 84, "h": 64, "cornerR": 8, "bgTop": "$mahoganyTop", "bgBot": "$mahoganyBot", "borderW": 1.4, "borderCol": "$brass", "scaleOpacity": true },
+{ "type": "text", "showIf": "roadApEnabled", "x": 404, "y": 28, "text": "{apMode}", "font": "Bahnschrift", "fontSize": 13, "bold": true, "color": "$ivory" },
+{ "type": "text", "showIf": "roadApActive",  "x": 404, "y": 50, "text": "ACTIVE",   "font": "Segoe UI",    "fontSize": 9.5, "bold": true, "color": "$emerald" },
+{ "type": "text", "showIf": "roadApStandby", "x": 404, "y": 50, "text": "STANDBY",  "font": "Segoe UI",    "fontSize": 9.5, "bold": true, "color": "$muted" }
+```
+
+---
+
+### Recipe B: Two-Way Center-Zero Bars (EV Regen/Power & Road Grade)
+
+Some telemetry values go **both negative and positive** (`-1.0` to `+1.0`), like EV Regenerative Braking vs. Power Output (`evPowerFrac`), Lateral G-Force (`latGFrac`), or Truck Road Grade (`commGradeFrac`).
+
+Just set **`"centerZero": true`** and give it a **`"negCol"`** (left/negative color) alongside **`"color"`** (right/positive color):
+
+```json
+{
+  "type": "bar",
+  "x": 24, "y": 38, "w": 312, "h": 12, "cornerR": 4,
+  "centerZero": true,
+  "bind": "evPowerFrac",
+  "color": "$brass",
+  "negCol": "$emerald",
+  "trackCol": "$track"
+}
+```
+When braking/regenerating, the bar fills **left** from the center in emerald; when accelerating, it fills **right** from the center in brass. The exact same `"centerZero": true` property works on `"arc"` too!
+
+---
+
+### Recipe C: Automatic Shared Widgets (Zero Copy-Paste Across Vehicle Types)
+
+Several widgets appear across multiple vehicle types (for example, the **Infotainment Bar** appears on all 8 domains, and the **GPS Nav Bar** appears on Land, Motorcycles, Commercial, and Emergency).
+
+You do **not** need to copy-paste them 8 times! `1World-Dashboard` checks in this order automatically:
+1. **Infotainment Bar** (all 8 domains): exact domain key -> `shared_infotainment_<analog|digital>` -> `land_w3_<analog|digital>`
+2. **GPS Nav Bar** (Land, Moto, Commercial, Emergency): exact domain key -> `shared_gps_<analog|digital>` -> `land_w4_<analog|digital>`
+3. **Speed Limit & Perf** (Land, Moto, Commercial, Emergency): exact domain key -> `shared_perf_<analog|digital>` -> `land_w2_<analog|digital>`
+4. **Altimeter & VSI / Air Compass** (Planes & Helicopters): exact domain key -> `shared_altvsi_<...>` / `shared_aircompass_<...>` -> `air_w2_<...>` / `air_w3_<...>`
+
+So designing `land_w3_analog` and `land_w3_digital` once automatically skins the Infotainment Bar across Cars, Boats, Planes, Helicopters, Motorcycles, Semis, Emergency Cruisers, and Trains — while still letting you override any single vehicle type later if you want!
+
+---
+
+### Recipe D: PNG Artwork Checklist (Photoshop / GIMP / Figma)
+
+If you are drawing custom PNG graphics:
+1. **Always export 32-bit transparent PNGs** (RGBA with transparent background — never solid black/white rectangles unless intentional).
+2. **Match your widget's canvas size** (or export at `2×` resolution for extra crispness when players scale widgets up — e.g. draw a `640×600` PNG for a `320×300` widget and set `"w": 320, "h": 300` in JSON).
+3. **Drawing a Rotating Needle PNG:**
+   - Use the **exact same canvas aspect/dimensions** as your dial (e.g. `320×300`).
+   - Place the needle's rotation hub at the exact `(pivotX, pivotY)` coordinates (`160, 126` in our tutorial).
+   - **Always draw the needle pointing straight RIGHT (`3 o'clock = 0°`)!** If you draw it pointing straight up (`12 o'clock`), it will be off by `90°` in-game (you can fix that by either rotating the PNG `90°` clockwise or subtracting `90` from `startDeg`).
+4. **Drawing a Clipped Bar PNG (`clipMode`):**
+   - Draw the bar at **100% full**, tightly cropped to its exact bar rectangle (e.g. `152×14`). The engine smoothly crops it in real time based on `bind` and `clipMode` (`leftToRight`, `rightToLeft`, `bottomToTop`, `topToBottom`, or `centerBiDir`).
+5. **Respect Low Opacity (`25%` Test):**
+   - Put `"scaleOpacity": true` on background plates, dial faces, and dark tracks.
+   - Put `"scaleOpacity": false` on needles, active bar fills, shift lights, and foreground glass rims.
+   - Always test your theme at **both `92%` and `25%` Opacity** in-game!
+
+---
+
+## Part 3: Troubleshooting & Common Mistakes
+
+If your pack doesn't show up or a widget looks wrong after clicking **`System -> Reload Theme Packs`**, open **`plugins\1World-Dashboard.log`** in Notepad and search for **`ThemeDLC`**. The loader prints the exact filename, line number, and column of any problem!
+
+| Symptom | Most Likely Cause & Fix |
+| :--- | :--- |
+| **Pack doesn't appear in `Theme Packs` at all** | Check that `pack.json` sits directly inside `plugins\1World-Dashboard-Themes\<YourFolder>\pack.json` (not nested an extra folder deep) and isn't accidentally named `pack.json.txt`. |
+| **`ThemeDLC warning:` syntax error in log** | Usually a missing comma between two `{ ... }` layer objects, an unclosed `"` quote, or a missing `]` / `}`. Check the exact line number printed in the log! |
+| **Image doesn't show up** | Verify the `"src"` path is relative to your pack folder (e.g. `"assets/my_dial.png"` — never `"C:\..."` and never `"..\..."`) and matches the exact filename. |
+| **Needle spins around the wrong spot or points the wrong way** | Double-check `pivotX`/`pivotY` match the hub center on your canvas, and remember `0°` points straight **Right (3 o'clock)**. |
+| **Theme stays solid black at `25%` Opacity** | Add `"scaleOpacity": true` to your background `image`, `circle`, `roundedRect`, or `chamferRect` layers. |
+| **Round dial stretches into an oval in the Layout Editor** | Add `"circularAnalog": true` to the widget object (right next to `"width"` and `"height"`). |
+
+---
+
+## Part 4: Complete Creator Reference (Cheat Sheet)
+
+Once you've completed Part 1, use the tables below as a fast lookup whenever you want to add new widgets, primitives, telemetry bindings, or icons.
+
+### 4.1 Pack Manifest (`pack.json`) & Rules
+
+- **Security & Portability:** All `src` and `themes` paths must be relative to your pack folder (no `C:\`, no `..`). Pack and theme `id` strings allow only `a-z`, `0-9`, `_`, and `-` (max 48 chars; `"core"` is reserved).
+- **Color Formats:** `"#RRGGBB"`, `"#AARRGGBB"`, `[R, G, B]`, `[A, R, G, B]`, or `"$paletteKey"`.
+
+| Field | Required | Description |
+| :--- | :---: | :--- |
+| `apiVersion` | Yes | Must be `1`. |
+| `id` | Yes | Unique pack identifier (saved in `.ini` as `"pack_id:theme_id"`). Never change after release. |
+| `name` | Yes | Display name shown in the `Theme Pack` menu and `[P] PACK` editor chip (max 26 chars). |
+| `author` | No | Pack creator name. |
+| `version` | No | Pack version string (e.g. `"1.0.0"`). |
+| `fallbackTheme` | No | Built-in Core theme used for omitted widgets (`Default`, `Coastline`, `StreetScene`, `BauhausGT`, `Phosphor84`, `Autobahn`, `Corsa`, `Cyber86`, `NordicGlass`, `Rustbelt`, `RetroChrome`, `ApexF1`, `Outback`, `TacticalMIL`, `Tokyo88`). |
+| `themes` | Yes | Array of relative `.json` file paths (or inline theme objects). |
+
+---
+
+### 4.2 Widget Keys & Recommended Canvas Sizes
 
 Every widget key follows `<domain>_w<index>_<analog|digital>` (plus two dedicated EV keys: `land_ev_analog` and `land_ev_digital`).
 
-### Land & Sea (Full Key List)
+#### Land & Sea (Full Key List)
 
 | Domain | Index & Role | Analog Key | Digital Key | Typical Canvas (W × H) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -114,7 +469,7 @@ Every widget key follows `<domain>_w<index>_<analog|digital>` (plus two dedicate
 | **Sea** | `3` Marine Status | `sea_w3_analog` | `sea_w3_digital` | `240×54` |
 | **Sea** | `4` Infotainment | `sea_w4_analog` | `sea_w4_digital` | `320×44` |
 
-### Planes, Helicopters, Motorcycles, Commercial, Emergency & Trains
+#### Planes, Helicopters, Motorcycles, Commercial, Emergency & Trains
 
 Use `<prefix>_w<index>_analog` and `<prefix>_w<index>_digital` (for example: `helicopter_w0_analog`, `helicopter_w1_digital`, `train_w0_analog`):
 
@@ -127,50 +482,36 @@ Use `<prefix>_w<index>_analog` and `<prefix>_w<index>_digital` (for example: `he
 | **Emergency** | `emergency` | `0–5` | `w0` Pursuit Speedo, `w1` Code 2/3 & Make Way, `w2` Warnings, `w3` Perf/Trip, `w4` GPS Nav, `w5` Infotainment |
 | **Trains** | `train` | `0–3` | `w0` Loco Speed/Air, `w1` Consist & Grade, `w2` Cab Annunciator, `w3` Infotainment |
 
-Set `"circularAnalog": true` on circular dial widgets so the Layout Editor preserves a strict 1:1 aspect ratio when snapping to the 128×72 grid.
-
-### Automatic Shared-Widget Resolution (Zero Copy-Paste!)
-Several shared widgets automatically inherit from your canonical Land/Air definitions (or dedicated `shared_*` keys) unless you define a domain-specific override:
-- **Infotainment Bar** (all 8 domains): looks up exact domain key -> `shared_infotainment_<analog|digital>` -> `land_w3_<analog|digital>`
-- **GPS Nav Bar** (Land, Motorcycles, Commercial, Emergency): looks up exact key -> `shared_gps_<analog|digital>` -> `land_w4_<analog|digital>`
-- **Speed Limit & Perf** (Land, Motorcycles, Commercial, Emergency): looks up exact key -> `shared_perf_<analog|digital>` -> `land_w2_<analog|digital>`
-- **Altimeter & VSI / Air Compass** (Planes & Helicopters): looks up exact key -> `shared_altvsi_<...>` / `shared_aircompass_<...>` -> `air_w2_<...>` / `air_w3_<...>`
-
 ---
 
-## 5. The 18 Layer Primitives
+### 4.3 The 18 Layer Primitives
 
-Layers render bottom-to-top in array order. Every layer supports optional `"showIf"`, `"hideIf"`, and `"scaleOpacity"` (`true` = scales alpha with the player's `20%–100%` Opacity slider; `false` = stays crisp & readable at low opacity!).
+Every layer supports optional `"showIf"`, `"hideIf"`, `"scaleOpacity"`, and threshold color overrides (`warnBelow`, `alertBelow`, `warnAbove`, `alertAbove`, `warnCol`, `alertCol`).
 
-| `type` | Purpose & Key Properties |
+| `type` | What It Draws & Key Properties |
 | :--- | :--- |
-| **`image`** | Draws a transparent PNG (`src`, `x`, `y`, `w`, `h`).<br>• **Opacity scaling:** `"scaleOpacity": true` (default) uses a GDI+ `ColorMatrix` so dial backs fade smoothly with the player's Opacity slider; set `"scaleOpacity": false` on needles/fills.<br>• **Rotating needle PNG:** Set `bind`, `pivotX`, `pivotY`, `startDeg`, `sweepDeg` (draw your needle pointing right `+X` = `0°`).<br>• **Sliding bar PNG:** Set `bind` and `clipMode`: `"leftToRight"`, `"rightToLeft"`, `"bottomToTop"`, `"topToBottom"`, or `"centerBiDir"`. |
+| **`image`** | Transparent PNG (`src`, `x`, `y`, `w`, `h`). Add `pivotX`, `pivotY`, `startDeg`, `sweepDeg`, `bind` for rotating needles; or `bind` + `clipMode` (`"leftToRight"`, `"rightToLeft"`, `"bottomToTop"`, `"topToBottom"`, `"centerBiDir"`) for sliding bar fills. |
 | **`rect`** | Solid or vertical-gradient (`bgTop`/`bgBot`) rectangle with optional `borderW` / `borderCol`. |
 | **`roundedRect`** | Rounded rectangle (`x`, `y`, `w`, `h`, `cornerR`, `bgTop`/`bgBot` or `color`, `borderW`/`borderCol`). |
 | **`chamferRect`** | 45° chamfered/octagonal cockpit panel (`x`, `y`, `w`, `h`, `chamfer`, `bgTop`/`bgBot`, `borderW`/`borderCol`). |
-| **`circle`** | Filled radial-gradient (`bgTop` center -> `bgBot` edge) or solid circle (`cx`, `cy`, `r`, `borderW`, `borderCol`). |
+| **`circle`** | Radial-gradient (`bgTop` center -> `bgBot` edge) or solid circle (`cx`, `cy`, `r`, `borderW`, `borderCol`). |
 | **`ring`** | Stroked circular ring (`cx`, `cy`, `r`, `thickness`, `borderCol`). |
-| **`arc`** | Live swept arc (`cx`, `cy`, `r`, `startDeg`, `sweepDeg`, `thickness`, `bind`, `roundCap`, `centerZero`, `color`, `negCol`, `trackCol`, threshold colors). |
+| **`arc`** | Live swept arc (`cx`, `cy`, `r`, `startDeg`, `sweepDeg`, `thickness`, `bind`, `roundCap`, `centerZero`, `color`, `negCol`, `trackCol`). |
 | **`segmentedArc`** | Discrete block arc (`segments`, `gapDeg`, `color`, `color2`, `color3`, `trackCol`). |
-| **`bar`** | Horizontal or vertical (`vertical: true`) linear bar; supports `centerZero: true` (for EV regen/power or road grade). |
-| **`segmentedBar`** | Discrete segmented linear bar (`segments`, `gapDeg`, `vertical`, `color`, `color2`, `color3`). |
+| **`bar`** | Horizontal or vertical (`vertical: true`) linear bar; supports `centerZero: true`. |
+| **`segmentedBar`** | Discrete segmented linear bar (`segments`, `gapDeg`, `vertical`, `cornerR`, `color`, `color2`, `color3`, `trackCol`). |
 | **`needle`** | Vector tapered gauge needle (`cx`, `cy`, `r`, `rInner`, `startDeg`, `sweepDeg`, `thickness`, `bind`, `color`, `hubR`, `hubCol`). |
-| **`ticks`** | Radial gauge ticks & labels (`cx`, `cy`, `r`, `startDeg`, `sweepDeg`, `majorSteps`, `minorSteps`, `minVal`, `maxVal` or `"autoSpeed"`, `drawLabels`, `font`, `fontSize`). |
-| **`text`** | Token-formatted text (`x`, `y`, `text`, `font`, `fontSize`, `bold`, `italic`, `shadow`, `align`: `"left"`/`"center"`/`"right"`, optional `bind` + threshold colors). |
+| **`ticks`** | Radial gauge ticks & labels (`cx`, `cy`, `r`, `startDeg`, `sweepDeg`, `majorSteps`, `minorSteps`, `minVal`, `maxVal` or `"autoSpeed"`, `drawLabels`, `font`, `fontSize`, `color`, `color2`, `color3`). |
+| **`text`** | Token-formatted text (`x`, `y`, `text`, `font`, `fontSize`, `bold`, `italic`, `shadow`, `align`: `"left"`/`"center"`/`"right"`, optional `bind` + thresholds). |
 | **`sevenSeg`** | Classic slanted 7-segment digital readout (`x`, `y`, `fontSize`, `skew`, `text`, `color`). |
 | **`ledRow`** | Horizontal row of RPM / shift indicator LEDs (`x`, `y`, `w`, `segments`, `r`, `bind`, `color`, `color2`, `color3`, `trackCol`). |
-| **`marquee`** | Auto-scrolling clipped text box (`x`, `y`, `w`, `h`, `text`, `font`, `fontSize`, `align`) — ideal for long `{radio}` station names! |
-| **`icon`** | Built-in vector telltale icon (`icon`, `cx`, `cy`, `r`, `color`). See Section 8. |
-| **`domainGraphic`** | Built-in live domain visual (`graphic`, `cx`, `cy`, `w`, `h`, `r`, `color`, `color2`). See Section 8. |
-
-### Threshold Color Overrides
-Any bound layer (`arc`, `bar`, `text`, `sevenSeg`, `icon`, etc.) can automatically switch color using:
-- `warnBelow`, `alertBelow` (e.g. fuel or battery low -> `warnCol` / `alertCol`)
-- `warnAbove`, `alertAbove` (e.g. high RPM redline -> `warnCol` / `alertCol`)
+| **`marquee`** | Auto-scrolling clipped text box (`x`, `y`, `w`, `h`, `text`, `font`, `fontSize`, `align`) — ideal for `{radio}` station names. |
+| **`icon`** | Built-in vector telltale icon (`icon`, `cx`, `cy`, `r` or `x`/`y`/`w`/`h`, `color`). See Section 4.6. |
+| **`domainGraphic`** | Built-in live domain visual (`graphic`, `cx`, `cy`, `x`, `y`, `w`, `h`, `r`, `color`, `color2`). See Section 4.6. |
 
 ---
 
-## 6. Scalar Telemetry Bindings (`bind`)
+### 4.4 Live Telemetry Bindings (`bind`)
 
 | Binding | Range / Meaning |
 | :--- | :--- |
@@ -189,9 +530,9 @@ Any bound layer (`arc`, `bar`, `text`, `sevenSeg`, `icon`, etc.) can automatical
 
 ---
 
-## 7. Text `{tokens}` & Visibility Conditions (`showIf` / `hideIf`)
+### 4.5 Text `{tokens}` & Boolean Conditions (`showIf` / `hideIf`)
 
-### Text `{tokens}`
+#### Text `{tokens}`
 - **Core Driving:** `{speed}`, `{speed3}` (zero-padded 3 digits), `{speed1}`, `{speedUnit}` (`KM/H`/`MPH`/`KTS`), `{rpm}`, `{rpmK}`, `{gear}`, `{fuelPct}`, `{engPct}`, `{bodyPct}`, `{nitroPct}`, `{thrPct}`, `{brkPct}`
 - **EV:** `{evKw}`, `{evSocPct}`, `{evDrive}` (`P`/`R`/`N`/`D`)
 - **Shared / Perf / Info:** `{heading}`, `{cardinal}`, `{clock}`, `{temp}`, `{weather}`, `{wind}`, `{swell}`, `{radio}`, `{speedLimit}`, `{trip}`, `{latG}`, `{lonG}`, `{slip}`, `{roll}`, `{pitch}`
@@ -199,22 +540,12 @@ Any bound layer (`arc`, `bar`, `text`, `sevenSeg`, `icon`, etc.) can automatical
 - **Sea / Air / Heli:** `{depth}`, `{anchorState}`, `{alt}`, `{agl}`, `{vsi}`, `{gearState}`, `{heliNr}`, `{heliTrq}`, `{heliTailPct}`
 - **Moto / Commercial / Emergency / Train:** `{leanDeg}`, `{peakLeanL}`, `{peakLeanR}`, `{gradePct}`, `{hitchState}`, `{airPsi}`, `{peakSpeed}`, `{sirenState}`, `{yielded}`, `{halted}`, `{trainNotch}`, `{trainPsi}`, `{trainTgt}`, `{trainRev}`, `{trainCars}`, `{trainGrade}`, `{trainSignal}`
 
-### Boolean Conditions (`showIf` / `hideIf`)
+#### Boolean Conditions (`showIf` / `hideIf`)
 `roadApEnabled`, `roadApActive`, `roadApStandby`, `roadApFreeCruise`, `gpsActive`, `gpsNoRoute`, `gpsIsPitStop`, `nitroFitted`, `nitroActive`, `handbrake`, `headlightsOn`, `highBeam`, `doorsLocked`, `doorAjar`, `tyreBurst`, `lowFuel`, `lowEngine`, `redline`, `overSpeed`, `sirenActive`, `emgCode23Enabled`, `emgCode2`, `emgCode3`, `wheelie`, `motoFrontBurst`, `motoRearBurst`, `trailerAttached`, `trainEBrake`, `trainAtStation`, `trainWhistle`, `trainRevActive`, `evRegen`, `evReady`, `boatAnchored`, `shallowWater`, `stallWarn`, `pullUpWarn`, `gearDown`, `gearUp`, `heliMainBroken`, `heliTailBroken`, `engineRunning`, `radioOn`.
 
 ---
 
-## 8. Built-In Icons & Domain Graphics
+### 4.6 Built-In Icons & Domain Graphics
 
 - **`icon` values:** `headlight`, `parkBrake`, `doorLock`, `tpms`, `gpsManeuver`, `autoCruise`, `evBattery`, `anchor`, `propeller`, `hull`, `boatTop`, `boatStern`, `motoTyreFront`, `motoTyreRear`, `wheelie`, `airTank`, `trailerHitch`, `beacon`, `threeGreenGear`.
 - **`domainGraphic` values:** `tiltingBike`, `semiRig`, `consistTrain`, `makeWayHighway`, `seabedSonar`, `artificialHorizon`, `hoverScope`, `odometerDrum`, `analogClock`.
-
----
-
-## 9. Live Editing & Troubleshooting
-
-1. Launch the game and enter **Quick Menu (`PageDown`) -> `Display` -> `Preview on Foot: On`** (or sit in a vehicle).
-2. Select your DLC pack & theme in `Profiles` (or press **`[P]`** and **`[T]`** in the Layout Editor).
-3. Edit your JSON or save updated PNGs right in `plugins\1World-Dashboard-Themes\<YourPack>\` — PNG files are loaded into memory so Windows will never lock them.
-4. Click **`System -> Reload Theme Packs`** to reload immediately!
-5. If a theme does not appear, open **`plugins\1World-Dashboard.log`** and search for `ThemeDLC warning:` — it prints the exact filename, line number, and column of any JSON syntax error.
