@@ -96,12 +96,14 @@ plugins\
 
 ## 4. Widget Keys & Recommended Canvas Sizes
 
-Widget keys follow `<domain>_w<index>_<analog|digital>`, plus two dedicated EV keys:
+Every widget key follows `<domain>_w<index>_<analog|digital>` (plus two dedicated EV keys: `land_ev_analog` and `land_ev_digital`).
 
-| Domain | Widget Index | Analog Key | Digital Key | Typical Base Canvas (W × H) |
-| :--- | :---: | :--- | :--- | :--- |
+### Land & Sea (Full Key List)
+
+| Domain | Index & Role | Analog Key | Digital Key | Typical Canvas (W × H) |
+| :--- | :--- | :--- | :--- | :--- |
 | **Land (Petrol)** | `0` Primary Speedo | `land_w0_analog` | `land_w0_digital` | `320×300` / `360×180` |
-| **Land (EV)** | `0` EV Power/SOC | `land_ev_analog` | `land_ev_digital` | `320×300` / `360×180` |
+| **Land (EV)** | `0` EV Power / SOC | `land_ev_analog` | `land_ev_digital` | `320×300` / `360×180` |
 | **Land** | `1` Dash Warnings | `land_w1_analog` | `land_w1_digital` | `260×54` |
 | **Land** | `2` Perf & Trip | `land_w2_analog` | `land_w2_digital` | `268×104` |
 | **Land** | `3` Infotainment | `land_w3_analog` | `land_w3_digital` | `320×44` |
@@ -111,12 +113,19 @@ Widget keys follow `<domain>_w<index>_<analog|digital>`, plus two dedicated EV k
 | **Sea** | `2` Depth Sounder | `sea_w2_analog` | `sea_w2_digital` | `264×144` |
 | **Sea** | `3` Marine Status | `sea_w3_analog` | `sea_w3_digital` | `240×54` |
 | **Sea** | `4` Infotainment | `sea_w4_analog` | `sea_w4_digital` | `320×44` |
-| **Planes (`air`)** | `0..5` | `air_w0_analog` .. `air_w5_analog` | `air_w0_digital` .. `air_w5_digital` | `w0` Airspeed, `w1` Attitude, `w2` Altimeter/VSI, `w3` Compass, `w4` Systems, `w5` Info |
-| **Helicopters (`helicopter`)** | `0..5` | `helicopter_w0_analog` .. `w5` | `helicopter_w0_digital` .. `w5` | `w0` Torque/NR, `w1` Hover Scope, `w2` Alt/VSI, `w3` Compass, `w4` Caution, `w5` Info |
-| **Motorcycles (`motorcycle`)** | `0..5` | `motorcycle_w0_analog` .. `w5` | `motorcycle_w0_digital` .. `w5` | `w0` Speedo, `w1` Lean Angle, `w2` Warnings, `w3` Perf/Trip, `w4` GPS, `w5` Info |
-| **Commercial (`commercial`)** | `0..5` | `commercial_w0_analog` .. `w5` | `commercial_w0_digital` .. `w5` | `w0` Speed/Air PSI, `w1` Hitch & Grade, `w2` Warnings, `w3` Perf/Trip, `w4` GPS, `w5` Info |
-| **Emergency (`emergency`)** | `0..5` | `emergency_w0_analog` .. `w5` | `emergency_w0_digital` .. `w5` | `w0` Pursuit Speedo, `w1` Code 2/3 & Make Way, `w2` Warnings, `w3` Perf/Trip, `w4` GPS, `w5` Info |
-| **Trains (`train`)** | `0..3` | `train_w0_analog` .. `w3` | `train_w0_digital` .. `w3` | `w0` Loco Speed/Air, `w1` Consist & Grade, `w2` Cab Annunciator, `w3` Info |
+
+### Planes, Helicopters, Motorcycles, Commercial, Emergency & Trains
+
+Use `<prefix>_w<index>_analog` and `<prefix>_w<index>_digital` (for example: `helicopter_w0_analog`, `helicopter_w1_digital`, `train_w0_analog`):
+
+| Domain | Prefix | Indices | Widget Roles |
+| :--- | :--- | :---: | :--- |
+| **Planes** | `air` | `0–5` | `w0` Airspeed, `w1` Attitude, `w2` Altimeter/VSI, `w3` Compass, `w4` Systems, `w5` Infotainment |
+| **Helicopters** | `helicopter` | `0–5` | `w0` Torque/NR, `w1` Hover Scope, `w2` Alt/VSI, `w3` Compass, `w4` Caution, `w5` Infotainment |
+| **Motorcycles** | `motorcycle` | `0–5` | `w0` Speedo, `w1` Lean Angle, `w2` Warnings, `w3` Perf/Trip, `w4` GPS Nav, `w5` Infotainment |
+| **Commercial** | `commercial` | `0–5` | `w0` Speed/Air PSI, `w1` Hitch & Grade, `w2` Warnings, `w3` Perf/Trip, `w4` GPS Nav, `w5` Infotainment |
+| **Emergency** | `emergency` | `0–5` | `w0` Pursuit Speedo, `w1` Code 2/3 & Make Way, `w2` Warnings, `w3` Perf/Trip, `w4` GPS Nav, `w5` Infotainment |
+| **Trains** | `train` | `0–3` | `w0` Loco Speed/Air, `w1` Consist & Grade, `w2` Cab Annunciator, `w3` Infotainment |
 
 Set `"circularAnalog": true` on circular dial widgets so the Layout Editor preserves a strict 1:1 aspect ratio when snapping to the 128×72 grid.
 
