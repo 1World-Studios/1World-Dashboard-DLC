@@ -1,0 +1,12 @@
+{
+  "apiVersion": 1,
+  "id": "starter_dlc",
+  "name": "Starter DLC",
+  "author": "1World Studios",
+  "version": "1.0.0",
+  "fallbackTheme": "Default",
+  "themes": [
+    "themes/luxury_brass.json",
+    "themes/holo_vector.json"
+  ]
+}

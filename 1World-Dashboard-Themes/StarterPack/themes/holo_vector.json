@@ -1,0 +1,883 @@
+{
+  "id": "holo_vector",
+  "name": "Holo Vector",
+  "swatch": "#5AE8FF",
+  "fallbackTheme": "Autobahn",
+  "palette": {
+    "cyan": "#5AE8FF",
+    "violet": "#A67BFF",
+    "magenta": "#FF5EA8",
+    "white": "#F2FAFF",
+    "muted": "#92B4CC",
+    "bgTop": "#EC0C1628",
+    "bgBot": "#F4060B16",
+    "track": "#B01A2840",
+    "emerald": "#48F0B4",
+    "amber": "#FFB84D",
+    "alert": "#FF4862",
+    "blue": "#3B8BFF"
+  },
+  "widgets": {
+    // =========================================================================
+    // 1. LAND (PETROL + EV + WARNINGS + PERF + INFOTAINMENT + GPS/AUTOPILOT)
+    // =========================================================================
+    "land_w0_analog": {
+      "width": 316,
+      "height": 292,
+      "circularAnalog": true,
+      "layers": [
+        { "type": "circle", "cx": 158, "cy": 124, "r": 116, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 2.2, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "ring", "cx": 158, "cy": 124, "r": 107, "thickness": 1.2, "borderCol": "$violet", "scaleOpacity": false },
+        { "type": "segmentedArc", "cx": 158, "cy": 124, "r": 97, "startDeg": 135, "sweepDeg": 270, "segments": 30, "gapDeg": 2.5, "thickness": 7.0, "bind": "rpmFrac", "color": "$cyan", "color2": "$violet", "color3": "$magenta", "trackCol": "$track" },
+        { "type": "ticks", "cx": 158, "cy": 124, "r": 87, "startDeg": 135, "sweepDeg": 270, "majorSteps": 8, "minorSteps": 2, "minVal": 0, "maxVal": "autoSpeed", "thickness": 1.4, "fontSize": 9.8, "color": "$white", "color2": "$muted", "color3": "$magenta" },
+        { "type": "needle", "cx": 158, "cy": 124, "r": 82, "rInner": 16, "startDeg": 135, "sweepDeg": 270, "thickness": 4.0, "bind": "speedFrac", "color": "$magenta", "hubR": 8.5, "hubCol": "$cyan" },
+        { "type": "text", "x": 158, "y": 160, "text": "{speed}", "font": "Bahnschrift", "fontSize": 30, "bold": true, "color": "$white", "shadow": true },
+        { "type": "text", "x": 158, "y": 185, "text": "{speedUnit}  /  G{gear}", "font": "Segoe UI", "fontSize": 10.0, "bold": true, "color": "$cyan" },
+        { "type": "chamferRect", "x": 30, "y": 246, "w": 256, "h": 42, "chamfer": 10, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.4, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "ledRow", "x": 52, "y": 259, "w": 212, "segments": 14, "r": 3.2, "bind": "rpmFrac", "color": "$cyan", "color2": "$violet", "color3": "$magenta", "trackCol": "$track" },
+        { "type": "text", "x": 44, "y": 277, "align": "left", "text": "FUEL {fuelPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$muted" },
+        { "type": "bar", "x": 112, "y": 273, "w": 84, "h": 7, "cornerR": 3, "bind": "fuelFrac", "color": "$cyan", "warnBelow": 0.25, "warnCol": "$amber", "alertBelow": 0.12, "alertCol": "$alert", "trackCol": "$track" },
+        { "type": "text", "x": 272, "y": 277, "align": "right", "text": "ENG {engPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$emerald" }
+      ]
+    },
+    "land_w0_digital": {
+      "width": 368,
+      "height": 182,
+      "layers": [
+        { "type": "chamferRect", "x": 4, "y": 4, "w": 360, "h": 174, "chamfer": 16, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 2.0, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "ledRow", "x": 28, "y": 20, "w": 312, "segments": 18, "r": 3.6, "bind": "rpmFrac", "color": "$cyan", "color2": "$violet", "color3": "$magenta", "trackCol": "$track" },
+        { "type": "segmentedBar", "x": 22, "y": 32, "w": 324, "h": 12, "segments": 26, "gapDeg": 3, "cornerR": 2, "bind": "rpmFrac", "color": "$cyan", "color2": "$violet", "color3": "$magenta", "trackCol": "$track" },
+        { "type": "sevenSeg", "x": 126, "y": 98, "fontSize": 56, "skew": 0.14, "text": "{speed3}", "color": "$white" },
+        { "type": "text", "x": 220, "y": 82, "align": "left", "text": "{speedUnit}", "font": "Segoe UI", "fontSize": 11, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 220, "y": 104, "align": "left", "text": "{rpm} RPM", "font": "Bahnschrift", "fontSize": 13, "bold": true, "color": "$muted" },
+        { "type": "chamferRect", "x": 298, "y": 60, "w": 46, "h": 58, "chamfer": 9, "bgTop": "#D4122238", "bgBot": "#EC081222", "borderW": 1.6, "borderCol": "$magenta", "scaleOpacity": true },
+        { "type": "text", "x": 321, "y": 89, "text": "{gear}", "font": "Bahnschrift", "fontSize": 30, "bold": true, "color": "$magenta" },
+        { "type": "text", "x": 22, "y": 148, "align": "left", "text": "THR", "font": "Segoe UI", "fontSize": 9, "bold": true, "color": "$emerald" },
+        { "type": "bar", "x": 52, "y": 144, "w": 84, "h": 8, "cornerR": 3, "bind": "throttleFrac", "color": "$emerald", "trackCol": "$track" },
+        { "type": "text", "x": 148, "y": 148, "align": "left", "text": "BRK", "font": "Segoe UI", "fontSize": 9, "bold": true, "color": "$alert" },
+        { "type": "bar", "x": 178, "y": 144, "w": 64, "h": 8, "cornerR": 3, "bind": "brakeFrac", "color": "$alert", "trackCol": "$track" },
+        { "type": "text", "x": 344, "y": 148, "align": "right", "text": "FUEL {fuelPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" }
+      ]
+    },
+    "land_ev_analog": {
+      "width": 316,
+      "height": 292,
+      "circularAnalog": true,
+      "layers": [
+        { "type": "circle", "cx": 158, "cy": 124, "r": 116, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 2.2, "borderCol": "$emerald", "scaleOpacity": true },
+        { "type": "arc", "cx": 158, "cy": 124, "r": 98, "startDeg": 135, "sweepDeg": 270, "thickness": 9, "centerZero": true, "bind": "evPowerFrac", "color": "$cyan", "negCol": "$emerald", "trackCol": "$track" },
+        { "type": "text", "x": 158, "y": 78, "text": "{evKw}", "font": "Bahnschrift", "fontSize": 16, "bold": true, "color": "$emerald" },
+        { "type": "text", "x": 158, "y": 128, "text": "{speed}", "font": "Bahnschrift", "fontSize": 44, "bold": true, "color": "$white", "shadow": true },
+        { "type": "text", "x": 158, "y": 164, "text": "{speedUnit}  /  {evDrive}", "font": "Segoe UI", "fontSize": 11.5, "bold": true, "color": "$cyan" },
+        { "type": "chamferRect", "x": 30, "y": 246, "w": 256, "h": 40, "chamfer": 10, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.4, "borderCol": "$emerald", "scaleOpacity": true },
+        { "type": "icon", "icon": "evBattery", "x": 46, "y": 260, "w": 26, "h": 13, "color": "$cyan", "negCol": "$emerald" },
+        { "type": "bar", "x": 82, "y": 261, "w": 146, "h": 11, "cornerR": 3, "bind": "evBatteryFrac", "color": "$emerald", "warnBelow": 0.25, "warnCol": "$amber", "alertBelow": 0.12, "alertCol": "$alert", "trackCol": "$track" },
+        { "type": "text", "x": 270, "y": 266, "align": "right", "text": "{evSocPct}", "font": "Bahnschrift", "fontSize": 12, "bold": true, "color": "$white" }
+      ]
+    },
+    "land_ev_digital": {
+      "width": 368,
+      "height": 182,
+      "layers": [
+        { "type": "chamferRect", "x": 4, "y": 4, "w": 360, "h": 174, "chamfer": 16, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 2.0, "borderCol": "$emerald", "scaleOpacity": true },
+        { "type": "text", "x": 24, "y": 22, "align": "left", "text": "REGEN", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$emerald" },
+        { "type": "text", "x": 344, "y": 22, "align": "right", "text": "OUTPUT {evKw}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$cyan" },
+        { "type": "bar", "x": 24, "y": 36, "w": 320, "h": 12, "cornerR": 3, "centerZero": true, "bind": "evPowerFrac", "color": "$cyan", "negCol": "$emerald", "trackCol": "$track" },
+        { "type": "sevenSeg", "x": 126, "y": 100, "fontSize": 52, "skew": 0.12, "text": "{speed3}", "color": "$white" },
+        { "type": "text", "x": 220, "y": 88, "align": "left", "text": "{speedUnit}", "font": "Segoe UI", "fontSize": 11, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 220, "y": 110, "align": "left", "text": "EV DRIVE {evDrive}", "font": "Bahnschrift", "fontSize": 13, "bold": true, "color": "$emerald" },
+        { "type": "icon", "icon": "evBattery", "x": 24, "y": 146, "w": 26, "h": 13, "color": "$cyan", "negCol": "$emerald" },
+        { "type": "bar", "x": 60, "y": 147, "w": 236, "h": 10, "cornerR": 3, "bind": "evBatteryFrac", "color": "$emerald", "trackCol": "$track" },
+        { "type": "text", "x": 344, "y": 152, "align": "right", "text": "{evSocPct}", "font": "Bahnschrift", "fontSize": 12, "bold": true, "color": "$white" }
+      ]
+    },
+    "land_w1_analog": {
+      "width": 264,
+      "height": 52,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 260, "h": 48, "chamfer": 10, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "icon", "icon": "headlight", "cx": 42, "cy": 26, "r": 13, "color": "$muted" },
+        { "type": "icon", "icon": "parkBrake", "cx": 104, "cy": 26, "r": 13, "color": "$muted", "alertCol": "$alert" },
+        { "type": "icon", "icon": "doorLock", "cx": 164, "cy": 26, "r": 13, "color": "$muted", "warnCol": "$amber" },
+        { "type": "icon", "icon": "tpms", "cx": 222, "cy": 26, "r": 13, "color": "$muted", "alertCol": "$alert" }
+      ]
+    },
+    "land_w1_digital": {
+      "width": 264,
+      "height": 50,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 260, "h": 46, "chamfer": 8, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "icon", "icon": "headlight", "cx": 42, "cy": 25, "r": 13, "color": "$muted" },
+        { "type": "icon", "icon": "parkBrake", "cx": 104, "cy": 25, "r": 13, "color": "$muted", "alertCol": "$magenta" },
+        { "type": "icon", "icon": "doorLock", "cx": 164, "cy": 25, "r": 13, "color": "$muted", "warnCol": "$amber" },
+        { "type": "icon", "icon": "tpms", "cx": 222, "cy": 25, "r": 13, "color": "$muted", "alertCol": "$alert" }
+      ]
+    },
+    "land_w2_analog": {
+      "width": 284,
+      "height": 104,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 280, "h": 100, "chamfer": 12, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "circle", "cx": 46, "cy": 52, "r": 30, "bgTop": "#E4102036", "bgBot": "#F0081222", "borderW": 2.0, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "ring", "showIf": "overSpeed", "cx": 46, "cy": 52, "r": 30, "thickness": 2.8, "borderCol": "$magenta" },
+        { "type": "text", "x": 46, "y": 48, "text": "{speedLimit}", "font": "Bahnschrift", "fontSize": 20, "bold": true, "color": "$white" },
+        { "type": "text", "x": 46, "y": 66, "text": "LIMIT", "font": "Segoe UI", "fontSize": 8.5, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 92, "y": 22, "align": "left", "text": "LAT {latG}", "font": "Bahnschrift", "fontSize": 11.5, "bold": true, "color": "$white" },
+        { "type": "text", "x": 268, "y": 22, "align": "right", "text": "SLIP {slip}", "font": "Segoe UI", "fontSize": 10, "bold": true, "color": "$violet" },
+        { "type": "bar", "x": 92, "y": 36, "w": 176, "h": 9, "cornerR": 3, "centerZero": true, "bind": "latGFrac", "color": "$cyan", "negCol": "$magenta", "trackCol": "$track" },
+        { "type": "text", "x": 92, "y": 72, "align": "left", "text": "ODO", "font": "Segoe UI", "fontSize": 9, "bold": true, "color": "$muted" },
+        { "type": "text", "x": 268, "y": 72, "align": "right", "text": "{trip}", "font": "Bahnschrift", "fontSize": 15, "bold": true, "color": "$cyan" }
+      ]
+    },
+    "land_w2_digital": {
+      "width": 284,
+      "height": 100,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 280, "h": 96, "chamfer": 12, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "chamferRect", "x": 14, "y": 14, "w": 64, "h": 72, "chamfer": 8, "bgTop": "#D414243A", "bgBot": "#EC0A1424", "borderW": 1.6, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 46, "y": 44, "text": "{speedLimit}", "font": "Bahnschrift", "fontSize": 22, "bold": true, "color": "$white" },
+        { "type": "text", "x": 46, "y": 66, "text": "{speedUnit}", "font": "Segoe UI", "fontSize": 9, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 92, "y": 22, "align": "left", "text": "G-FORCE {latG}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$white" },
+        { "type": "text", "x": 268, "y": 22, "align": "right", "text": "SLIP {slip}", "font": "Segoe UI", "fontSize": 10, "bold": true, "color": "$magenta" },
+        { "type": "bar", "x": 92, "y": 38, "w": 176, "h": 8, "cornerR": 3, "centerZero": true, "bind": "latGFrac", "color": "$cyan", "negCol": "$violet", "trackCol": "$track" },
+        { "type": "text", "x": 92, "y": 72, "align": "left", "text": "TRIP", "font": "Segoe UI", "fontSize": 9, "bold": true, "color": "$muted" },
+        { "type": "text", "x": 268, "y": 72, "align": "right", "text": "{trip}", "font": "Bahnschrift", "fontSize": 15, "bold": true, "color": "$white" }
+      ]
+    },
+    "land_w3_analog": {
+      "width": 336,
+      "height": 46,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 332, "h": 42, "chamfer": 10, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "marquee", "x": 14, "y": 10, "w": 134, "h": 26, "text": "{radio}", "font": "Segoe UI", "fontSize": 11.5, "bold": true, "align": "left", "color": "$cyan" },
+        { "type": "text", "x": 182, "y": 23, "text": "{clock}", "font": "Bahnschrift", "fontSize": 12.5, "bold": true, "color": "$white" },
+        { "type": "text", "x": 244, "y": 23, "text": "{cardinal} {heading}", "font": "Segoe UI", "fontSize": 10.5, "bold": true, "color": "$violet" },
+        { "type": "text", "x": 322, "y": 23, "align": "right", "text": "{temp}", "font": "Bahnschrift", "fontSize": 12, "bold": true, "color": "$white" }
+      ]
+    },
+    "land_w3_digital": {
+      "width": 336,
+      "height": 44,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 332, "h": 40, "chamfer": 8, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "marquee", "x": 14, "y": 9, "w": 134, "h": 26, "text": "{radio}", "font": "Segoe UI", "fontSize": 11.5, "bold": true, "align": "left", "color": "$magenta" },
+        { "type": "text", "x": 182, "y": 22, "text": "{clock}", "font": "Bahnschrift", "fontSize": 12.5, "bold": true, "color": "$white" },
+        { "type": "text", "x": 244, "y": 22, "text": "{cardinal} {heading}", "font": "Segoe UI", "fontSize": 10.5, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 322, "y": 22, "align": "right", "text": "{temp}", "font": "Bahnschrift", "fontSize": 12, "bold": true, "color": "$cyan" }
+      ]
+    },
+    "land_w4_analog": {
+      "width": 360,
+      "height": 76,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 4, "w": 356, "h": 68, "chamfer": 12, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "icon", "icon": "gpsManeuver", "cx": 38, "cy": 38, "r": 18, "color": "$cyan", "trackCol": "$muted" },
+        { "type": "text", "x": 68, "y": 27, "align": "left", "text": "{gpsAction}", "font": "Bahnschrift", "fontSize": 15, "bold": true, "color": "$white" },
+        { "type": "text", "x": 68, "y": 49, "align": "left", "text": "{gpsTurnDist}  •  {gpsDist}", "font": "Segoe UI", "fontSize": 10.5, "bold": true, "color": "$cyan" },
+        { "type": "chamferRect", "showIf": "roadApEnabled", "x": 252, "y": 14, "w": 96, "h": 48, "chamfer": 8, "bgTop": "#D414243A", "bgBot": "#EC0A1424", "borderW": 1.4, "borderCol": "$magenta", "scaleOpacity": true },
+        { "type": "icon", "showIf": "roadApEnabled", "icon": "autoCruise", "cx": 272, "cy": 38, "r": 11, "color": "$cyan" },
+        { "type": "text", "showIf": "roadApEnabled", "x": 290, "y": 29, "align": "left", "text": "{apMode}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$white" },
+        { "type": "text", "showIf": "roadApEnabled", "x": 290, "y": 46, "align": "left", "text": "{apState}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$magenta" }
+      ]
+    },
+    "land_w4_digital": {
+      "width": 360,
+      "height": 76,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 4, "w": 356, "h": 68, "chamfer": 12, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "icon", "icon": "gpsManeuver", "cx": 38, "cy": 38, "r": 18, "color": "$magenta", "trackCol": "$muted" },
+        { "type": "text", "x": 68, "y": 27, "align": "left", "text": "{gpsAction}", "font": "Bahnschrift", "fontSize": 15, "bold": true, "color": "$white" },
+        { "type": "text", "x": 68, "y": 49, "align": "left", "text": "{gpsTurnDist}  |  {gpsDist}", "font": "Segoe UI", "fontSize": 10.5, "bold": true, "color": "$cyan" },
+        { "type": "chamferRect", "showIf": "roadApEnabled", "x": 252, "y": 14, "w": 96, "h": 48, "chamfer": 8, "bgTop": "#D414243A", "bgBot": "#EC0A1424", "borderW": 1.4, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "icon", "showIf": "roadApEnabled", "icon": "autoCruise", "cx": 272, "cy": 38, "r": 11, "color": "$magenta" },
+        { "type": "text", "showIf": "roadApEnabled", "x": 290, "y": 29, "align": "left", "text": "{apMode}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$white" },
+        { "type": "text", "showIf": "roadApEnabled", "x": 290, "y": 46, "align": "left", "text": "{apState}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" }
+      ]
+    },
+
+    // =========================================================================
+    // 2. SEA — HOLO MARINE HELM (w4 shares Infotainment)
+    // =========================================================================
+    "sea_w0_analog": {
+      "width": 360,
+      "height": 224,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 356, "h": 220, "chamfer": 14, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.8, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 28, "y": 22, "text": "THR", "font": "Segoe UI", "fontSize": 9, "bold": true, "color": "$cyan" },
+        { "type": "bar", "x": 20, "y": 34, "w": 16, "h": 152, "vertical": true, "cornerR": 3, "bind": "throttleFrac", "color": "$cyan", "trackCol": "$track" },
+        { "type": "text", "x": 54, "y": 22, "text": "PROP", "font": "Segoe UI", "fontSize": 9, "bold": true, "color": "$violet" },
+        { "type": "bar", "x": 46, "y": 34, "w": 14, "h": 152, "vertical": true, "cornerR": 3, "bind": "rpmFrac", "color": "$violet", "trackCol": "$track" },
+        { "type": "circle", "cx": 168, "cy": 110, "r": 86, "bgTop": "#E00E1B30", "bgBot": "#F0060B16", "borderW": 1.8, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "segmentedArc", "cx": 168, "cy": 110, "r": 74, "startDeg": 135, "sweepDeg": 270, "segments": 22, "gapDeg": 3, "thickness": 6, "bind": "speedFrac", "color": "$cyan", "color2": "$violet", "color3": "$magenta", "trackCol": "$track" },
+        { "type": "needle", "cx": 168, "cy": 110, "r": 64, "rInner": 12, "startDeg": 135, "sweepDeg": 270, "thickness": 3.5, "bind": "speedFrac", "color": "$magenta", "hubR": 7, "hubCol": "$cyan" },
+        { "type": "text", "x": 168, "y": 144, "text": "{speed}", "font": "Bahnschrift", "fontSize": 22, "bold": true, "color": "$white" },
+        { "type": "text", "x": 168, "y": 164, "text": "{speedUnit}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 272, "y": 42, "align": "left", "text": "FUEL {fuelPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "bar", "x": 272, "y": 54, "w": 70, "h": 9, "cornerR": 3, "bind": "fuelFrac", "color": "$cyan", "trackCol": "$track" },
+        { "type": "text", "x": 272, "y": 92, "align": "left", "text": "ENG {engPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$emerald" },
+        { "type": "bar", "x": 272, "y": 104, "w": 70, "h": 9, "cornerR": 3, "bind": "engineFrac", "color": "$emerald", "trackCol": "$track" },
+        { "type": "text", "x": 272, "y": 142, "align": "left", "text": "HULL {bodyPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$violet" },
+        { "type": "bar", "x": 272, "y": 154, "w": 70, "h": 9, "cornerR": 3, "bind": "bodyFrac", "color": "$violet", "trackCol": "$track" }
+      ]
+    },
+    "sea_w0_digital": {
+      "width": 360,
+      "height": 182,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 356, "h": 178, "chamfer": 14, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.8, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "icon", "icon": "propeller", "cx": 26, "cy": 24, "r": 10, "color": "$cyan" },
+        { "type": "text", "x": 42, "y": 24, "align": "left", "text": "HOLO MARINE HELM", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 340, "y": 24, "align": "right", "text": "{anchorState}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$emerald" },
+        { "type": "sevenSeg", "x": 108, "y": 90, "fontSize": 50, "skew": 0.12, "text": "{speed}", "color": "$white" },
+        { "type": "text", "x": 182, "y": 78, "align": "left", "text": "{speedUnit}", "font": "Segoe UI", "fontSize": 10.5, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 182, "y": 98, "align": "left", "text": "{rpm} RPM", "font": "Bahnschrift", "fontSize": 12, "bold": true, "color": "$violet" },
+        { "type": "bar", "x": 284, "y": 54, "w": 16, "h": 72, "vertical": true, "cornerR": 3, "bind": "throttleFrac", "color": "$cyan", "trackCol": "$track" },
+        { "type": "bar", "x": 318, "y": 54, "w": 16, "h": 72, "vertical": true, "cornerR": 3, "bind": "rpmFrac", "color": "$magenta", "trackCol": "$track" },
+        { "type": "bar", "x": 20, "y": 152, "w": 96, "h": 8, "cornerR": 3, "bind": "fuelFrac", "color": "$cyan", "trackCol": "$track" },
+        { "type": "bar", "x": 132, "y": 152, "w": 96, "h": 8, "cornerR": 3, "bind": "engineFrac", "color": "$emerald", "trackCol": "$track" },
+        { "type": "bar", "x": 244, "y": 152, "w": 96, "h": 8, "cornerR": 3, "bind": "bodyFrac", "color": "$violet", "trackCol": "$track" }
+      ]
+    },
+    "sea_w1_analog": {
+      "width": 220,
+      "height": 220,
+      "circularAnalog": true,
+      "layers": [
+        { "type": "circle", "cx": 110, "cy": 110, "r": 102, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 2.0, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "ticks", "cx": 110, "cy": 110, "r": 86, "startDeg": 0, "sweepDeg": 360, "majorSteps": 12, "minorSteps": 3, "minVal": 0, "maxVal": 360, "thickness": 1.3, "color": "$cyan", "color2": "$muted", "drawLabels": false },
+        { "type": "needle", "cx": 110, "cy": 110, "r": 78, "rInner": 12, "startDeg": -90, "sweepDeg": 360, "thickness": 3.4, "bind": "headingFrac", "color": "$magenta", "hubR": 6.5, "hubCol": "$cyan" },
+        { "type": "text", "x": 110, "y": 54, "text": "{cardinal}", "font": "Bahnschrift", "fontSize": 16, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 110, "y": 146, "text": "{heading}", "font": "Bahnschrift", "fontSize": 18, "bold": true, "color": "$white" },
+        { "type": "icon", "icon": "boatStern", "cx": 110, "cy": 176, "r": 14, "color": "$violet" }
+      ]
+    },
+    "sea_w1_digital": {
+      "width": 264,
+      "height": 110,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 260, "h": 106, "chamfer": 12, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 16, "y": 20, "align": "left", "text": "MARINE COMPASS", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 248, "y": 20, "align": "right", "text": "HEEL {roll}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$magenta" },
+        { "type": "text", "x": 74, "y": 64, "text": "{heading}", "font": "Bahnschrift", "fontSize": 30, "bold": true, "color": "$white" },
+        { "type": "text", "x": 146, "y": 64, "text": "{cardinal}", "font": "Bahnschrift", "fontSize": 22, "bold": true, "color": "$cyan" },
+        { "type": "icon", "icon": "boatStern", "cx": 216, "cy": 64, "r": 22, "color": "$violet" }
+      ]
+    },
+    "sea_w2_analog": {
+      "width": 268,
+      "height": 144,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 264, "h": 140, "chamfer": 12, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 16, "y": 20, "align": "left", "text": "SEABED SONAR", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 252, "y": 20, "align": "right", "text": "{depth}", "font": "Bahnschrift", "fontSize": 14, "bold": true, "color": "$white" },
+        { "type": "domainGraphic", "graphic": "seabedSonar", "x": 14, "y": 34, "w": 240, "h": 72, "color": "$cyan" },
+        { "type": "text", "x": 16, "y": 124, "align": "left", "text": "SWELL {swell}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$muted" },
+        { "type": "text", "x": 252, "y": 124, "align": "right", "text": "WIND {wind}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$violet" }
+      ]
+    },
+    "sea_w2_digital": {
+      "width": 268,
+      "height": 140,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 264, "h": 136, "chamfer": 10, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "text", "x": 16, "y": 18, "align": "left", "text": "DEPTH CONTOUR", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$violet" },
+        { "type": "text", "x": 252, "y": 18, "align": "right", "text": "{depth}", "font": "Bahnschrift", "fontSize": 14, "bold": true, "color": "$cyan" },
+        { "type": "domainGraphic", "graphic": "seabedSonar", "x": 14, "y": 32, "w": 240, "h": 72, "color": "$magenta" },
+        { "type": "text", "x": 16, "y": 120, "align": "left", "text": "SWELL {swell}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$muted" },
+        { "type": "text", "x": 252, "y": 120, "align": "right", "text": "WIND {wind}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" }
+      ]
+    },
+    "sea_w3_analog": {
+      "width": 244,
+      "height": 50,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 240, "h": 46, "chamfer": 9, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "icon", "icon": "anchor", "cx": 30, "cy": 25, "r": 12, "color": "$cyan" },
+        { "type": "text", "x": 48, "y": 25, "align": "left", "text": "{anchorState}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$white" },
+        { "type": "icon", "icon": "hull", "cx": 168, "cy": 25, "r": 11, "color": "$violet" },
+        { "type": "text", "x": 228, "y": 25, "align": "right", "text": "{bodyPct}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$emerald" }
+      ]
+    },
+    "sea_w3_digital": {
+      "width": 244,
+      "height": 48,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 240, "h": 44, "chamfer": 8, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "icon", "icon": "anchor", "cx": 30, "cy": 24, "r": 11, "color": "$magenta" },
+        { "type": "text", "x": 48, "y": 24, "align": "left", "text": "{anchorState}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$cyan" },
+        { "type": "icon", "icon": "propeller", "cx": 162, "cy": 24, "r": 11, "color": "$emerald" },
+        { "type": "text", "x": 228, "y": 24, "align": "right", "text": "{engPct}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$white" }
+      ]
+    },
+
+    // =========================================================================
+    // 3. AIR / PLANES — HOLO AVIONICS SUITE (w5 shares Infotainment)
+    // =========================================================================
+    "air_w0_analog": {
+      "width": 316,
+      "height": 292,
+      "circularAnalog": true,
+      "layers": [
+        { "type": "circle", "cx": 158, "cy": 124, "r": 116, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 2.0, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "arc", "cx": 158, "cy": 124, "r": 100, "startDeg": 135, "sweepDeg": 195, "thickness": 5, "bind": "const1", "color": "$emerald", "trackCol": "#00000000" },
+        { "type": "arc", "cx": 158, "cy": 124, "r": 100, "startDeg": 330, "sweepDeg": 45, "thickness": 5, "bind": "const1", "color": "$amber", "trackCol": "#00000000" },
+        { "type": "arc", "cx": 158, "cy": 124, "r": 100, "startDeg": 375, "sweepDeg": 30, "thickness": 5, "bind": "const1", "color": "$alert", "trackCol": "#00000000" },
+        { "type": "ticks", "cx": 158, "cy": 124, "r": 90, "startDeg": 135, "sweepDeg": 270, "majorSteps": 8, "minorSteps": 2, "minVal": 0, "maxVal": "autoSpeed", "thickness": 1.4, "fontSize": 9.5, "color": "$white", "color2": "$muted" },
+        { "type": "needle", "cx": 158, "cy": 124, "r": 84, "rInner": 14, "startDeg": 135, "sweepDeg": 270, "thickness": 3.8, "bind": "speedFrac", "color": "$cyan", "hubR": 7.5, "hubCol": "$magenta" },
+        { "type": "text", "x": 158, "y": 164, "text": "{speed} {speedUnit}", "font": "Bahnschrift", "fontSize": 18, "bold": true, "color": "$white" },
+        { "type": "chamferRect", "x": 34, "y": 248, "w": 248, "h": 36, "chamfer": 8, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.4, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "text", "x": 50, "y": 266, "align": "left", "text": "THR", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "bar", "x": 86, "y": 262, "w": 138, "h": 8, "cornerR": 3, "bind": "throttleFrac", "color": "$cyan", "trackCol": "$track" },
+        { "type": "text", "x": 268, "y": 266, "align": "right", "text": "{thrPct}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$white" }
+      ]
+    },
+    "air_w0_digital": {
+      "width": 164,
+      "height": 236,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 160, "h": 232, "chamfer": 12, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.8, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 82, "y": 20, "text": "AIRSPEED", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "bar", "x": 18, "y": 36, "w": 14, "h": 154, "vertical": true, "cornerR": 3, "bind": "speedFrac", "color": "$cyan", "warnAbove": 0.85, "warnCol": "$magenta", "trackCol": "$track" },
+        { "type": "text", "x": 98, "y": 98, "text": "{speed}", "font": "Bahnschrift", "fontSize": 34, "bold": true, "color": "$white" },
+        { "type": "text", "x": 98, "y": 124, "text": "{speedUnit}", "font": "Segoe UI", "fontSize": 10.5, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 98, "y": 158, "text": "THR {thrPct}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$emerald" },
+        { "type": "text", "x": 82, "y": 212, "text": "FUEL {fuelPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$muted" }
+      ]
+    },
+    "air_w1_analog": {
+      "width": 220,
+      "height": 220,
+      "circularAnalog": true,
+      "layers": [
+        { "type": "circle", "cx": 110, "cy": 110, "r": 102, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 2.0, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "domainGraphic", "graphic": "artificialHorizon", "cx": 110, "cy": 110, "r": 86, "color": "$cyan", "warnCol": "$magenta" },
+        { "type": "text", "x": 110, "y": 36, "text": "P {pitch}  R {roll}", "font": "Segoe UI", "fontSize": 9, "bold": true, "color": "$white", "shadow": true }
+      ]
+    },
+    "air_w1_digital": {
+      "width": 220,
+      "height": 200,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 216, "h": 196, "chamfer": 14, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.8, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "domainGraphic", "graphic": "artificialHorizon", "cx": 110, "cy": 96, "r": 74, "color": "$cyan", "warnCol": "$magenta" },
+        { "type": "text", "x": 18, "y": 180, "align": "left", "text": "PITCH {pitch}", "font": "Bahnschrift", "fontSize": 10.5, "bold": true, "color": "$white" },
+        { "type": "text", "x": 202, "y": 180, "align": "right", "text": "ROLL {roll}", "font": "Bahnschrift", "fontSize": 10.5, "bold": true, "color": "$cyan" }
+      ]
+    },
+    "air_w2_analog": {
+      "width": 220,
+      "height": 220,
+      "circularAnalog": true,
+      "layers": [
+        { "type": "circle", "cx": 110, "cy": 110, "r": 102, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 2.0, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "ticks", "cx": 110, "cy": 110, "r": 86, "startDeg": -90, "sweepDeg": 324, "majorSteps": 9, "minorSteps": 2, "minVal": 0, "maxVal": 9, "thickness": 1.3, "fontSize": 9.5, "color": "$white", "color2": "$muted" },
+        { "type": "needle", "cx": 110, "cy": 110, "r": 78, "rInner": 12, "startDeg": -90, "sweepDeg": 360, "thickness": 3.4, "bind": "altFrac", "color": "$cyan", "hubR": 6.5, "hubCol": "$violet" },
+        { "type": "text", "x": 110, "y": 76, "text": "ALTITUDE", "font": "Segoe UI", "fontSize": 8.5, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 110, "y": 142, "text": "{alt}", "font": "Bahnschrift", "fontSize": 15, "bold": true, "color": "$white" },
+        { "type": "text", "x": 110, "y": 162, "text": "AGL {agl}  •  VSI {vsi}", "font": "Segoe UI", "fontSize": 8.5, "bold": true, "color": "$muted" }
+      ]
+    },
+    "air_w2_digital": {
+      "width": 176,
+      "height": 236,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 172, "h": 232, "chamfer": 12, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.8, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 88, "y": 20, "text": "ALT / VSI", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "bar", "x": 142, "y": 38, "w": 14, "h": 150, "vertical": true, "centerZero": true, "cornerR": 3, "bind": "vsiFrac", "color": "$emerald", "negCol": "$magenta", "trackCol": "$track" },
+        { "type": "text", "x": 72, "y": 80, "text": "{alt}", "font": "Bahnschrift", "fontSize": 22, "bold": true, "color": "$white" },
+        { "type": "text", "x": 72, "y": 106, "text": "AGL {agl}", "font": "Segoe UI", "fontSize": 10.5, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 72, "y": 140, "text": "VSI {vsi}", "font": "Bahnschrift", "fontSize": 12, "bold": true, "color": "$emerald" },
+        { "type": "text", "showIf": "pullUpWarn", "x": 88, "y": 210, "text": "PULL UP!", "font": "Bahnschrift", "fontSize": 12, "bold": true, "color": "$alert" }
+      ]
+    },
+    "air_w3_analog": {
+      "width": 220,
+      "height": 220,
+      "circularAnalog": true,
+      "layers": [
+        { "type": "circle", "cx": 110, "cy": 110, "r": 102, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 2.0, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "ticks", "cx": 110, "cy": 110, "r": 86, "startDeg": 0, "sweepDeg": 360, "majorSteps": 12, "minorSteps": 3, "minVal": 0, "maxVal": 360, "thickness": 1.3, "color": "$cyan", "color2": "$muted", "drawLabels": false },
+        { "type": "needle", "cx": 110, "cy": 110, "r": 78, "rInner": 12, "startDeg": -90, "sweepDeg": 360, "thickness": 3.2, "bind": "headingFrac", "color": "$magenta", "hubR": 6.5, "hubCol": "$cyan" },
+        { "type": "text", "x": 110, "y": 58, "text": "HSI {cardinal}", "font": "Bahnschrift", "fontSize": 13, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 110, "y": 144, "text": "{heading}", "font": "Bahnschrift", "fontSize": 18, "bold": true, "color": "$white" },
+        { "type": "text", "x": 110, "y": 168, "text": "WIND {wind}", "font": "Segoe UI", "fontSize": 9, "bold": true, "color": "$violet" }
+      ]
+    },
+    "air_w3_digital": {
+      "width": 280,
+      "height": 66,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 276, "h": 62, "chamfer": 10, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 20, "y": 20, "align": "left", "text": "HEADING", "font": "Segoe UI", "fontSize": 9, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 20, "y": 42, "align": "left", "text": "{heading} {cardinal}", "font": "Bahnschrift", "fontSize": 17, "bold": true, "color": "$white" },
+        { "type": "text", "x": 260, "y": 20, "align": "right", "text": "WIND", "font": "Segoe UI", "fontSize": 9, "bold": true, "color": "$violet" },
+        { "type": "text", "x": 260, "y": 42, "align": "right", "text": "{wind}", "font": "Bahnschrift", "fontSize": 14, "bold": true, "color": "$cyan" }
+      ]
+    },
+    "air_w4_analog": {
+      "width": 268,
+      "height": 114,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 264, "h": 110, "chamfer": 12, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 16, "y": 18, "align": "left", "text": "EICAS  •  {gearState}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "icon", "icon": "threeGreenGear", "cx": 226, "cy": 22, "r": 12, "color": "$emerald" },
+        { "type": "bar", "x": 16, "y": 40, "w": 188, "h": 8, "cornerR": 3, "bind": "fuelFrac", "color": "$cyan", "trackCol": "$track" },
+        { "type": "text", "x": 252, "y": 44, "align": "right", "text": "F {fuelPct}", "font": "Bahnschrift", "fontSize": 10, "bold": true, "color": "$white" },
+        { "type": "bar", "x": 16, "y": 62, "w": 188, "h": 8, "cornerR": 3, "bind": "engineFrac", "color": "$emerald", "trackCol": "$track" },
+        { "type": "text", "x": 252, "y": 66, "align": "right", "text": "E {engPct}", "font": "Bahnschrift", "fontSize": 10, "bold": true, "color": "$white" },
+        { "type": "bar", "x": 16, "y": 84, "w": 188, "h": 8, "cornerR": 3, "bind": "bodyFrac", "color": "$violet", "trackCol": "$track" },
+        { "type": "text", "x": 252, "y": 88, "align": "right", "text": "A {bodyPct}", "font": "Bahnschrift", "fontSize": 10, "bold": true, "color": "$white" }
+      ]
+    },
+    "air_w4_digital": {
+      "width": 268,
+      "height": 110,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 264, "h": 106, "chamfer": 10, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "text", "x": 16, "y": 18, "align": "left", "text": "{gearState}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$cyan" },
+        { "type": "icon", "icon": "threeGreenGear", "cx": 224, "cy": 22, "r": 12, "color": "$emerald" },
+        { "type": "bar", "x": 16, "y": 40, "w": 188, "h": 8, "cornerR": 3, "bind": "fuelFrac", "color": "$cyan", "trackCol": "$track" },
+        { "type": "text", "x": 252, "y": 44, "align": "right", "text": "F {fuelPct}", "font": "Bahnschrift", "fontSize": 10, "bold": true, "color": "$white" },
+        { "type": "bar", "x": 16, "y": 62, "w": 188, "h": 8, "cornerR": 3, "bind": "engineFrac", "color": "$emerald", "trackCol": "$track" },
+        { "type": "text", "x": 252, "y": 66, "align": "right", "text": "E {engPct}", "font": "Bahnschrift", "fontSize": 10, "bold": true, "color": "$white" },
+        { "type": "bar", "x": 16, "y": 84, "w": 188, "h": 8, "cornerR": 3, "bind": "bodyFrac", "color": "$magenta", "trackCol": "$track" },
+        { "type": "text", "x": 252, "y": 88, "align": "right", "text": "A {bodyPct}", "font": "Bahnschrift", "fontSize": 10, "bold": true, "color": "$white" }
+      ]
+    },
+
+    // =========================================================================
+    // 4. HELICOPTERS (w2/w3 share Alt/Heading, w5 shares Infotainment)
+    // =========================================================================
+    "helicopter_w0_analog": {
+      "width": 356,
+      "height": 224,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 352, "h": 220, "chamfer": 14, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.8, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 30, "y": 22, "text": "COLL", "font": "Segoe UI", "fontSize": 9, "bold": true, "color": "$cyan" },
+        { "type": "bar", "x": 22, "y": 34, "w": 16, "h": 156, "vertical": true, "cornerR": 3, "bind": "heliTorqueFrac", "color": "$magenta", "trackCol": "$track" },
+        { "type": "circle", "cx": 154, "cy": 112, "r": 88, "bgTop": "#E00E1B30", "bgBot": "#F0060B16", "borderW": 1.8, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "arc", "cx": 154, "cy": 112, "r": 76, "startDeg": 135, "sweepDeg": 270, "thickness": 7, "bind": "heliRotorFrac", "color": "$emerald", "alertBelow": 0.45, "alertCol": "$alert", "trackCol": "$track" },
+        { "type": "arc", "cx": 154, "cy": 112, "r": 63, "startDeg": 135, "sweepDeg": 270, "thickness": 5.5, "bind": "heliTorqueFrac", "color": "$cyan", "warnAbove": 0.85, "warnCol": "$magenta", "trackCol": "$track" },
+        { "type": "text", "x": 154, "y": 96, "text": "NR {heliNr}", "font": "Bahnschrift", "fontSize": 17, "bold": true, "color": "$white" },
+        { "type": "text", "x": 154, "y": 118, "text": "TRQ {heliTrq}", "font": "Bahnschrift", "fontSize": 12.5, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 154, "y": 148, "text": "{speed} {speedUnit}", "font": "Segoe UI", "fontSize": 11, "bold": true, "color": "$violet" },
+        { "type": "text", "x": 262, "y": 46, "align": "left", "text": "FUEL {fuelPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "bar", "x": 262, "y": 58, "w": 74, "h": 9, "cornerR": 3, "bind": "fuelFrac", "color": "$cyan", "trackCol": "$track" },
+        { "type": "text", "x": 262, "y": 98, "align": "left", "text": "MAIN {heliNr}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$emerald" },
+        { "type": "bar", "x": 262, "y": 110, "w": 74, "h": 9, "cornerR": 3, "bind": "heliRotorFrac", "color": "$emerald", "trackCol": "$track" },
+        { "type": "text", "x": 262, "y": 150, "align": "left", "text": "TAIL {heliTailPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$violet" },
+        { "type": "bar", "x": 262, "y": 162, "w": 74, "h": 9, "cornerR": 3, "bind": "heliTailFrac", "color": "$violet", "alertBelow": 0.5, "alertCol": "$alert", "trackCol": "$track" }
+      ]
+    },
+    "helicopter_w0_digital": {
+      "width": 360,
+      "height": 182,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 356, "h": 178, "chamfer": 14, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.8, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 20, "y": 22, "align": "left", "text": "ROTOR TELEMETRY", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 340, "y": 22, "align": "right", "text": "NR {heliNr}  |  TRQ {heliTrq}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$emerald" },
+        { "type": "segmentedBar", "x": 20, "y": 38, "w": 320, "h": 12, "segments": 24, "gapDeg": 3, "cornerR": 2, "bind": "heliTorqueFrac", "color": "$cyan", "color2": "$violet", "color3": "$magenta", "trackCol": "$track" },
+        { "type": "sevenSeg", "x": 116, "y": 100, "fontSize": 50, "skew": 0.12, "text": "{speed}", "color": "$white" },
+        { "type": "text", "x": 192, "y": 90, "align": "left", "text": "{speedUnit}", "font": "Segoe UI", "fontSize": 11, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 192, "y": 110, "align": "left", "text": "AGL {agl}", "font": "Bahnschrift", "fontSize": 13, "bold": true, "color": "$violet" },
+        { "type": "text", "x": 20, "y": 152, "align": "left", "text": "FUEL {fuelPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 180, "y": 152, "text": "MAIN {heliNr}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$emerald" },
+        { "type": "text", "x": 340, "y": 152, "align": "right", "text": "TAIL {heliTailPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$violet" }
+      ]
+    },
+    "helicopter_w1_analog": {
+      "width": 220,
+      "height": 220,
+      "circularAnalog": true,
+      "layers": [
+        { "type": "circle", "cx": 110, "cy": 110, "r": 102, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 2.0, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "domainGraphic", "graphic": "hoverScope", "cx": 110, "cy": 110, "r": 78, "color": "$cyan", "borderCol": "$violet" },
+        { "type": "text", "x": 110, "y": 34, "text": "HOVER SCOPE", "font": "Segoe UI", "fontSize": 9, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 110, "y": 184, "text": "AGL {agl}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$white" }
+      ]
+    },
+    "helicopter_w1_digital": {
+      "width": 220,
+      "height": 200,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 216, "h": 196, "chamfer": 14, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.8, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "text", "x": 110, "y": 18, "text": "2D DRIFT VECTOR", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "domainGraphic", "graphic": "hoverScope", "cx": 110, "cy": 102, "r": 68, "color": "$magenta", "borderCol": "$cyan" },
+        { "type": "text", "x": 110, "y": 182, "text": "RADAR AGL {agl}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$white" }
+      ]
+    },
+    "helicopter_w4_analog": {
+      "width": 268,
+      "height": 108,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 264, "h": 104, "chamfer": 10, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 16, "y": 18, "align": "left", "text": "ROTOR CAUTION", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "text", "showIf": "pullUpWarn", "x": 252, "y": 18, "align": "right", "text": "LOW ALT!", "font": "Bahnschrift", "fontSize": 10.5, "bold": true, "color": "$alert" },
+        { "type": "bar", "x": 16, "y": 38, "w": 186, "h": 8, "cornerR": 3, "bind": "heliRotorFrac", "color": "$emerald", "trackCol": "$track" },
+        { "type": "text", "x": 252, "y": 42, "align": "right", "text": "MR {heliNr}", "font": "Bahnschrift", "fontSize": 10, "bold": true, "color": "$white" },
+        { "type": "bar", "x": 16, "y": 60, "w": 186, "h": 8, "cornerR": 3, "bind": "heliTailFrac", "color": "$violet", "alertBelow": 0.5, "alertCol": "$alert", "trackCol": "$track" },
+        { "type": "text", "x": 252, "y": 64, "align": "right", "text": "TR {heliTailPct}", "font": "Bahnschrift", "fontSize": 10, "bold": true, "color": "$white" },
+        { "type": "bar", "x": 16, "y": 82, "w": 186, "h": 8, "cornerR": 3, "bind": "fuelFrac", "color": "$cyan", "trackCol": "$track" },
+        { "type": "text", "x": 252, "y": 86, "align": "right", "text": "F {fuelPct}", "font": "Bahnschrift", "fontSize": 10, "bold": true, "color": "$white" }
+      ]
+    },
+    "helicopter_w4_digital": {
+      "width": 268,
+      "height": 104,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 264, "h": 100, "chamfer": 10, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "text", "x": 16, "y": 18, "align": "left", "text": "SYSTEMS STATUS", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$violet" },
+        { "type": "bar", "x": 16, "y": 38, "w": 186, "h": 8, "cornerR": 3, "bind": "heliRotorFrac", "color": "$emerald", "trackCol": "$track" },
+        { "type": "text", "x": 252, "y": 42, "align": "right", "text": "MR {heliNr}", "font": "Bahnschrift", "fontSize": 10, "bold": true, "color": "$white" },
+        { "type": "bar", "x": 16, "y": 58, "w": 186, "h": 8, "cornerR": 3, "bind": "heliTailFrac", "color": "$cyan", "alertBelow": 0.5, "alertCol": "$alert", "trackCol": "$track" },
+        { "type": "text", "x": 252, "y": 62, "align": "right", "text": "TR {heliTailPct}", "font": "Bahnschrift", "fontSize": 10, "bold": true, "color": "$white" },
+        { "type": "bar", "x": 16, "y": 78, "w": 186, "h": 8, "cornerR": 3, "bind": "fuelFrac", "color": "$magenta", "trackCol": "$track" },
+        { "type": "text", "x": 252, "y": 82, "align": "right", "text": "F {fuelPct}", "font": "Bahnschrift", "fontSize": 10, "bold": true, "color": "$white" }
+      ]
+    },
+
+    // =========================================================================
+    // 5. MOTORCYCLES — 14K HOLO SUPERBIKE (w3/w4/w5 share Perf/GPS/Info)
+    // =========================================================================
+    "motorcycle_w0_analog": {
+      "width": 316,
+      "height": 292,
+      "circularAnalog": true,
+      "layers": [
+        { "type": "circle", "cx": 158, "cy": 124, "r": 116, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 2.2, "borderCol": "$magenta", "scaleOpacity": true },
+        { "type": "ledRow", "x": 112, "y": 70, "w": 92, "segments": 8, "r": 2.8, "bind": "rpmFrac", "color": "$cyan", "color2": "$violet", "color3": "$magenta", "trackCol": "$track" },
+        { "type": "ticks", "cx": 158, "cy": 124, "r": 92, "startDeg": 135, "sweepDeg": 270, "majorSteps": 7, "minorSteps": 2, "minVal": 0, "maxVal": 14, "thickness": 1.5, "fontSize": 10, "color": "$white", "color2": "$muted", "color3": "$magenta" },
+        { "type": "needle", "cx": 158, "cy": 124, "r": 84, "rInner": 14, "startDeg": 135, "sweepDeg": 270, "thickness": 4.0, "bind": "rpmFrac", "color": "$cyan", "hubR": 8, "hubCol": "$magenta" },
+        { "type": "text", "x": 158, "y": 164, "text": "{speed}  G{gear}", "font": "Bahnschrift", "fontSize": 22, "bold": true, "color": "$white" },
+        { "type": "text", "x": 158, "y": 188, "text": "{speedUnit}  •  14K", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "chamferRect", "x": 34, "y": 248, "w": 248, "h": 36, "chamfer": 8, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.4, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 48, "y": 266, "align": "left", "text": "FUEL {fuelPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "bar", "x": 116, "y": 262, "w": 84, "h": 8, "cornerR": 3, "bind": "fuelFrac", "color": "$cyan", "trackCol": "$track" },
+        { "type": "text", "x": 268, "y": 266, "align": "right", "text": "ENG {engPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$emerald" }
+      ]
+    },
+    "motorcycle_w0_digital": {
+      "width": 368,
+      "height": 174,
+      "layers": [
+        { "type": "chamferRect", "x": 4, "y": 4, "w": 360, "h": 166, "chamfer": 14, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 2.0, "borderCol": "$magenta", "scaleOpacity": true },
+        { "type": "ledRow", "x": 28, "y": 20, "w": 312, "segments": 18, "r": 3.5, "bind": "rpmFrac", "color": "$cyan", "color2": "$violet", "color3": "$magenta", "trackCol": "$track" },
+        { "type": "segmentedBar", "x": 22, "y": 32, "w": 324, "h": 12, "segments": 28, "gapDeg": 2.5, "cornerR": 2, "bind": "rpmFrac", "color": "$cyan", "color2": "$violet", "color3": "$magenta", "trackCol": "$track" },
+        { "type": "sevenSeg", "x": 130, "y": 96, "fontSize": 52, "skew": 0.14, "text": "{speed3}", "color": "$white" },
+        { "type": "text", "x": 224, "y": 82, "align": "left", "text": "{speedUnit}", "font": "Segoe UI", "fontSize": 10.5, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 224, "y": 104, "align": "left", "text": "{rpmK}K RPM", "font": "Bahnschrift", "fontSize": 13, "bold": true, "color": "$magenta" },
+        { "type": "chamferRect", "x": 300, "y": 58, "w": 44, "h": 56, "chamfer": 8, "bgTop": "#D4122238", "bgBot": "#EC081222", "borderW": 1.6, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 322, "y": 86, "text": "{gear}", "font": "Bahnschrift", "fontSize": 28, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 24, "y": 144, "align": "left", "text": "FUEL {fuelPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "bar", "x": 96, "y": 140, "w": 146, "h": 8, "cornerR": 3, "bind": "fuelFrac", "color": "$cyan", "trackCol": "$track" },
+        { "type": "text", "x": 344, "y": 144, "align": "right", "text": "ENG {engPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$emerald" }
+      ]
+    },
+    "motorcycle_w1_analog": {
+      "width": 236,
+      "height": 172,
+      "layers": [
+        { "type": "chamferRect", "x": 4, "y": 4, "w": 228, "h": 164, "chamfer": 14, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.8, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 118, "y": 20, "text": "LEAN ANGLE  •  {leanDeg}", "font": "Segoe UI", "fontSize": 10, "bold": true, "color": "$cyan" },
+        { "type": "domainGraphic", "graphic": "tiltingBike", "cx": 118, "cy": 96, "r": 54, "color": "$cyan", "color2": "$violet", "alertCol": "$magenta" },
+        { "type": "text", "x": 16, "y": 150, "align": "left", "text": "PEAK {peakLeanL}", "font": "Bahnschrift", "fontSize": 10.5, "bold": true, "color": "$muted" },
+        { "type": "text", "x": 220, "y": 150, "align": "right", "text": "PEAK {peakLeanR}", "font": "Bahnschrift", "fontSize": 10.5, "bold": true, "color": "$muted" },
+        { "type": "text", "showIf": "wheelie", "x": 118, "y": 150, "text": "WHEELIE!", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$magenta" }
+      ]
+    },
+    "motorcycle_w1_digital": {
+      "width": 236,
+      "height": 166,
+      "layers": [
+        { "type": "chamferRect", "x": 4, "y": 4, "w": 228, "h": 158, "chamfer": 12, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.8, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "text", "x": 16, "y": 20, "align": "left", "text": "BANK", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$violet" },
+        { "type": "text", "x": 220, "y": 20, "align": "right", "text": "{leanDeg}", "font": "Bahnschrift", "fontSize": 13, "bold": true, "color": "$white" },
+        { "type": "domainGraphic", "graphic": "tiltingBike", "cx": 118, "cy": 88, "r": 48, "color": "$magenta", "color2": "$cyan", "alertCol": "$alert" },
+        { "type": "bar", "x": 18, "y": 140, "w": 200, "h": 8, "cornerR": 3, "centerZero": true, "bind": "rollFrac", "color": "$cyan", "negCol": "$magenta", "trackCol": "$track" }
+      ]
+    },
+    "motorcycle_w2_analog": {
+      "width": 244,
+      "height": 50,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 240, "h": 46, "chamfer": 9, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "icon", "icon": "headlight", "cx": 38, "cy": 25, "r": 12, "color": "$muted" },
+        { "type": "icon", "icon": "motoTyreFront", "cx": 96, "cy": 25, "r": 12, "color": "$cyan", "alertCol": "$alert" },
+        { "type": "icon", "icon": "motoTyreRear", "cx": 148, "cy": 25, "r": 12, "color": "$cyan", "alertCol": "$alert" },
+        { "type": "icon", "icon": "wheelie", "cx": 204, "cy": 25, "r": 12, "color": "$muted", "warnCol": "$magenta" }
+      ]
+    },
+    "motorcycle_w2_digital": {
+      "width": 244,
+      "height": 48,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 240, "h": 44, "chamfer": 8, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "icon", "icon": "headlight", "cx": 38, "cy": 24, "r": 12, "color": "$muted" },
+        { "type": "icon", "icon": "motoTyreFront", "cx": 96, "cy": 24, "r": 12, "color": "$violet", "alertCol": "$alert" },
+        { "type": "icon", "icon": "motoTyreRear", "cx": 148, "cy": 24, "r": 12, "color": "$violet", "alertCol": "$alert" },
+        { "type": "icon", "icon": "wheelie", "cx": 204, "cy": 24, "r": 12, "color": "$muted", "warnCol": "$cyan" }
+      ]
+    },
+
+    // =========================================================================
+    // 6. COMMERCIAL — HOLO HEAVY RIG (w3/w4/w5 share Perf/GPS/Info)
+    // =========================================================================
+    "commercial_w0_analog": {
+      "width": 376,
+      "height": 224,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 372, "h": 220, "chamfer": 14, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.8, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "text", "x": 34, "y": 22, "text": "AIR", "font": "Segoe UI", "fontSize": 9, "bold": true, "color": "$emerald" },
+        { "type": "bar", "x": 24, "y": 36, "w": 18, "h": 146, "vertical": true, "cornerR": 3, "bind": "airBrakePsiFrac", "color": "$emerald", "warnBelow": 0.55, "warnCol": "$amber", "alertBelow": 0.35, "alertCol": "$alert", "trackCol": "$track" },
+        { "type": "text", "x": 34, "y": 198, "text": "{airPsi}", "font": "Bahnschrift", "fontSize": 9.5, "bold": true, "color": "$white" },
+        { "type": "circle", "cx": 162, "cy": 112, "r": 88, "bgTop": "#E00E1B30", "bgBot": "#F0060B16", "borderW": 1.8, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "arc", "cx": 162, "cy": 112, "r": 76, "startDeg": 225, "sweepDeg": 90, "thickness": 6, "bind": "const1", "color": "$emerald", "trackCol": "#00000000" },
+        { "type": "ticks", "cx": 162, "cy": 112, "r": 72, "startDeg": 135, "sweepDeg": 270, "majorSteps": 6, "minorSteps": 2, "minVal": 0, "maxVal": 30, "thickness": 1.4, "fontSize": 9.5, "color": "$white", "color2": "$muted" },
+        { "type": "needle", "cx": 162, "cy": 112, "r": 66, "rInner": 12, "startDeg": 135, "sweepDeg": 270, "thickness": 3.8, "bind": "rpmFrac", "color": "$magenta", "hubR": 7, "hubCol": "$cyan" },
+        { "type": "text", "x": 162, "y": 146, "text": "{speed} {speedUnit}", "font": "Bahnschrift", "fontSize": 17, "bold": true, "color": "$white" },
+        { "type": "text", "x": 162, "y": 166, "text": "GEAR {gear}", "font": "Segoe UI", "fontSize": 10, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 268, "y": 46, "align": "left", "text": "FUEL {fuelPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "bar", "x": 268, "y": 58, "w": 86, "h": 10, "cornerR": 3, "bind": "fuelFrac", "color": "$cyan", "trackCol": "$track" },
+        { "type": "text", "x": 268, "y": 98, "align": "left", "text": "ENG {engPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$emerald" },
+        { "type": "bar", "x": 268, "y": 110, "w": 86, "h": 10, "cornerR": 3, "bind": "engineFrac", "color": "$emerald", "trackCol": "$track" },
+        { "type": "text", "x": 268, "y": 152, "align": "left", "text": "GRADE {gradePct}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$amber" }
+      ]
+    },
+    "commercial_w0_digital": {
+      "width": 368,
+      "height": 182,
+      "layers": [
+        { "type": "chamferRect", "x": 4, "y": 4, "w": 360, "h": 174, "chamfer": 14, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.8, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "text", "x": 22, "y": 22, "align": "left", "text": "DIESEL ECO-TORQUE", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$emerald" },
+        { "type": "text", "x": 344, "y": 22, "align": "right", "text": "{airPsi}", "font": "Bahnschrift", "fontSize": 12, "bold": true, "color": "$cyan" },
+        { "type": "segmentedBar", "x": 22, "y": 36, "w": 324, "h": 12, "segments": 20, "gapDeg": 3, "cornerR": 2, "bind": "rpmFrac", "color": "$emerald", "color2": "$cyan", "color3": "$magenta", "trackCol": "$track" },
+        { "type": "sevenSeg", "x": 126, "y": 98, "fontSize": 50, "skew": 0.10, "text": "{speed3}", "color": "$white" },
+        { "type": "text", "x": 220, "y": 84, "align": "left", "text": "{speedUnit}", "font": "Segoe UI", "fontSize": 10.5, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 220, "y": 106, "align": "left", "text": "{rpm} RPM", "font": "Bahnschrift", "fontSize": 12, "bold": true, "color": "$muted" },
+        { "type": "chamferRect", "x": 298, "y": 60, "w": 46, "h": 56, "chamfer": 8, "bgTop": "#D4122238", "bgBot": "#EC081222", "borderW": 1.6, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "text", "x": 321, "y": 88, "text": "{gear}", "font": "Bahnschrift", "fontSize": 28, "bold": true, "color": "$cyan" },
+        { "type": "bar", "x": 22, "y": 148, "w": 152, "h": 9, "cornerR": 3, "bind": "fuelFrac", "color": "$cyan", "trackCol": "$track" },
+        { "type": "bar", "x": 192, "y": 148, "w": 152, "h": 9, "cornerR": 3, "bind": "airBrakePsiFrac", "color": "$emerald", "trackCol": "$track" }
+      ]
+    },
+    "commercial_w1_analog": {
+      "width": 256,
+      "height": 134,
+      "layers": [
+        { "type": "chamferRect", "x": 4, "y": 4, "w": 248, "h": 126, "chamfer": 12, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.8, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "text", "x": 16, "y": 20, "align": "left", "text": "{hitchState}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 240, "y": 20, "align": "right", "text": "GRADE {gradePct}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$white" },
+        { "type": "domainGraphic", "graphic": "semiRig", "cx": 128, "cy": 72, "w": 170, "h": 54, "color": "$cyan", "color2": "$violet", "negCol": "$emerald", "warnCol": "$amber", "bgBot": "$bgBot" },
+        { "type": "bar", "x": 20, "y": 110, "w": 216, "h": 8, "cornerR": 3, "centerZero": true, "bind": "commGradeFrac", "color": "$amber", "negCol": "$cyan", "trackCol": "$track" }
+      ]
+    },
+    "commercial_w1_digital": {
+      "width": 256,
+      "height": 130,
+      "layers": [
+        { "type": "chamferRect", "x": 4, "y": 4, "w": 248, "h": 122, "chamfer": 10, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 16, "y": 18, "align": "left", "text": "{hitchState}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$emerald" },
+        { "type": "text", "x": 240, "y": 18, "align": "right", "text": "{gradePct}", "font": "Bahnschrift", "fontSize": 12, "bold": true, "color": "$white" },
+        { "type": "domainGraphic", "graphic": "semiRig", "cx": 128, "cy": 68, "w": 166, "h": 50, "color": "$magenta", "color2": "$cyan", "negCol": "$emerald", "warnCol": "$amber", "bgBot": "$bgBot" },
+        { "type": "bar", "x": 20, "y": 106, "w": 216, "h": 8, "cornerR": 3, "centerZero": true, "bind": "commGradeFrac", "color": "$amber", "negCol": "$cyan", "trackCol": "$track" }
+      ]
+    },
+    "commercial_w2_analog": {
+      "width": 284,
+      "height": 50,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 280, "h": 46, "chamfer": 9, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "icon", "icon": "trailerHitch", "cx": 38, "cy": 25, "r": 12, "color": "$cyan" },
+        { "type": "icon", "icon": "airTank", "cx": 92, "cy": 25, "r": 12, "color": "$emerald" },
+        { "type": "icon", "icon": "parkBrake", "cx": 146, "cy": 25, "r": 12, "color": "$muted", "alertCol": "$alert" },
+        { "type": "icon", "icon": "headlight", "cx": 198, "cy": 25, "r": 12, "color": "$muted" },
+        { "type": "icon", "icon": "tpms", "cx": 248, "cy": 25, "r": 12, "color": "$muted", "alertCol": "$alert" }
+      ]
+    },
+    "commercial_w2_digital": {
+      "width": 284,
+      "height": 48,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 280, "h": 44, "chamfer": 8, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "icon", "icon": "trailerHitch", "cx": 38, "cy": 24, "r": 12, "color": "$emerald" },
+        { "type": "icon", "icon": "airTank", "cx": 92, "cy": 24, "r": 12, "color": "$cyan" },
+        { "type": "icon", "icon": "parkBrake", "cx": 146, "cy": 24, "r": 12, "color": "$muted", "alertCol": "$alert" },
+        { "type": "icon", "icon": "headlight", "cx": 198, "cy": 24, "r": 12, "color": "$muted" },
+        { "type": "icon", "icon": "tpms", "cx": 248, "cy": 24, "r": 12, "color": "$muted", "alertCol": "$alert" }
+      ]
+    },
+
+    // =========================================================================
+    // 7. EMERGENCY — HOLO PURSUIT INTERCEPTOR (w3/w4/w5 share Perf/GPS/Info)
+    // =========================================================================
+    "emergency_w0_analog": {
+      "width": 316,
+      "height": 292,
+      "circularAnalog": true,
+      "layers": [
+        { "type": "circle", "cx": 158, "cy": 124, "r": 116, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 2.2, "borderCol": "$blue", "scaleOpacity": true },
+        { "type": "arc", "showIf": "sirenActive", "cx": 158, "cy": 124, "r": 106, "startDeg": 195, "sweepDeg": 75, "thickness": 5.5, "bind": "const1", "color": "$alert", "trackCol": "#00000000" },
+        { "type": "arc", "showIf": "sirenActive", "cx": 158, "cy": 124, "r": 106, "startDeg": 270, "sweepDeg": 75, "thickness": 5.5, "bind": "const1", "color": "$blue", "trackCol": "#00000000" },
+        { "type": "ticks", "cx": 158, "cy": 124, "r": 92, "startDeg": 135, "sweepDeg": 270, "majorSteps": 8, "minorSteps": 2, "minVal": 0, "maxVal": "autoSpeed", "thickness": 1.4, "fontSize": 9.8, "color": "$white", "color2": "$muted", "color3": "$alert" },
+        { "type": "needle", "cx": 158, "cy": 124, "r": 84, "rInner": 14, "startDeg": 135, "sweepDeg": 270, "thickness": 4.0, "bind": "speedFrac", "color": "$cyan", "hubR": 8, "hubCol": "$blue" },
+        { "type": "text", "x": 158, "y": 82, "text": "{sirenState}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 158, "y": 164, "text": "{speed}  G{gear}", "font": "Bahnschrift", "fontSize": 22, "bold": true, "color": "$white" },
+        { "type": "chamferRect", "x": 30, "y": 248, "w": 256, "h": 38, "chamfer": 8, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.4, "borderCol": "$alert", "scaleOpacity": true },
+        { "type": "text", "x": 46, "y": 267, "align": "left", "text": "PEAK {peakSpeed} {speedUnit}", "font": "Bahnschrift", "fontSize": 11.5, "bold": true, "color": "$alert" },
+        { "type": "text", "x": 270, "y": 267, "align": "right", "text": "FUEL {fuelPct}", "font": "Segoe UI", "fontSize": 10, "bold": true, "color": "$cyan" }
+      ]
+    },
+    "emergency_w0_digital": {
+      "width": 368,
+      "height": 182,
+      "layers": [
+        { "type": "chamferRect", "x": 4, "y": 4, "w": 360, "h": 174, "chamfer": 14, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 2.0, "borderCol": "$blue", "scaleOpacity": true },
+        { "type": "rect", "x": 18, "y": 12, "w": 160, "h": 5, "color": "$alert", "showIf": "sirenActive" },
+        { "type": "rect", "x": 190, "y": 12, "w": 160, "h": 5, "color": "$blue", "showIf": "sirenActive" },
+        { "type": "text", "x": 22, "y": 30, "align": "left", "text": "INTERCEPTOR  •  {sirenState}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 344, "y": 30, "align": "right", "text": "PEAK {peakSpeed} {speedUnit}", "font": "Bahnschrift", "fontSize": 12, "bold": true, "color": "$alert" },
+        { "type": "sevenSeg", "x": 126, "y": 98, "fontSize": 52, "skew": 0.14, "text": "{speed3}", "color": "$white" },
+        { "type": "text", "x": 220, "y": 84, "align": "left", "text": "{speedUnit}", "font": "Segoe UI", "fontSize": 11, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 220, "y": 106, "align": "left", "text": "{rpmK}K RPM", "font": "Bahnschrift", "fontSize": 12.5, "bold": true, "color": "$muted" },
+        { "type": "chamferRect", "x": 298, "y": 60, "w": 46, "h": 56, "chamfer": 8, "bgTop": "#D4122238", "bgBot": "#EC081222", "borderW": 1.6, "borderCol": "$blue", "scaleOpacity": true },
+        { "type": "text", "x": 321, "y": 88, "text": "{gear}", "font": "Bahnschrift", "fontSize": 28, "bold": true, "color": "$cyan" },
+        { "type": "bar", "x": 22, "y": 150, "w": 152, "h": 8, "cornerR": 3, "bind": "fuelFrac", "color": "$cyan", "trackCol": "$track" },
+        { "type": "bar", "x": 192, "y": 150, "w": 152, "h": 8, "cornerR": 3, "bind": "engineFrac", "color": "$emerald", "trackCol": "$track" }
+      ]
+    },
+    "emergency_w1_analog": {
+      "width": 268,
+      "height": 122,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 264, "h": 118, "chamfer": 12, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.8, "borderCol": "$blue", "scaleOpacity": true },
+        { "type": "icon", "icon": "beacon", "cx": 28, "cy": 22, "r": 12, "color": "$alert" },
+        { "type": "text", "x": 48, "y": 22, "align": "left", "text": "{sirenState}", "font": "Bahnschrift", "fontSize": 13, "bold": true, "color": "$white" },
+        { "type": "text", "showIf": "emgCode23Enabled", "x": 252, "y": 22, "align": "right", "text": "YLD {yielded}  •  HLT {halted}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" },
+        { "type": "domainGraphic", "showIf": "emgCode23Enabled", "graphic": "makeWayHighway", "x": 16, "y": 40, "w": 236, "h": 66, "cornerR": 6 },
+        { "type": "text", "hideIf": "emgCode23Enabled", "x": 134, "y": 72, "text": "VANILLA SIREN MODE", "font": "Segoe UI", "fontSize": 11, "bold": true, "color": "$muted" }
+      ]
+    },
+    "emergency_w1_digital": {
+      "width": 268,
+      "height": 118,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 264, "h": 114, "chamfer": 10, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.8, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 16, "y": 20, "align": "left", "text": "{sirenState}", "font": "Bahnschrift", "fontSize": 13, "bold": true, "color": "$cyan" },
+        { "type": "text", "showIf": "emgCode23Enabled", "x": 252, "y": 20, "align": "right", "text": "MW {yielded}/{halted}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$blue" },
+        { "type": "domainGraphic", "showIf": "emgCode23Enabled", "graphic": "makeWayHighway", "x": 16, "y": 38, "w": 236, "h": 64, "cornerR": 5 },
+        { "type": "text", "hideIf": "emgCode23Enabled", "x": 134, "y": 72, "text": "BEACON  •  {sirenState}", "font": "Bahnschrift", "fontSize": 12, "bold": true, "color": "$white" }
+      ]
+    },
+    "emergency_w2_analog": {
+      "width": 284,
+      "height": 50,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 280, "h": 46, "chamfer": 9, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$blue", "scaleOpacity": true },
+        { "type": "icon", "icon": "beacon", "cx": 38, "cy": 25, "r": 12, "color": "$alert" },
+        { "type": "icon", "icon": "headlight", "cx": 92, "cy": 25, "r": 12, "color": "$muted" },
+        { "type": "icon", "icon": "parkBrake", "cx": 146, "cy": 25, "r": 12, "color": "$muted", "alertCol": "$alert" },
+        { "type": "icon", "icon": "doorLock", "cx": 198, "cy": 25, "r": 12, "color": "$muted", "warnCol": "$amber" },
+        { "type": "icon", "icon": "tpms", "cx": 248, "cy": 25, "r": 12, "color": "$muted", "alertCol": "$alert" }
+      ]
+    },
+    "emergency_w2_digital": {
+      "width": 284,
+      "height": 48,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 280, "h": 44, "chamfer": 8, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "icon", "icon": "beacon", "cx": 38, "cy": 24, "r": 12, "color": "$blue" },
+        { "type": "icon", "icon": "headlight", "cx": 92, "cy": 24, "r": 12, "color": "$muted" },
+        { "type": "icon", "icon": "parkBrake", "cx": 146, "cy": 24, "r": 12, "color": "$muted", "alertCol": "$alert" },
+        { "type": "icon", "icon": "doorLock", "cx": 198, "cy": 24, "r": 12, "color": "$muted", "warnCol": "$amber" },
+        { "type": "icon", "icon": "tpms", "cx": 248, "cy": 24, "r": 12, "color": "$muted", "alertCol": "$alert" }
+      ]
+    },
+
+    // =========================================================================
+    // 8. TRAINS — HOLO MAGLEV / ETCS CAB (w3 shares Infotainment)
+    // =========================================================================
+    "train_w0_analog": {
+      "width": 384,
+      "height": 224,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 380, "h": 220, "chamfer": 14, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.8, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 34, "y": 22, "text": "NOTCH", "font": "Segoe UI", "fontSize": 9, "bold": true, "color": "$cyan" },
+        { "type": "bar", "x": 24, "y": 36, "w": 18, "h": 140, "vertical": true, "cornerR": 3, "bind": "trainNotchFrac", "color": "$cyan", "alertBelow": 0.15, "alertCol": "$alert", "trackCol": "$track" },
+        { "type": "text", "x": 34, "y": 194, "text": "{trainNotch}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$white" },
+        { "type": "circle", "cx": 192, "cy": 116, "r": 86, "bgTop": "#E00E1B30", "bgBot": "#F0060B16", "borderW": 1.8, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "arc", "cx": 192, "cy": 116, "r": 74, "startDeg": 180, "sweepDeg": 180, "thickness": 6, "bind": "trainTargetFrac", "color": "$amber", "trackCol": "$track" },
+        { "type": "ticks", "cx": 192, "cy": 116, "r": 70, "startDeg": 180, "sweepDeg": 180, "majorSteps": 6, "minorSteps": 2, "minVal": 0, "maxVal": "autoSpeed", "thickness": 1.4, "fontSize": 9.5, "color": "$white", "color2": "$muted" },
+        { "type": "needle", "cx": 192, "cy": 116, "r": 64, "rInner": 10, "startDeg": 180, "sweepDeg": 180, "thickness": 3.8, "bind": "speedFrac", "color": "$magenta", "hubR": 7, "hubCol": "$cyan" },
+        { "type": "text", "x": 192, "y": 144, "text": "{speed} {speedUnit}", "font": "Bahnschrift", "fontSize": 18, "bold": true, "color": "$white" },
+        { "type": "text", "x": 192, "y": 168, "text": "TGT {trainTgt}  •  {trainRev}", "font": "Segoe UI", "fontSize": 10, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 348, "y": 22, "text": "PIPE", "font": "Segoe UI", "fontSize": 9, "bold": true, "color": "$emerald" },
+        { "type": "bar", "x": 340, "y": 36, "w": 18, "h": 140, "vertical": true, "cornerR": 3, "bind": "trainBrakePsiFrac", "color": "$emerald", "warnBelow": 0.65, "warnCol": "$amber", "alertBelow": 0.35, "alertCol": "$alert", "trackCol": "$track" },
+        { "type": "text", "x": 348, "y": 194, "text": "{trainPsi}", "font": "Bahnschrift", "fontSize": 9.5, "bold": true, "color": "$white" }
+      ]
+    },
+    "train_w0_digital": {
+      "width": 384,
+      "height": 182,
+      "layers": [
+        { "type": "chamferRect", "x": 4, "y": 4, "w": 376, "h": 174, "chamfer": 14, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.8, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 22, "y": 22, "align": "left", "text": "ETCS DMI  •  NOTCH {trainNotch}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 362, "y": 22, "align": "right", "text": "REV: {trainRev}", "font": "Bahnschrift", "fontSize": 12, "bold": true, "color": "$emerald" },
+        { "type": "bar", "x": 22, "y": 38, "w": 340, "h": 10, "cornerR": 3, "bind": "trainTargetFrac", "color": "$amber", "trackCol": "$track" },
+        { "type": "sevenSeg", "x": 126, "y": 98, "fontSize": 50, "skew": 0.10, "text": "{speed3}", "color": "$white" },
+        { "type": "text", "x": 220, "y": 84, "align": "left", "text": "{speedUnit}", "font": "Segoe UI", "fontSize": 10.5, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 220, "y": 106, "align": "left", "text": "TGT {trainTgt}", "font": "Bahnschrift", "fontSize": 13, "bold": true, "color": "$amber" },
+        { "type": "text", "x": 362, "y": 96, "align": "right", "text": "{trainPsi}", "font": "Bahnschrift", "fontSize": 15, "bold": true, "color": "$emerald" },
+        { "type": "bar", "x": 22, "y": 148, "w": 340, "h": 9, "cornerR": 3, "bind": "trainBrakePsiFrac", "color": "$emerald", "warnBelow": 0.65, "warnCol": "$amber", "alertBelow": 0.35, "alertCol": "$alert", "trackCol": "$track" }
+      ]
+    },
+    "train_w1_analog": {
+      "width": 264,
+      "height": 138,
+      "layers": [
+        { "type": "chamferRect", "x": 4, "y": 4, "w": 256, "h": 130, "chamfer": 12, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.8, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 16, "y": 20, "align": "left", "text": "CONSIST  •  {trainCars}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 248, "y": 20, "align": "right", "text": "{trainGrade}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$white" },
+        { "type": "domainGraphic", "graphic": "consistTrain", "cx": 132, "cy": 74, "w": 182, "h": 50, "color": "$cyan", "color2": "$violet", "borderCol": "$white", "bgBot": "$bgBot" },
+        { "type": "text", "showIf": "trainEBrake", "x": 132, "y": 114, "text": "{trainSignal}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$alert" },
+        { "type": "text", "hideIf": "trainEBrake", "x": 132, "y": 114, "text": "{trainSignal}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$emerald" }
+      ]
+    },
+    "train_w1_digital": {
+      "width": 264,
+      "height": 134,
+      "layers": [
+        { "type": "chamferRect", "x": 4, "y": 4, "w": 256, "h": 126, "chamfer": 10, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "text", "x": 16, "y": 18, "align": "left", "text": "{trainCars}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$violet" },
+        { "type": "text", "x": 248, "y": 18, "align": "right", "text": "GRADE {trainGrade}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$white" },
+        { "type": "domainGraphic", "graphic": "consistTrain", "cx": 132, "cy": 72, "w": 180, "h": 48, "color": "$magenta", "color2": "$cyan", "borderCol": "$white", "bgBot": "$bgBot" },
+        { "type": "text", "x": 132, "y": 112, "text": "{trainSignal}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$cyan" }
+      ]
+    },
+    "train_w2_analog": {
+      "width": 284,
+      "height": 50,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 280, "h": 46, "chamfer": 9, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "text", "x": 46, "y": 25, "text": "E-BRK", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$muted" },
+        { "type": "text", "showIf": "trainEBrake", "x": 46, "y": 25, "text": "E-BRK", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$alert" },
+        { "type": "text", "x": 112, "y": 25, "text": "HORN", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$muted" },
+        { "type": "text", "showIf": "trainWhistle", "x": 112, "y": 25, "text": "HORN", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$amber" },
+        { "type": "text", "x": 176, "y": 25, "text": "{trainRev}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 240, "y": 25, "text": "{trainPsi}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$emerald" }
+      ]
+    },
+    "train_w2_digital": {
+      "width": 284,
+      "height": 48,
+      "layers": [
+        { "type": "chamferRect", "x": 2, "y": 2, "w": 280, "h": 44, "chamfer": 8, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.6, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "text", "x": 46, "y": 24, "text": "E-BRK", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$muted" },
+        { "type": "text", "showIf": "trainEBrake", "x": 46, "y": 24, "text": "E-BRK", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$alert" },
+        { "type": "text", "x": 112, "y": 24, "text": "HORN", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$muted" },
+        { "type": "text", "showIf": "trainWhistle", "x": 112, "y": 24, "text": "HORN", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$amber" },
+        { "type": "text", "x": 176, "y": 24, "text": "{trainRev}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$white" },
+        { "type": "text", "x": 240, "y": 24, "text": "{trainPsi}", "font": "Bahnschrift", "fontSize": 11, "bold": true, "color": "$emerald" }
+      ]
+    }
+  }
+}
