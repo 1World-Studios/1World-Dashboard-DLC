@@ -31,12 +31,19 @@ Official companion repository for **[1World-Dashboard](https://github.com/1World
 
 ---
 
-## What's Inside `StarterPack`
+## Two Ways to Build Themes (Complete Examples of Both Included!)
 
-| Theme | Style | What It Showcases |
+`1World-Dashboard`'s DLC engine gives creators **two completely different ways** to build custom dashboards — and you can even mix both inside the same theme or widget:
+
+1. **Workflow 1 — Custom PNG Artwork + JSON (Artist-First):** Draw transparent dial faces, bezels, custom needles, or gradient bars in Photoshop, GIMP, Figma, or Aseprite, then wire up live needles, clipped fills, and telemetry text in JSON. **Zero file locking** lets you save over PNGs while the game is running and Hot-Reload live.
+2. **Workflow 2 — 100% Pure JSON Vectors (Zero PNGs Required):** Don't want to open an image editor? Build crisp, resolution-independent cockpits entirely in JSON using 18 built-in vector primitives (`circle`, `ring`, `chamferRect`, `segmentedArc`, `needle`, `ledRow`, `sevenSeg`, `bar`, `ticks`, icons, and live domain graphics).
+
+Our included **`StarterPack`** gives you a **complete, playable reference example of both workflows** covering all 8 vehicle domains + EV (Analog & Digital):
+
+| Theme | Workflow | What It Showcases |
 | :--- | :--- | :--- |
-| **Luxury Brass** | PNG + JSON Hybrid (100% Complete — All 8 Domains + EV) | Complete Analog & Digital coverage across **all 8 dedicated vehicle cockpits + EV** (Land, Sea, Planes, Helicopters, Motorcycles, Commercial, Emergency, Trains) using handcrafted transparent brass/walnut PNG housings (`scaleOpacity: true`), live rotating PNG needle (`pivotX`/`pivotY`), clipped metallic PNG fuel strip (`leftToRight`), and conditional Autopilot GPS Nav Bar (`showIf: "roadApEnabled"`). |
-| **Holo Vector** | Pure JSON / Zero PNGs (100% Complete — All 8 Domains + EV) | Complete Analog & Digital coverage across **all 8 dedicated vehicle cockpits + EV** with zero external image assets — showcasing chamfered vector cockpits, segmented arcs, shift LEDs, 7-segment displays, conditional Autopilot GPS wings, and every built-in domain graphic (`seabedSonar`, `artificialHorizon`, `hoverScope`, `tiltingBike`, `semiRig`, `makeWayHighway`, `consistTrain`). |
+| **Luxury Brass** | **Workflow 1:** PNG + JSON Hybrid *(All 8 Domains + EV)* | Complete Analog & Digital coverage across **all 8 dedicated vehicle cockpits + EV** (Land, Sea, Planes, Helicopters, Motorcycles, Commercial, Emergency, Trains) using handcrafted transparent brass/walnut PNG housings (`scaleOpacity: true`), live rotating PNG needle (`pivotX`/`pivotY`), clipped metallic PNG fuel strip (`leftToRight`), and conditional Autopilot GPS Nav Bar (`showIf: "roadApEnabled"`). |
+| **Holo Vector** | **Workflow 2:** 100% Pure JSON Vectors / Zero PNGs *(All 8 Domains + EV)* | Complete Analog & Digital coverage across **all 8 dedicated vehicle cockpits + EV** with **zero external image files** — showcasing chamfered vector cockpits, segmented arcs, vector needles, shift LEDs, 7-segment displays, conditional Autopilot GPS wings, and every built-in domain graphic (`seabedSonar`, `artificialHorizon`, `hoverScope`, `tiltingBike`, `semiRig`, `makeWayHighway`, `consistTrain`). |
 
 ### Starter Pack Previews (All 8 Vehicle Domains + EV)
 

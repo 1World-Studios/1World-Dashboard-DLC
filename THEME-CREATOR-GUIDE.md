@@ -8,14 +8,15 @@ Welcome! This guide walks you through creating your own external **Theme DLC Pac
 
 ## Table of Contents
 
+- [Two Ways to Build a Theme (PNG + JSON vs. Pure JSON Vectors)](#two-ways-to-build-a-theme-png--json-vs-pure-json-vectors)
 - [How 1World-Dashboard Themes Actually Work](#how-1world-dashboard-themes-actually-work)
-- [Part 1: Hands-On Beginner Tutorial (Build Your First Theme Step-by-Step)](#part-1-hands-on-beginner-tutorial-build-your-first-theme-step-by-step)
+- [Part 1: Hands-On Beginner Tutorial (Try Both Workflows Step-by-Step)](#part-1-hands-on-beginner-tutorial-try-both-workflows-step-by-step)
   - [Step 1: Set Up Your Practice Pack Folder](#step-1-set-up-your-practice-pack-folder)
   - [Step 2: Create `pack.json` (Your Pack's ID Card)](#step-2-create-packjson-your-packs-id-card)
-  - [Step 3: Create `my_brass.json` With a Color Palette & Background PNG](#step-3-create-my_brassjson-with-a-color-palette--background-png)
+  - [Step 3 (Workflow 1 — PNG + JSON): Create `my_brass.json` With a Background PNG](#step-3-workflow-1--png--json-create-my_brassjson-with-a-background-png)
   - [Step 4: Load It Live In-Game (Hot-Reload Workflow)](#step-4-load-it-live-in-game-hot-reload-workflow)
-  - [Step 5: Bring the Speedometer to Life (Arc, Ticks, Text, Needle & Fuel Bar)](#step-5-bring-the-speedometer-to-life-arc-ticks-text-needle--fuel-bar)
-  - [Step 6: Add a Digital Speedometer & Compare With the Finished Starter Pack](#step-6-add-a-digital-speedometer--compare-with-the-finished-starter-pack)
+  - [Step 5 (Workflow 1 — PNG + JSON): Bring the Brass Speedometer to Life (Analog + Digital)](#step-5-workflow-1--png--json-bring-the-brass-speedometer-to-life-analog--digital)
+  - [Step 6 (Workflow 2 — Pure JSON Vectors): Build `my_holo.json` With Zero PNGs!](#step-6-workflow-2--pure-json-vectors-build-my_holojson-with-zero-pngs)
 - [Part 2: Practical Design Recipes & Art Tips](#part-2-practical-design-recipes--art-tips)
   - [Recipe A: Show or Hide Layers Automatically (`showIf` / `hideIf`)](#recipe-a-show-or-hide-layers-automatically-showif--hideif)
   - [Recipe B: Two-Way Center-Zero Bars (EV Regen/Power & Road Grade)](#recipe-b-two-way-center-zero-bars-ev-regenpower--road-grade)
@@ -29,6 +30,22 @@ Welcome! This guide walks you through creating your own external **Theme DLC Pac
   - [4.4 Live Telemetry Bindings (`bind`)](#44-live-telemetry-bindings-bind)
   - [4.5 Text `{tokens}` & Boolean Conditions (`showIf` / `hideIf`)](#45-text-tokens--boolean-conditions-showif--hideif)
   - [4.6 Built-In Icons & Domain Graphics](#46-built-in-icons--domain-graphics)
+
+---
+
+## Two Ways to Build a Theme (PNG + JSON vs. Pure JSON Vectors)
+
+Before you start, know that **`1World-Dashboard` supports two completely different ways to design themes** — and our included `StarterPack` ships a full, playable 8-domain example of **each** so you can learn whichever style fits you best (or mix both inside the same widget!):
+
+| | Workflow 1: Custom PNG Artwork + JSON | Workflow 2: Pure JSON Vectors (Zero PNGs) |
+| :--- | :--- | :--- |
+| **Best For** | Artists & graphic designers who want custom textures, metallic bezels, woodgrain, brushed chrome, bespoke needles, or pixel/illustrated artwork from Photoshop, GIMP, Figma, or Aseprite. | Creators who don't want to touch an image editor and prefer clean geometric, racing, OEM digital, retro VFD, or sci-fi HUDs built strictly with text. |
+| **Files Needed** | `pack.json` + theme `.json` + transparent `.png` files in `assets\`. | `pack.json` + theme `.json` **only** (zero image files!). |
+| **How It Draws** | Stacks your PNGs (`"type": "image"`) with rotating needles (`pivotX`/`pivotY`), clipped bar fills (`clipMode`), and live vector/text overlays on top. | Stacks built-in vector primitives (`circle`, `ring`, `chamferRect`, `segmentedArc`, `needle`, `ledRow`, `sevenSeg`, `bar`, `ticks`, `text`, icons, and domain graphics). |
+| **Full Included Example** | **`StarterPack\themes\luxury_brass.json`** (`Luxury Brass`) | **`StarterPack\themes\holo_vector.json`** (`Holo Vector`) |
+
+> [!TIP]
+> **You can mix both freely!** Even in Workflow 1, you'll still use vector `ticks`, `arc`, and `text` on top of your PNGs — and in Workflow 2, you can drop in a single custom badge or logo PNG anytime later.
 
 ---
 
@@ -66,11 +83,13 @@ Standard JSON is picky, so `1World-Dashboard` relaxes the two most annoying rule
 
 ---
 
-## Part 1: Hands-On Beginner Tutorial (Build Your First Theme Step-by-Step)
+## Part 1: Hands-On Beginner Tutorial (Try Both Workflows Step-by-Step)
 
-In this walkthrough, you are going to build your own working version of our **`Luxury Brass`** theme from scratch using the sample PNG images already included in this repository (`1World-Dashboard-Themes\StarterPack\assets\`).
+In this walkthrough, you are going to create **one practice pack (`MyFirstPack`)** that teaches you **both** ways to build themes:
+1. **Workflow 1 (PNG + JSON):** Build your own working version of **`Luxury Brass`** (`my_brass.json`) using the pre-provided PNG images already included in `StarterPack\assets\`.
+2. **Workflow 2 (Pure JSON Vectors — Zero PNGs):** Add a second theme (`my_holo.json`) into the exact same pack, building a complete Analog & Digital version of **`Holo Vector`** using **zero image files**.
 
-By the end, you will have a live, working theme in-game — and you can open the finished `StarterPack\themes\luxury_brass.json` side-by-side to compare your work!
+By the end, you will have two working themes live in-game — and you can open `StarterPack\themes\luxury_brass.json` and `StarterPack\themes\holo_vector.json` side-by-side to compare your work!
 
 ### Step 1: Set Up Your Practice Pack Folder
 
@@ -83,18 +102,19 @@ plugins\
   1World-Dashboard.asi
   1World-Dashboard-Themes\
     MyFirstPack\
-      pack.json                      <-- We will create this in Step 2
+      pack.json                      <-- Created in Step 2
       themes\
-        my_brass.json                <-- We will create this in Step 3
+        my_brass.json                <-- Workflow 1 (PNG + JSON) — Steps 3 & 5
+        my_holo.json                 <-- Workflow 2 (Pure JSON Vectors, Zero PNGs) — Step 6
       assets\
-        brass_dial_face.png          <-- Copied from StarterPack\assets\
+        brass_dial_face.png          <-- Copied from StarterPack\assets\ (used only by my_brass.json)
         brass_needle.png             <-- Copied from StarterPack\assets\
         brass_fuel_bar.png           <-- Copied from StarterPack\assets\
         brass_wide_plaque.png        <-- Copied from StarterPack\assets\
 ```
 
 > [!TIP]
-> Keep `StarterPack` installed next to `MyFirstPack` if you want! Both packs will show up separately in the in-game Theme Pack selector so you can flip back and forth to compare yours with the finished version.
+> Keep `StarterPack` installed next to `MyFirstPack` if you want! Both packs will show up separately in the in-game Theme Pack selector so you can flip back and forth to compare your practice themes against the finished versions.
 
 ---
 
@@ -116,16 +136,18 @@ Inside `MyFirstPack\`, create a new text file named **`pack.json`** (make sure W
 }
 ```
 
+*(We will add `"themes/my_holo.json"` to this list in Step 6 once we finish Workflow 1!)*
+
 **What each line does:**
 - `"apiVersion": 1` — Tells `1World-Dashboard` which DLC format version this pack uses (always `1`).
 - `"id": "my_first_pack"` — Your pack's permanent internal ID (lowercase letters, numbers, `_`, or `-` only). Saved player layouts remember themes using `"pack_id:theme_id"`, so once you share a pack publicly, never change its `id`.
 - `"name": "My First Pack"` — The friendly name displayed inside the in-game Quick Menu and `[P] PACK` editor chip.
 - `"fallbackTheme": "BauhausGT"` — Any widget or vehicle type you haven't built yet will seamlessly draw using this built-in Core theme instead of appearing blank.
-- `"themes"` — The list of theme JSON files inside your pack. One pack can hold as many themes as you like!
+- `"themes"` — The list of theme JSON files inside your pack. One pack can hold as many themes as you like — including mixing PNG-based themes and pure-vector themes in the same pack!
 
 ---
 
-### Step 3: Create `my_brass.json` With a Color Palette & Background PNG
+### Step 3 (Workflow 1 — PNG + JSON): Create `my_brass.json` With a Background PNG
 
 Inside `MyFirstPack\themes\`, create **`my_brass.json`**. Let's start small — just a **color palette** and **one single background image layer** for the Land Analog Speedometer (`land_w0_analog`):
 
@@ -189,7 +211,7 @@ Let's verify your pack loads before adding more layers:
 
 ---
 
-### Step 5: Bring the Speedometer to Life (Arc, Ticks, Text, Needle & Fuel Bar)
+### Step 5 (Workflow 1 — PNG + JSON): Bring the Brass Speedometer to Life (Analog + Digital)
 
 Now let's build the rest of `land_w0_analog` layer-by-layer inside the `"layers": [ ... ]` array. Notice how each new object is stacked **after** the previous one (separated by a comma):
 
@@ -291,11 +313,8 @@ Our `brass_dial_face.png` has a neat lower pedestal strip centered at `y: 270`. 
 **Save `my_brass.json` and click `PageDown -> System -> Reload Theme Packs`!**
 Your entire analog brass speedometer is now alive in-game! Try lowering the **Opacity** slider down to `25%` in `Profiles` to verify the mahogany backing turns glassy while the needle, ticks, fuel bar, and speed stay razor-sharp.
 
----
-
-### Step 6: Add a Digital Speedometer & Compare With the Finished Starter Pack
-
-Now let's add a completely different **Digital** layout (`land_w0_digital`) right below `land_w0_analog` inside `"widgets": { ... }` (don't forget the comma after `land_w0_analog`'s closing `}`!). This introduces three new layer types: `segmentedBar`, `sevenSeg`, and vector `bar`:
+#### E. Add the Matching Digital Brass Cluster (`land_w0_digital`)
+Now add a completely different **Digital** layout right below `land_w0_analog` inside `"widgets": { ... }` (don't forget the comma after `land_w0_analog`'s closing `}`!). This uses `brass_wide_plaque.png` alongside `segmentedBar`, `sevenSeg`, and a vector `bar`:
 
 ```json
     "land_w0_digital": {
@@ -326,12 +345,117 @@ Now let's add a completely different **Digital** layout (`land_w0_digital`) righ
     }
 ```
 
-Save, click **`System -> Reload Theme Packs`**, and toggle **Style -> Digital** in `Profiles`!
+Save, click **`System -> Reload Theme Packs`**, and toggle **Style -> Digital** in `Profiles` to see both your Analog and Digital PNG-backed clusters!
 
-#### Compare Your Work & Explore Both Starter Pack Examples
-Now you can open the two complete reference themes inside `StarterPack\themes\` and read them like an open book:
-- **`StarterPack\themes\luxury_brass.json`** — The complete **PNG + JSON hybrid** version covering all 8 vehicle domains + EV (Analog & Digital). Compare its `land_w0_analog` and `land_w0_digital` directly with what you just built!
-- **`StarterPack\themes\holo_vector.json`** — A complete **100% PNG-free pure-vector theme** using zero image files — great to study if you want to build futuristic/minimalist themes using only shapes (`circle`, `chamferRect`, `segmentedArc`, `needle`, `ledRow`)!
+---
+
+### Step 6 (Workflow 2 — Pure JSON Vectors): Build `my_holo.json` With Zero PNGs!
+
+Now let's try the **second workflow**: building a completely different theme in the exact same pack with **zero PNG images** — 100% pure JSON vector shapes!
+
+#### A. Register the Second Theme in `pack.json`
+Open `MyFirstPack\pack.json` and add `"themes/my_holo.json"` to the `"themes"` array:
+
+```json
+  "themes": [
+    "themes/my_brass.json",
+    "themes/my_holo.json"
+  ]
+```
+
+#### B. Create `MyFirstPack\themes\my_holo.json`
+Create **`my_holo.json`** inside `MyFirstPack\themes\` and paste this in. Notice there is **not a single `"type": "image"` layer anywhere** — instead, the entire cockpit housing, glowing inner ring, segmented RPM arc, tapered needle, chamfered chin pod, and shift LEDs are drawn cleanly with built-in vector primitives:
+
+```json
+{
+  "id": "my_holo",
+  "name": "My Holo Practice",
+  "swatch": "#5AE8FF",
+  "fallbackTheme": "Autobahn",
+
+  "palette": {
+    "cyan": "#5AE8FF",
+    "violet": "#A67BFF",
+    "magenta": "#FF5EA8",
+    "white": "#F2FAFF",
+    "muted": "#92B4CC",
+    "bgTop": "#EC0C1628",
+    "bgBot": "#F4060B16",
+    "track": "#B01A2840",
+    "emerald": "#48F0B4",
+    "amber": "#FFB84D",
+    "alert": "#FF4862"
+  },
+
+  "widgets": {
+    // PURE-VECTOR ANALOG DIAL (Zero PNGs!)
+    "land_w0_analog": {
+      "width": 316,
+      "height": 292,
+      "circularAnalog": true,
+      "layers": [
+        // 1. Circular glass dial housing + glowing inner ring (replaces a background PNG!)
+        { "type": "circle", "cx": 158, "cy": 124, "r": 116, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 2.2, "borderCol": "$cyan", "scaleOpacity": true },
+        { "type": "ring",   "cx": 158, "cy": 124, "r": 107, "thickness": 1.2, "borderCol": "$violet", "scaleOpacity": false },
+
+        // 2. 30-block segmented RPM arc (cyan -> violet -> magenta) + auto-scaled ticks
+        { "type": "segmentedArc", "cx": 158, "cy": 124, "r": 97, "startDeg": 135, "sweepDeg": 270, "segments": 30, "gapDeg": 2.5, "thickness": 7.0, "bind": "rpmFrac", "color": "$cyan", "color2": "$violet", "color3": "$magenta", "trackCol": "$track" },
+        { "type": "ticks", "cx": 158, "cy": 124, "r": 87, "startDeg": 135, "sweepDeg": 270, "majorSteps": 8, "minorSteps": 2, "minVal": 0, "maxVal": "autoSpeed", "thickness": 1.4, "fontSize": 9.8, "color": "$white", "color2": "$muted", "color3": "$magenta" },
+
+        // 3. Built-in tapered vector needle (replaces a rotating PNG needle!)
+        { "type": "needle", "cx": 158, "cy": 124, "r": 82, "rInner": 16, "startDeg": 135, "sweepDeg": 270, "thickness": 4.0, "bind": "speedFrac", "color": "$magenta", "hubR": 8.5, "hubCol": "$cyan" },
+
+        // 4. Center digital readout
+        { "type": "text", "x": 158, "y": 160, "text": "{speed}", "font": "Bahnschrift", "fontSize": 30, "bold": true, "color": "$white", "shadow": true },
+        { "type": "text", "x": 158, "y": 185, "text": "{speedUnit}  /  G{gear}", "font": "Segoe UI", "fontSize": 10.0, "bold": true, "color": "$cyan" },
+
+        // 5. Angled lower cockpit pod (chamferRect) with 14 shift LEDs + fuel bar
+        { "type": "chamferRect", "x": 30, "y": 246, "w": 256, "h": 42, "chamfer": 10, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 1.4, "borderCol": "$violet", "scaleOpacity": true },
+        { "type": "ledRow", "x": 52, "y": 259, "w": 212, "segments": 14, "r": 3.2, "bind": "rpmFrac", "color": "$cyan", "color2": "$violet", "color3": "$magenta", "trackCol": "$track" },
+        { "type": "text", "x": 44, "y": 277, "align": "left", "text": "FUEL {fuelPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$muted" },
+        { "type": "bar",  "x": 112, "y": 273, "w": 84, "h": 7, "cornerR": 3, "bind": "fuelFrac", "color": "$cyan", "warnBelow": 0.25, "warnCol": "$amber", "alertBelow": 0.12, "alertCol": "$alert", "trackCol": "$track" },
+        { "type": "text", "x": 272, "y": 277, "align": "right", "text": "ENG {engPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$emerald" }
+      ]
+    },
+
+    // PURE-VECTOR DIGITAL COCKPIT (Zero PNGs!)
+    "land_w0_digital": {
+      "width": 368,
+      "height": 182,
+      "layers": [
+        // 45-degree chamfered futuristic housing
+        { "type": "chamferRect", "x": 4, "y": 4, "w": 360, "h": 174, "chamfer": 16, "bgTop": "$bgTop", "bgBot": "$bgBot", "borderW": 2.0, "borderCol": "$cyan", "scaleOpacity": true },
+
+        // Shift LED strip + 26-segment RPM bar
+        { "type": "ledRow", "x": 28, "y": 20, "w": 312, "segments": 18, "r": 3.6, "bind": "rpmFrac", "color": "$cyan", "color2": "$violet", "color3": "$magenta", "trackCol": "$track" },
+        { "type": "segmentedBar", "x": 22, "y": 32, "w": 324, "h": 12, "segments": 26, "gapDeg": 3, "cornerR": 2, "bind": "rpmFrac", "color": "$cyan", "color2": "$violet", "color3": "$magenta", "trackCol": "$track" },
+
+        // Slanted 7-segment speed + chamfered magenta Gear pod
+        { "type": "sevenSeg", "x": 126, "y": 98, "fontSize": 56, "skew": 0.14, "text": "{speed3}", "color": "$white" },
+        { "type": "text", "x": 220, "y": 82, "align": "left", "text": "{speedUnit}", "font": "Segoe UI", "fontSize": 11, "bold": true, "color": "$cyan" },
+        { "type": "text", "x": 220, "y": 104, "align": "left", "text": "{rpm} RPM", "font": "Bahnschrift", "fontSize": 13, "bold": true, "color": "$muted" },
+        { "type": "chamferRect", "x": 298, "y": 60, "w": 46, "h": 58, "chamfer": 9, "bgTop": "#D4122238", "bgBot": "#EC081222", "borderW": 1.6, "borderCol": "$magenta", "scaleOpacity": true },
+        { "type": "text", "x": 321, "y": 89, "text": "{gear}", "font": "Bahnschrift", "fontSize": 30, "bold": true, "color": "$magenta" },
+
+        // Live Throttle & Brake pedal telemetry bars + Fuel %
+        { "type": "text", "x": 22, "y": 148, "align": "left", "text": "THR", "font": "Segoe UI", "fontSize": 9, "bold": true, "color": "$emerald" },
+        { "type": "bar",  "x": 52, "y": 144, "w": 84, "h": 8, "cornerR": 3, "bind": "throttleFrac", "color": "$emerald", "trackCol": "$track" },
+        { "type": "text", "x": 148, "y": 148, "align": "left", "text": "BRK", "font": "Segoe UI", "fontSize": 9, "bold": true, "color": "$alert" },
+        { "type": "bar",  "x": 178, "y": 144, "w": 64, "h": 8, "cornerR": 3, "bind": "brakeFrac", "color": "$alert", "trackCol": "$track" },
+        { "type": "text", "x": 344, "y": 148, "align": "right", "text": "FUEL {fuelPct}", "font": "Segoe UI", "fontSize": 9.5, "bold": true, "color": "$cyan" }
+      ]
+    }
+  }
+}
+```
+
+**Save both files and click `PageDown -> System -> Reload Theme Packs`!**
+Now switch themes inside **`My First Pack`** between **`My Brass Practice`** (PNG + JSON) and **`My Holo Practice`** (Pure JSON Vectors) in both **Analog** and **Digital** styles!
+
+#### Compare Your Work Against the Complete 8-Domain Starter Pack
+Now you know **both** workflows inside and out! Open the two complete reference files in `StarterPack\themes\` whenever you want to see how EV, Sea, Planes, Helicopters, Motorcycles, Commercial, Emergency, and Trains are wired up:
+- **`StarterPack\themes\luxury_brass.json`** — Full 8-domain **PNG + JSON Hybrid** reference.
+- **`StarterPack\themes\holo_vector.json`** — Full 8-domain **100% Pure JSON Vector (Zero PNGs)** reference.
 
 ---
 
