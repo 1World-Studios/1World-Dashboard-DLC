@@ -72,6 +72,7 @@ You can build a full custom theme pack using:
 
 ## Links & Support
 
-- **Core Mod (`1World-Dashboard`):** https://github.com/1World-Studios/1World-Dashboard
+- **Core Mod (`1World-Dashboard` — GitHub):** https://github.com/1World-Studios/1World-Dashboard
+- **Official Mod Mirrors:** [gta6-mods.io](https://gta6-mods.io/mods/1world-dashboard) | [gta6-mods.fr](https://gta6-mods.fr/en/world-dashboard-8-dedicated-vehicle-cockpits-15-themes-unlimited-theme-dlc-packs/)
 - **Bug Reports / Feature Requests:** https://github.com/1World-Studios/1World-Dashboard/issues
 - **License (this DLC Starter Pack & Templates only):** [MIT License](LICENSE) — fork, remix, and share your own Theme DLC Packs freely!
