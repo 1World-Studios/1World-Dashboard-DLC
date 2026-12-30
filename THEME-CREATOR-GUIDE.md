@@ -1,6 +1,6 @@
 # 1World-Dashboard Theme Creator Guide (`apiVersion: 1`)
 
-Welcome! This guide walks you through creating your own external **Theme DLC Packs** for **1World-Dashboard `v3.0.0+`** — whether you want to design a one-of-a-kind cockpit just for your personal playthrough or publish full multi-vehicle theme packs for other players.
+Welcome! This guide walks you through creating your own external **Theme DLC Packs** for **1World-Dashboard** — covering both **Custom Vehicle Dashboard Themes** (PNG + JSON or 100% Pure JSON Vectors) and **Custom Frosted-Glass Menu & Notification Themes** (`"menuThemes"`). Whether you want to craft a personal cockpit & menu look for your own playthrough or publish full multi-vehicle theme packs for other players, everything is documented right here.
 
 **You do not need to know how to program.** If you can edit a text file (Notepad, Notepad++, or VS Code) and optionally draw transparent PNG images in Photoshop, GIMP, Paint.NET, or Figma, you already have everything you need.
 
@@ -8,44 +8,49 @@ Welcome! This guide walks you through creating your own external **Theme DLC Pac
 
 ## Table of Contents
 
-- [Two Ways to Build a Theme (PNG + JSON vs. Pure JSON Vectors)](#two-ways-to-build-a-theme-png--json-vs-pure-json-vectors)
+- [Three Things You Can Build (PNG HUDs, Vector HUDs & Menu Themes)](#three-things-you-can-build-png-huds-vector-huds--menu-themes)
 - [How 1World-Dashboard Themes Actually Work](#how-1world-dashboard-themes-actually-work)
-- [Part 1: Hands-On Beginner Tutorial (Try Both Workflows Step-by-Step)](#part-1-hands-on-beginner-tutorial-try-both-workflows-step-by-step)
+- [Part 1: Hands-On Beginner Tutorial — Dashboard HUD Themes](#part-1-hands-on-beginner-tutorial--dashboard-hud-themes)
   - [Step 1: Set Up Your Practice Pack Folder](#step-1-set-up-your-practice-pack-folder)
   - [Step 2: Create `pack.json` (Your Pack's ID Card)](#step-2-create-packjson-your-packs-id-card)
   - [Step 3 (Workflow 1 — PNG + JSON): Create `my_brass.json` With a Background PNG](#step-3-workflow-1--png--json-create-my_brassjson-with-a-background-png)
   - [Step 4: Load It Live In-Game (Hot-Reload Workflow)](#step-4-load-it-live-in-game-hot-reload-workflow)
   - [Step 5 (Workflow 1 — PNG + JSON): Bring the Brass Speedometer to Life (Analog + Digital)](#step-5-workflow-1--png--json-bring-the-brass-speedometer-to-life-analog--digital)
   - [Step 6 (Workflow 2 — Pure JSON Vectors): Build `my_holo.json` With Zero PNGs!](#step-6-workflow-2--pure-json-vectors-build-my_holojson-with-zero-pngs)
-- [Part 2: Practical Design Recipes & Art Tips](#part-2-practical-design-recipes--art-tips)
+- [Part 2: Creating Custom Menu & Notification Themes (`menuThemes`)](#part-2-creating-custom-menu--notification-themes-menuthemes)
+  - [Quick-Start: Build a Custom Menu Theme in 5 Minutes](#quick-start-build-a-custom-menu-theme-in-5-minutes)
+  - [Full Custom Palette & Menu-Only DLC Packs](#full-custom-palette--menu-only-dlc-packs)
+  - [Menu Theme Design Tips (Glass Alpha & Text Contrast)](#menu-theme-design-tips-glass-alpha--text-contrast)
+- [Part 3: Practical HUD Design Recipes & Art Tips](#part-3-practical-hud-design-recipes--art-tips)
   - [Recipe A: Show or Hide Layers Automatically (`showIf` / `hideIf`)](#recipe-a-show-or-hide-layers-automatically-showif--hideif)
   - [Recipe B: Two-Way Center-Zero Bars (EV Regen/Power & Road Grade)](#recipe-b-two-way-center-zero-bars-ev-regenpower--road-grade)
   - [Recipe C: Automatic Shared Widgets (Zero Copy-Paste Across Vehicle Types)](#recipe-c-automatic-shared-widgets-zero-copy-paste-across-vehicle-types)
   - [Recipe D: PNG Artwork Checklist (Photoshop / GIMP / Figma)](#recipe-d-png-artwork-checklist-photoshop--gimp--figma)
-- [Part 3: Troubleshooting & Common Mistakes](#part-3-troubleshooting--common-mistakes)
-- [Part 4: Complete Creator Reference (Cheat Sheet)](#part-4-complete-creator-reference-cheat-sheet)
-  - [4.1 Pack Manifest (`pack.json`) & Rules](#41-pack-manifest-packjson--rules)
-  - [4.2 Widget Keys & Recommended Canvas Sizes](#42-widget-keys--recommended-canvas-sizes)
-  - [4.3 The 18 Layer Primitives](#43-the-18-layer-primitives)
-  - [4.4 Live Telemetry Bindings (`bind`)](#44-live-telemetry-bindings-bind)
-  - [4.5 Text `{tokens}` & Boolean Conditions (`showIf` / `hideIf`)](#45-text-tokens--boolean-conditions-showif--hideif)
-  - [4.6 Built-In Icons & Domain Graphics](#46-built-in-icons--domain-graphics)
+- [Part 4: Troubleshooting & Common Mistakes](#part-4-troubleshooting--common-mistakes)
+- [Part 5: Complete Creator Reference (Cheat Sheet)](#part-5-complete-creator-reference-cheat-sheet)
+  - [5.1 Pack Manifest (`pack.json`) & Rules](#51-pack-manifest-packjson--rules)
+  - [5.2 Widget Keys & Recommended Canvas Sizes](#52-widget-keys--recommended-canvas-sizes)
+  - [5.3 The 18 Layer Primitives](#53-the-18-layer-primitives)
+  - [5.4 Live Telemetry Bindings (`bind`)](#54-live-telemetry-bindings-bind)
+  - [5.5 Text `{tokens}` & Boolean Conditions (`showIf` / `hideIf`)](#55-text-tokens--boolean-conditions-showif--hideif)
+  - [5.6 Built-In Icons & Domain Graphics](#56-built-in-icons--domain-graphics)
+  - [5.7 Custom Menu Theme (`menuThemes`) Complete Property Reference](#57-custom-menu-theme-menuthemes-complete-property-reference)
 
 ---
 
-## Two Ways to Build a Theme (PNG + JSON vs. Pure JSON Vectors)
+## Three Things You Can Build (PNG HUDs, Vector HUDs & Menu Themes)
 
-Before you start, know that **`1World-Dashboard` supports two completely different ways to design themes** — and our included `StarterPack` ships a full, playable 8-domain example of **each** so you can learn whichever style fits you best (or mix both inside the same widget!):
+Before you start, know that **`1World-Dashboard` supports three creator workflows** — and our included `StarterPack` ships a complete, playable reference example of **every single one** so you can copy, tweak, and learn directly from working files:
 
-| | Workflow 1: Custom PNG Artwork + JSON | Workflow 2: Pure JSON Vectors (Zero PNGs) |
-| :--- | :--- | :--- |
-| **Best For** | Artists & graphic designers who want custom textures, metallic bezels, woodgrain, brushed chrome, bespoke needles, or pixel/illustrated artwork from Photoshop, GIMP, Figma, or Aseprite. | Creators who don't want to touch an image editor and prefer clean geometric, racing, OEM digital, retro VFD, or sci-fi HUDs built strictly with text. |
-| **Files Needed** | `pack.json` + theme `.json` + transparent `.png` files in `assets\`. | `pack.json` + theme `.json` **only** (zero image files!). |
-| **How It Draws** | Stacks your PNGs (`"type": "image"`) with rotating needles (`pivotX`/`pivotY`), clipped bar fills (`clipMode`), and live vector/text overlays on top. | Stacks built-in vector primitives (`circle`, `ring`, `chamferRect`, `segmentedArc`, `needle`, `ledRow`, `sevenSeg`, `bar`, `ticks`, `text`, icons, and domain graphics). |
-| **Full Included Example** | **`StarterPack\themes\luxury_brass.json`** (`Luxury Brass`) | **`StarterPack\themes\holo_vector.json`** (`Holo Vector`) |
+| | Workflow 1: PNG + JSON HUD | Workflow 2: Pure JSON Vector HUD | Workflow 3: Custom Menu & Notification Theme |
+| :--- | :--- | :--- | :--- |
+| **What It Skins** | Any or all of the 8 vehicle dashboards (Analog & Digital). | Any or all of the 8 vehicle dashboards (Analog & Digital). | Quick Menu (`PgDn`), Quick Nav (`PgUp`), Draggable 2-Row Editor Toolbar, Info Cards & all Floating Notification Capsules! |
+| **Best For** | Artists who want metallic bezels, woodgrain, brushed chrome, bespoke needles, or illustrated dial faces from Photoshop, GIMP, Figma, or Aseprite. | Creators who want sharp geometric, OEM digital, retro VFD, or racing HUDs built strictly in text with zero image files. | Anyone who wants a matching frosted-glass UI palette for their HUD pack — or a standalone menu-only color skin in 5 minutes! |
+| **Files Needed** | `pack.json` + theme `.json` + transparent `.png` files in `assets\`. | `pack.json` + theme `.json` **only** (zero PNGs). | `pack.json` + menu theme `.json` (or inline object) — zero PNGs! |
+| **Included Examples** | **`StarterPack\themes\luxury_brass.json`** (`Luxury Brass`) | **`StarterPack\themes\holo_vector.json`** (`Holo Vector`) | **`StarterPack\menu_themes\luxury_brass_menu.json`** (`Brass Salon`) & **`holo_vector_menu.json`** (`Holo Glass`) |
 
 > [!TIP]
-> **You can mix both freely!** Even in Workflow 1, you'll still use vector `ticks`, `arc`, and `text` on top of your PNGs — and in Workflow 2, you can drop in a single custom badge or logo PNG anytime later.
+> **Mix and match freely!** One pack can bundle PNG HUD themes, Pure-Vector HUD themes, AND matching Menu Themes together — or you can ship a lightweight **Menu-Only DLC Pack** containing only `"menuThemes"` with no `"themes"` array at all.
 
 ---
 
@@ -83,7 +88,7 @@ Standard JSON is picky, so `1World-Dashboard` relaxes the two most annoying rule
 
 ---
 
-## Part 1: Hands-On Beginner Tutorial (Try Both Workflows Step-by-Step)
+## Part 1: Hands-On Beginner Tutorial — Dashboard HUD Themes
 
 In this walkthrough, you are going to create **one practice pack (`MyFirstPack`)** that teaches you **both** ways to build themes:
 1. **Workflow 1 (PNG + JSON):** Build your own working version of **`Luxury Brass`** (`my_brass.json`) using the pre-provided PNG images already included in `StarterPack\assets\`.
@@ -198,16 +203,15 @@ Inside `MyFirstPack\themes\`, create **`my_brass.json`**. Let's start small — 
 ### Step 4: Load It Live In-Game (Hot-Reload Workflow)
 
 Let's verify your pack loads before adding more layers:
-1. Launch the game and press **`PageDown`** to open the Quick Menu.
-2. Go to **`Display`** and turn **`Preview on Foot: On`** (this lets you see and edit your Land dashboard even while standing still, with live animated demo telemetry!).
-3. Go to **`Profiles`**:
-   - Set **`Set All Theme Pack`** (or **`Module Theme Pack`**) to **`My First Pack`**.
-   - Make sure Style is set to **`Analog`**.
-4. You should now see the bare **brass dial face PNG** floating in the bottom-right corner — and every other widget (`Dash Warnings`, `GPS Nav`, etc.) smoothly falls back to `BauhausGT`!
+1. Launch the game and press **`PageDown`** to open the Quick Menu — your active dashboard automatically renders a **live interactive preview** on screen whenever the Quick Menu or Layout Editor is open (even on foot!).
+2. On the **`Profiles`** tab, click **`Edit Land Layout`** (`Drag & Grid >`) to open the interactive Layout Editor:
+   - Press **`P`** (or click the **`[P]` Pack** chip) and scroll to **`My First Pack`**. *(Tip: click **`[A]`** to switch between `One` widget and `All` widgets — the editor opens on `One` by default so you never overwrite an entire dashboard by accident!)*
+   - Press **`S`** (or click the **`[S]`** chip) to make sure the Style is set to **`Analog`**.
+3. You should now see the bare **brass dial face PNG** floating in the bottom-right corner — and every other widget (`Dash Warnings`, `GPS Nav`, etc.) smoothly falls back to `BauhausGT`!
 
-**Now here is the best part:** Leave the game running! From now on, whenever you edit and save `my_brass.json`, simply open **`PageDown -> System -> Reload Theme Packs`** and your changes appear in under a second with zero game restarts.
+**Now here is the best part:** Leave the game running! From now on, whenever you edit and save `my_brass.json`, simply open **`PageDown -> System -> Appearance & Theme Packs -> Reload Theme Packs`** and your changes appear in under a second with zero game restarts.
 
-*(If your pack didn't show up, jump briefly to [Part 3: Troubleshooting](#part-3-troubleshooting--common-mistakes) to check `1World-Dashboard.log` for typos!)*
+*(If your pack didn't show up, jump briefly to [Part 4: Troubleshooting](#part-4-troubleshooting--common-mistakes) to check `1World-Dashboard.log` for typos!)*
 
 ---
 
@@ -310,8 +314,8 @@ Our `brass_dial_face.png` has a neat lower pedestal strip centered at `y: 270`. 
         }
 ```
 
-**Save `my_brass.json` and click `PageDown -> System -> Reload Theme Packs`!**
-Your entire analog brass speedometer is now alive in-game! Try lowering the **Opacity** slider down to `25%` in `Profiles` to verify the mahogany backing turns glassy while the needle, ticks, fuel bar, and speed stay razor-sharp.
+**Save `my_brass.json` and click `PageDown -> System -> Appearance & Theme Packs -> Reload Theme Packs`!**
+Your entire analog brass speedometer is now alive in-game! Try adjusting the **`[O]` Opacity** chip down to `25%` inside the Layout Editor to verify the mahogany backing turns glassy while the needle, ticks, fuel bar, and speed stay razor-sharp.
 
 #### E. Add the Matching Digital Brass Cluster (`land_w0_digital`)
 Now add a completely different **Digital** layout right below `land_w0_analog` inside `"widgets": { ... }` (don't forget the comma after `land_w0_analog`'s closing `}`!). This uses `brass_wide_plaque.png` alongside `segmentedBar`, `sevenSeg`, and a vector `bar`:
@@ -345,7 +349,7 @@ Now add a completely different **Digital** layout right below `land_w0_analog` i
     }
 ```
 
-Save, click **`System -> Reload Theme Packs`**, and toggle **Style -> Digital** in `Profiles` to see both your Analog and Digital PNG-backed clusters!
+Save, click **`System -> Appearance & Theme Packs -> Reload Theme Packs`**, and toggle **`[S]` Style -> Digital** inside the Layout Editor to see both your Analog and Digital PNG-backed clusters!
 
 ---
 
@@ -449,17 +453,99 @@ Create **`my_holo.json`** inside `MyFirstPack\themes\` and paste this in. Notice
 }
 ```
 
-**Save both files and click `PageDown -> System -> Reload Theme Packs`!**
-Now switch themes inside **`My First Pack`** between **`My Brass Practice`** (PNG + JSON) and **`My Holo Practice`** (Pure JSON Vectors) in both **Analog** and **Digital** styles!
+**Save both files and click `PageDown -> System -> Appearance & Theme Packs -> Reload Theme Packs`!**
+Now switch themes inside **`My First Pack`** (using the **`[T]` Theme** chip in the Layout Editor) between **`My Brass Practice`** (PNG + JSON) and **`My Holo Practice`** (Pure JSON Vectors) in both **Analog** and **Digital** styles!
 
 #### Compare Your Work Against the Complete 8-Domain Starter Pack
-Now you know **both** workflows inside and out! Open the two complete reference files in `StarterPack\themes\` whenever you want to see how EV, Sea, Planes, Helicopters, Motorcycles, Commercial, Emergency, and Trains are wired up:
+Now you know **both** HUD workflows inside and out! Open the two complete reference files in `StarterPack\themes\` whenever you want to see how EV, Sea, Planes, Helicopters, Motorcycles, Commercial, Emergency, and Trains are wired up:
 - **`StarterPack\themes\luxury_brass.json`** — Full 8-domain **PNG + JSON Hybrid** reference.
 - **`StarterPack\themes\holo_vector.json`** — Full 8-domain **100% Pure JSON Vector (Zero PNGs)** reference.
 
 ---
 
-## Part 2: Practical Design Recipes & Art Tips
+## Part 2: Creating Custom Menu & Notification Themes (`menuThemes`)
+
+Want your custom HUD pack to come with a **matching translucent frosted-glass Menu & Notification skin** — or want to build a lightweight **Menu-Only DLC Pack** that styles the Quick Menu (`PgDn`), Quick Nav (`PgUp`), Draggable 2-Row Layout Editor Toolbar, Info Cards, and Floating Notification Capsules?
+
+You can build one in **under 5 minutes** using pure JSON (zero PNGs, zero C++, and full live Hot-Reload!).
+
+### Quick-Start: Build a Custom Menu Theme in 5 Minutes
+
+#### Step 1: Add `"menuThemes"` to Your `pack.json`
+Open `MyFirstPack\pack.json` and add a `"menuThemes"` array right below `"themes"`:
+
+```json
+{
+  "apiVersion": 1,
+  "id": "my_first_pack",
+  "name": "My First Pack",
+  "author": "YourName",
+  "version": "1.0.0",
+  "fallbackTheme": "BauhausGT",
+  "themes": [
+    "themes/my_brass.json",
+    "themes/my_holo.json"
+  ],
+  "menuThemes": [
+    "menu_themes/my_sunset_mint.json"
+  ]
+}
+```
+
+#### Step 2: Create `MyFirstPack\menu_themes\my_sunset_mint.json`
+Pick any of the **21 built-in skins** as your `"base"` — either one of the **6 Signature Originals** (`SunsetGlass`, `CoastalMist`, `ArtDeco`, `MidnightNeon`, `CarbonSport`, `FrostClear`) or any of the **15 HUD-Matched Skins** (`Default`, `Coastline`, `StreetScene`, `BauhausGT`, `Phosphor84`, `Autobahn`, `Corsa`, `Cyber86`, `NordicGlass`, `Rustbelt`, `RetroChrome`, `ApexF1`, `Outback`, `TacticalMIL`, `Tokyo88`) — then override **only** the colors and corner style you want to change! Every slot you omit automatically inherits cleanly from `"base"`:
+
+```json
+{
+  "id": "my_sunset_mint",
+  "name": "Sunset Mint",
+  "base": "CoastalMist",
+  "chamfered": false,
+  "decoTicks": false,
+  "cornerRadius": 16,
+  "swatch": "#56F2C8",
+
+  "colors": {
+    "bgTop":       "#C210242A",
+    "bgBot":       "#CE0A181E",
+    "sheenTop":    "#3C56F2C8",
+    "sheenBot":    "#16FF98B4",
+    "rim":         "#9E7AF5D8",
+    "specTop":     "#D2C8FFF0",
+    "accent1":     "#FF56F2C8",
+    "accent2":     "#FFFF98B4",
+    "inkOnAccent": "#FF0B1C1C",
+    "selFill":     "#4656F2C8",
+    "chipActBg":   "#5C56F2C8"
+  }
+}
+```
+
+#### Step 3: Live Preview & Hot-Reload In-Game!
+1. Save `pack.json` and `my_sunset_mint.json`.
+2. In-game, press **`PageDown -> System -> Appearance & Theme Packs`**.
+3. Click **`Reload Theme Packs`** to scan your new file.
+4. Use **`Menu Theme Pack`** at the top of `Appearance & Theme Packs` to switch from **`1World Originals`** / **`HUD Styles`** to your pack, then cycle **`Menu Theme`** right below it — your new **`Sunset Mint`** skin previews live across the entire Quick Menu, Quick Nav, Draggable Editor Toolbar, Floating Capsules, and custom frosted-glass pointer cursor immediately! *(Your custom pointer cursor automatically matches your `bgTop`, `accent1`, and `accent2` colors — or you can fine-tune it directly using `"cursorFill"`, `"cursorBorder"`, and `"cursorAccent"` inside `"colors"`!)*
+5. Keep tweaking colors in Notepad/VS Code, click **`Reload Theme Packs`**, and watch the menu and cursor repaint live without restarting the game!
+
+### Full Custom Palette & Menu-Only DLC Packs
+
+- **Want a full 24-slot reference to copy?** Open **`StarterPack\menu_themes\luxury_brass_menu.json`** (`Brass Salon`) — every single property (`bgTop`, `bgBot`, `sheenTop`, `sheenBot`, `rim`, `specTop`, `accent1`, `accent2`, `inkOnAccent`, `text`, `muted`, `dim`, `divider`, `rowFill`, `hovFill`, `selFill`, `chipBg`, `chipActBg`, `descBg`, `warn`, `gold`, plus optional `cursorFill`, `cursorBorder`, `cursorAccent`) is commented line-by-line, and supports reusable `"$palette"` color variables just like HUD themes.
+- **Want a quick-start minimal override example?** Open **`StarterPack\menu_themes\holo_vector_menu.json`** (`Holo Glass`).
+- **Menu-Only Packs:** You do **not** need a `"themes"` array if you only want to release a pack of Menu Themes! A `pack.json` with just `"apiVersion": 1`, `"id"`, `"name"`, and `"menuThemes": [...]` loads cleanly without cluttering the dashboard `[P] PACK` selector.
+
+### Menu Theme Design Tips (Glass Alpha & Text Contrast)
+
+1. **Keep the Frosted Glass Translucent:** Aim for `bgTop` / `bgBot` alpha between `#B4` (~70%) and `#DC` (~86%) so the game world breathes softly through the panel while keeping text sharp in bright daylight and neon night scenes.
+2. **Keep the Glass Sheen Subtle:** `sheenTop` (`#28`–`#44` alpha) and `sheenBot` (`#0E`–`#18` alpha) create a silky top-down acrylic reflection — avoid high alphas (`> #60`) or the panel will look washed out.
+3. **Match `inkOnAccent` to Your `accent1` Brightness:**
+   - Bright pastel, gold, aqua, or white `accent1` -> use dark ink (`"#FF0E141C"`).
+   - Deep crimson, electric magenta, or rich royal blue `accent1` -> use crisp white ink (`"#FFFFFFFF"`).
+4. **Stay Borderless & Clean:** Keep `rowFill` (`#14`–`#1A`), `hovFill` (`#28`–`#30`), and `selFill` (`#42`–`#4E`) subtle so rows read as soft tonal glass lifts instead of heavy boxes.
+
+---
+
+## Part 3: Practical HUD Design Recipes & Art Tips
 
 Once you have the basics down, these 4 real-world patterns cover almost every advanced trick you'll ever want.
 
@@ -473,14 +559,17 @@ Any layer can appear or disappear automatically based on live vehicle state! For
 { "type": "ring", "showIf": "overSpeed", "cx": 46, "cy": 53, "r": 32, "thickness": 3.0, "borderCol": "$crimson" }
 ```
 
-**2. Add a conditional Autopilot bay to your GPS Nav Bar (`land_w4_analog` / `land_w4_digital`):**
-Use `"showIf": "roadApEnabled"` so your Autopilot status badge only appears when the player has enabled `Immersion -> Autopilot & Free Cruise` (keeping the GPS bar clean for everyone else!):
+**2. Add a conditional Drive Assist (Cruise + Autopilot) bay to your GPS Nav Bar (`land_w4_analog` / `land_w4_digital`):**
+Use `"showIf": "roadApEnabled"` so your Drive Assist status badge only appears when the player has enabled `Immersion -> Driving & Assist -> Drive Assist` (keeping the GPS bar clean for everyone else!). The `{driveAssistLabel}`, `{apMode}`, `{apState}`, `{gpsEta}`, and `{gpsStopTag}` tokens automatically adapt across Classic Cruise, Smart Cruise, Full Autopilot, and Multi-Stop Pit Stops:
 ```json
 { "type": "roundedRect", "showIf": "roadApEnabled", "x": 362, "y": 6, "w": 84, "h": 64, "cornerR": 8, "bgTop": "$mahoganyTop", "bgBot": "$mahoganyBot", "borderW": 1.4, "borderCol": "$brass", "scaleOpacity": true },
 { "type": "text", "showIf": "roadApEnabled", "x": 404, "y": 28, "text": "{apMode}", "font": "Bahnschrift", "fontSize": 13, "bold": true, "color": "$ivory" },
-{ "type": "text", "showIf": "roadApActive",  "x": 404, "y": 50, "text": "ACTIVE",   "font": "Segoe UI",    "fontSize": 9.5, "bold": true, "color": "$emerald" },
-{ "type": "text", "showIf": "roadApStandby", "x": 404, "y": 50, "text": "STANDBY",  "font": "Segoe UI",    "fontSize": 9.5, "bold": true, "color": "$muted" }
+{ "type": "text", "showIf": "roadApActive",  "x": 404, "y": 50, "text": "{apState}", "font": "Segoe UI",   "fontSize": 9.5, "bold": true, "color": "$emerald" },
+{ "type": "text", "showIf": "roadApStandby", "x": 404, "y": 50, "text": "STANDBY",   "font": "Segoe UI",   "fontSize": 9.5, "bold": true, "color": "$muted" }
 ```
+
+**3. Display Live Radio Station + Scrolling Song & Artist (`land_w3_analog` / `land_w3_digital`):**
+Use `hasRadioTrack` to show `{radioStation}` on a crisp top line with `{radio}` (formatted `"ARTIST - Song"`) scrolling via `marquee` below, falling back cleanly when the radio is off or on talk radio!
 
 ---
 
@@ -537,14 +626,15 @@ If you are drawing custom PNG graphics:
 
 ---
 
-## Part 3: Troubleshooting & Common Mistakes
+## Part 4: Troubleshooting & Common Mistakes
 
-If your pack doesn't show up or a widget looks wrong after clicking **`System -> Reload Theme Packs`**, open **`plugins\1World-Dashboard.log`** in Notepad and search for **`ThemeDLC`**. The loader prints the exact filename, line number, and column of any problem!
+If your pack doesn't show up or a widget/menu theme looks wrong after clicking **`System -> Appearance & Theme Packs -> Reload Theme Packs`**, open **`plugins\1World-Dashboard.log`** in Notepad and search for **`ThemeDLC`**. The loader prints the exact filename, line number, and column of any problem!
 
 | Symptom | Most Likely Cause & Fix |
 | :--- | :--- |
 | **Pack doesn't appear in `Theme Packs` at all** | Check that `pack.json` sits directly inside `plugins\1World-Dashboard-Themes\<YourFolder>\pack.json` (not nested an extra folder deep) and isn't accidentally named `pack.json.txt`. |
-| **`ThemeDLC warning:` syntax error in log** | Usually a missing comma between two `{ ... }` layer objects, an unclosed `"` quote, or a missing `]` / `}`. Check the exact line number printed in the log! |
+| **Custom Menu Theme doesn't appear in `Appearance & Theme Packs`** | Verify `"menuThemes"` is an array in `pack.json`, the relative path matches your file in `menu_themes\`, and the menu theme's `"id"` uses only lowercase `a-z`, `0-9`, `_`, or `-` (not `"core"`). |
+| **`ThemeDLC warning:` syntax error in log** | Usually a missing comma between two `{ ... }` objects, an unclosed `"` quote, or a missing `]` / `}`. Check the exact line number printed in the log! |
 | **Image doesn't show up** | Verify the `"src"` path is relative to your pack folder (e.g. `"assets/my_dial.png"` — never `"C:\..."` and never `"..\..."`) and matches the exact filename. |
 | **Needle spins around the wrong spot or points the wrong way** | Double-check `pivotX`/`pivotY` match the hub center on your canvas, and remember `0°` points straight **Right (3 o'clock)**. |
 | **Theme stays solid black at `25%` Opacity** | Add `"scaleOpacity": true` to your background `image`, `circle`, `roundedRect`, or `chamferRect` layers. |
@@ -552,13 +642,13 @@ If your pack doesn't show up or a widget looks wrong after clicking **`System ->
 
 ---
 
-## Part 4: Complete Creator Reference (Cheat Sheet)
+## Part 5: Complete Creator Reference (Cheat Sheet)
 
-Once you've completed Part 1, use the tables below as a fast lookup whenever you want to add new widgets, primitives, telemetry bindings, or icons.
+Once you've completed Parts 1 & 2, use the tables below as a fast lookup whenever you want to add new widgets, menu themes, primitives, telemetry bindings, or icons.
 
-### 4.1 Pack Manifest (`pack.json`) & Rules
+### 5.1 Pack Manifest (`pack.json`) & Rules
 
-- **Security & Portability:** All `src` and `themes` paths must be relative to your pack folder (no `C:\`, no `..`). Pack and theme `id` strings allow only `a-z`, `0-9`, `_`, and `-` (max 48 chars; `"core"` is reserved).
+- **Security & Portability:** All `src`, `themes`, and `menuThemes` paths must be relative to your pack folder (no `C:\`, no `..`). Pack and theme `id` strings allow only `a-z`, `0-9`, `_`, and `-` (max 48 chars; `"core"` is reserved).
 - **Color Formats:** `"#RRGGBB"`, `"#AARRGGBB"`, `[R, G, B]`, `[A, R, G, B]`, or `"$paletteKey"`.
 
 | Field | Required | Description |
@@ -568,12 +658,15 @@ Once you've completed Part 1, use the tables below as a fast lookup whenever you
 | `name` | Yes | Display name shown in the `Theme Pack` menu and `[P] PACK` editor chip (max 26 chars). |
 | `author` | No | Pack creator name. |
 | `version` | No | Pack version string (e.g. `"1.0.0"`). |
-| `fallbackTheme` | No | Built-in Core theme used for omitted widgets (`Default`, `Coastline`, `StreetScene`, `BauhausGT`, `Phosphor84`, `Autobahn`, `Corsa`, `Cyber86`, `NordicGlass`, `Rustbelt`, `RetroChrome`, `ApexF1`, `Outback`, `TacticalMIL`, `Tokyo88`). |
-| `themes` | Yes | Array of relative `.json` file paths (or inline theme objects). |
+| `fallbackTheme` | No | Built-in Core HUD theme used for omitted widgets (`Default`, `Coastline`, `StreetScene`, `BauhausGT`, `Phosphor84`, `Autobahn`, `Corsa`, `Cyber86`, `NordicGlass`, `Rustbelt`, `RetroChrome`, `ApexF1`, `Outback`, `TacticalMIL`, `Tokyo88`). |
+| `themes` | Optional* | Array of relative HUD theme `.json` file paths (or inline theme objects). |
+| `menuThemes` | Optional* | Array of relative Menu Theme `.json` file paths (or inline menu theme objects). See Section 5.7. |
+
+*\*A pack must include at least one entry in `"themes"`, `"menuThemes"`, or both.*
 
 ---
 
-### 4.2 Widget Keys & Recommended Canvas Sizes
+### 5.2 Widget Keys & Recommended Canvas Sizes
 
 Every widget key follows `<domain>_w<index>_<analog|digital>` (plus two dedicated EV keys: `land_ev_analog` and `land_ev_digital`).
 
@@ -608,7 +701,7 @@ Use `<prefix>_w<index>_analog` and `<prefix>_w<index>_digital` (for example: `he
 
 ---
 
-### 4.3 The 18 Layer Primitives
+### 5.3 The 18 Layer Primitives
 
 Every layer supports optional `"showIf"`, `"hideIf"`, `"scaleOpacity"`, and threshold color overrides (`warnBelow`, `alertBelow`, `warnAbove`, `alertAbove`, `warnCol`, `alertCol`).
 
@@ -630,12 +723,12 @@ Every layer supports optional `"showIf"`, `"hideIf"`, `"scaleOpacity"`, and thre
 | **`sevenSeg`** | Classic slanted 7-segment digital readout (`x`, `y`, `fontSize`, `skew`, `text`, `color`). |
 | **`ledRow`** | Horizontal row of RPM / shift indicator LEDs (`x`, `y`, `w`, `segments`, `r`, `bind`, `color`, `color2`, `color3`, `trackCol`). |
 | **`marquee`** | Auto-scrolling clipped text box (`x`, `y`, `w`, `h`, `text`, `font`, `fontSize`, `align`) — ideal for `{radio}` station names. |
-| **`icon`** | Built-in vector telltale icon (`icon`, `cx`, `cy`, `r` or `x`/`y`/`w`/`h`, `color`). See Section 4.6. |
-| **`domainGraphic`** | Built-in live domain visual (`graphic`, `cx`, `cy`, `x`, `y`, `w`, `h`, `r`, `color`, `color2`). See Section 4.6. |
+| **`icon`** | Built-in vector telltale icon (`icon`, `cx`, `cy`, `r` or `x`/`y`/`w`/`h`, `color`). See Section 5.6. |
+| **`domainGraphic`** | Built-in live domain visual (`graphic`, `cx`, `cy`, `x`, `y`, `w`, `h`, `r`, `color`, `color2`). See Section 5.6. |
 
 ---
 
-### 4.4 Live Telemetry Bindings (`bind`)
+### 5.4 Live Telemetry Bindings (`bind`)
 
 | Binding | Range / Meaning |
 | :--- | :--- |
@@ -654,22 +747,65 @@ Every layer supports optional `"showIf"`, `"hideIf"`, `"scaleOpacity"`, and thre
 
 ---
 
-### 4.5 Text `{tokens}` & Boolean Conditions (`showIf` / `hideIf`)
+### 5.5 Text `{tokens}` & Boolean Conditions (`showIf` / `hideIf`)
 
 #### Text `{tokens}`
 - **Core Driving:** `{speed}`, `{speed3}` (zero-padded 3 digits), `{speed1}`, `{speedUnit}` (`KM/H`/`MPH`/`KTS`), `{rpm}`, `{rpmK}`, `{gear}`, `{fuelPct}`, `{engPct}`, `{bodyPct}`, `{nitroPct}`, `{thrPct}`, `{brkPct}`
 - **EV:** `{evKw}`, `{evSocPct}`, `{evDrive}` (`P`/`R`/`N`/`D`)
-- **Shared / Perf / Info:** `{heading}`, `{cardinal}`, `{clock}`, `{temp}`, `{weather}`, `{wind}`, `{swell}`, `{radio}`, `{speedLimit}`, `{trip}`, `{latG}`, `{lonG}`, `{slip}`, `{roll}`, `{pitch}`
-- **GPS & Autopilot:** `{gpsAction}`, `{gpsTurnDist}`, `{gpsDist}`, `{apMode}` (`CALM`/`NORM`/`FAST`/`EXTR`), `{apState}` (`STBY`/`ACTIVE`/`CRUISE`), `{apPace}`
+- **Shared / Perf / Infotainment / Radio:** `{heading}`, `{cardinal}`, `{clock}`, `{temp}`, `{weather}`, `{wind}`, `{swell}`, `{radio}` (live `"ARTIST - Song"`, station name, or `"RADIO OFF"`), `{radioStation}`, `{radioArtist}`, `{radioSong}`, `{speedLimit}`, `{trip}`, `{latG}`, `{lonG}`, `{slip}`, `{roll}`, `{pitch}`
+- **Console Switches:** `{convRoof}` (`TOP OPEN`/`ROOF MOVING`/`TOP CLOSED`), `{searchlight}` (`SPOT ON`/`SPOT OFF`), `{auxLights}` (`FLOOD ON`/`FLOOD OFF`)
+- **Trip Computer Pro & Multi-Stop GPS:** `{tripLabel}` (active page tag), `{tripValue}` (active page value), `{tripAvg}`, `{tripTime}`, `{tripRange}`, `{gpsAction}`, `{gpsTurnDist}`, `{gpsDist}`, `{gpsEta}` (live leg ETA), `{gpsStopTag}` (`DEST`, `PIT STOP`, or `STOP 1/3`)
+- **Unified Drive Assist (Cruise + Autopilot):** `{driveAssistLabel}` (combined badge + target/mode), `{apMode}` (`CALM`/`NORM`/`FAST`/`EXTR` or live Cruise target speed), `{apState}` (`STBY`/`CRUISE`/`SMART`/`ACTIVE`), `{apPace}` / `{cruiseTarget}`
 - **Sea / Air / Heli:** `{depth}`, `{anchorState}`, `{alt}`, `{agl}`, `{vsi}`, `{gearState}`, `{heliNr}`, `{heliTrq}`, `{heliTailPct}`
 - **Moto / Commercial / Emergency / Train:** `{leanDeg}`, `{peakLeanL}`, `{peakLeanR}`, `{gradePct}`, `{hitchState}`, `{airPsi}`, `{peakSpeed}`, `{sirenState}`, `{yielded}`, `{halted}`, `{trainNotch}`, `{trainPsi}`, `{trainTgt}`, `{trainRev}`, `{trainCars}`, `{trainGrade}`, `{trainSignal}`
 
 #### Boolean Conditions (`showIf` / `hideIf`)
-`roadApEnabled`, `roadApActive`, `roadApStandby`, `roadApFreeCruise`, `gpsActive`, `gpsNoRoute`, `gpsIsPitStop`, `nitroFitted`, `nitroActive`, `handbrake`, `headlightsOn`, `highBeam`, `doorsLocked`, `doorAjar`, `tyreBurst`, `lowFuel`, `lowEngine`, `redline`, `overSpeed`, `sirenActive`, `emgCode23Enabled`, `emgCode2`, `emgCode3`, `wheelie`, `motoFrontBurst`, `motoRearBurst`, `trailerAttached`, `trainEBrake`, `trainAtStation`, `trainWhistle`, `trainRevActive`, `evRegen`, `evReady`, `boatAnchored`, `shallowWater`, `stallWarn`, `pullUpWarn`, `gearDown`, `gearUp`, `heliMainBroken`, `heliTailBroken`, `engineRunning`, `radioOn`.
+- **Drive Assist & GPS:** `roadApEnabled`, `roadApActive`, `roadApStandby`, `roadApFreeCruise`, `driveAssistClassic`, `driveAssistSmart`, `driveAssistAuto`, `gpsActive`, `gpsNoRoute`, `gpsIsPitStop`, `gpsMultiStop`, `tripProEnabled`, `tripRangeLow`
+- **Console Switches & Radio:** `radioOn`, `hasRadioTrack`, `convRoofEnabled`, `convRoofOpen`, `convRoofMoving`, `searchlightEnabled`, `searchlightOn`, `auxLightsEnabled`, `auxLightsOn`
+- **Core / Domain States:** `nitroFitted`, `nitroActive`, `handbrake`, `headlightsOn`, `highBeam`, `doorsLocked`, `doorAjar`, `tyreBurst`, `lowFuel`, `lowEngine`, `redline`, `overSpeed`, `sirenActive`, `emgCode23Enabled`, `emgCode2`, `emgCode3`, `wheelie`, `motoFrontBurst`, `motoRearBurst`, `trailerAttached`, `trainEBrake`, `trainAtStation`, `trainWhistle`, `trainRevActive`, `evRegen`, `evReady`, `boatAnchored`, `shallowWater`, `stallWarn`, `pullUpWarn`, `gearDown`, `gearUp`, `heliMainBroken`, `heliTailBroken`, `engineRunning`.
 
 ---
 
-### 4.6 Built-In Icons & Domain Graphics
+### 5.6 Built-In Icons & Domain Graphics
 
 - **`icon` values:** `headlight`, `parkBrake`, `doorLock`, `tpms`, `gpsManeuver`, `autoCruise`, `evBattery`, `anchor`, `propeller`, `hull`, `boatTop`, `boatStern`, `motoTyreFront`, `motoTyreRear`, `wheelie`, `airTank`, `trailerHitch`, `beacon`, `threeGreenGear`.
 - **`domainGraphic` values:** `tiltingBike`, `semiRig`, `consistTrain`, `makeWayHighway`, `seabedSonar`, `artificialHorizon`, `hoverScope`, `odometerDrum`, `analogClock`.
+
+---
+
+### 5.7 Custom Menu Theme (`menuThemes`) Complete Property Reference
+
+Every menu theme JSON object inside `"menuThemes"` (either as a relative `.json` file path or inline object) supports these top-level properties:
+
+| Property | Type | Default | Description |
+| :--- | :---: | :---: | :--- |
+| `id` | string | *(required)* | Unique ID within the pack (`a-z`, `0-9`, `_`, `-`). Saved in `.ini` as `"pack_id:menu_id"`. |
+| `name` | string | `id` | Display name shown in `Appearance & Theme Packs -> Menu Theme` (max 22 chars). |
+| `base` | string | `"SunsetGlass"` | Built-in skin to inherit unspecified properties from — any of the 6 Originals (`SunsetGlass`, `CoastalMist`, `ArtDeco`, `MidnightNeon`, `CarbonSport`, `FrostClear`) or 15 HUD-Matched skins (`Default` .. `Tokyo88`). |
+| `chamfered` | bool | *(from base)* | `false` = smooth rounded glass corners; `true` = precision 45° chamfered bevels. |
+| `decoTicks` | bool | *(from base)* | `true` adds subtle Art Deco L-ticks at the bottom corners of major menu panels. |
+| `cornerRadius` | number | *(from base)* | Outer corner radius / chamfer depth in logical pixels (`0` to `24`). |
+| `swatch` | color | `accent1` | Preview dot color shown next to the theme name in `Appearance & Theme Packs -> Menu Theme`. |
+| `palette` | object | `{}` | Optional named color variables (referenced inside `colors` using `"$key"`). |
+| `colors` | object | `{}` | Any subset of the 24 color slots below (all omitted slots inherit from `base`; cursor slots auto-derive from `bgTop`/`accent1`/`accent2` if omitted). |
+
+#### Menu Theme `"colors"` Slots
+
+| Key | Where It Appears |
+| :--- | :--- |
+| `bgTop`, `bgBot` | Vertical translucent frosted-glass panel gradient (Quick Menu, Quick Nav, Editor Toolbar, Info Cards, Capsules). |
+| `sheenTop`, `sheenBot` | Soft top-down acrylic reflection layered over `bgTop`/`bgBot`. |
+| `rim` | Outer `1.25px` glass border around panels. |
+| `specTop` | Crisp `1px` specular bevel highlight along the top glass edge. |
+| `accent1`, `accent2` | Primary & secondary signature gradient accents (top signature bar, active tabs, selected indicators, sliders, action buttons). |
+| `inkOnAccent` | Text/icon color rendered on top of solid `accent1` pills & buttons (use dark ink on bright pastels/gold, white on deep crimson/magenta). |
+| `text`, `muted`, `dim` | Primary labels/headers, secondary hints/subtitles, and disabled/inactive labels. |
+| `divider` | Hairline horizontal section separators. |
+| `rowFill`, `hovFill`, `selFill` | Subtle borderless tonal fills for alternating/unselected rows, hovered rows, and the active selected row. |
+| `chipBg`, `chipActBg` | Unselected and active frosted-glass pill/chip fills (top tabs, Editor Toolbar chips, keybind pills). |
+| `descBg` | Recessed translucent glass fill for the bottom description strip & Editor Toolbar active-widget status bar. |
+| `warn` | Alert capsules, warning badges, and Off/Cancel highlights (also accepts alias `warnCol`). |
+| `gold` | Pit-stop queue tags & active stop highlight in Quick Nav (also accepts alias `goldCol`). |
+| `cursorFill` | Smoked frosted-glass interior fill of the custom in-menu pointer cursor *(optional — auto-derived from `bgTop` if omitted)*. |
+| `cursorBorder` | Crisp luminous outer rim of the custom pointer cursor *(optional — auto-derived from `accent1` if omitted)*. |
+| `cursorAccent` | Secondary inner-notch bevel glint on the custom pointer cursor *(optional — auto-derived from `accent2` if omitted)*. |

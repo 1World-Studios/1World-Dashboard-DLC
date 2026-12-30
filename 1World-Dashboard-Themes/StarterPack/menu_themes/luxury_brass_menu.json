@@ -1,0 +1,74 @@
+{
+  // =========================================================================
+  // 1World-Dashboard DLC Menu Theme Example 1: "Brass Salon"
+  // Pairs with StarterPack's "Luxury Brass" HUD theme.
+  //
+  // This file shows EVERY customizable menu theme property with comments so
+  // you can copy it, tweak any color or shape, and click
+  // "PageDown -> System -> Reload Theme Packs" to see changes live in-game!
+  //
+  // Color format: "#RRGGBB" (opaque) or "#AARRGGBB" (AA = alpha, 00..FF).
+  // Any key you omit automatically inherits from "base".
+  // =========================================================================
+  "id": "brass_salon",
+  "name": "Brass Salon",
+  "base": "ArtDeco",
+  "chamfered": true,
+  "decoTicks": true,
+  "cornerRadius": 10,
+  "swatch": "#E2B962",
+
+  // Optional reusable color variables (reference below with "$name")
+  "palette": {
+    "brass": "#FFE2B962",
+    "ivory": "#FFFFF4DE",
+    "emerald": "#FF52D89A",
+    "crimson": "#FFE8584C"
+  },
+
+  "colors": {
+    // Translucent smoked walnut-mahogany frosted glass backdrop (~84% opacity)
+    "bgTop":       "#D6221710",
+    "bgBot":       "#E0140D08",
+
+    // Silky top-to-bottom frosted glass sheen (keep alpha subtle: 12..45 hex)
+    "sheenTop":    "#30E2B962",
+    "sheenBot":    "#1252D89A",
+
+    // Outer glass rim & crisp 1px specular highlight along the top edge
+    "rim":         "#AAE2B962",
+    "specTop":     "#D8FFE8B6",
+
+    // Signature primary & secondary accent gradient (bars, active buttons, highlights)
+    "accent1":     "$brass",
+    "accent2":     "$emerald",
+
+    // Ink color drawn on top of solid accent1 pills/buttons (dark ink for bright gold)
+    "inkOnAccent": "#FF16100A",
+
+    // Text hierarchy
+    "text":        "$ivory",
+    "muted":       "#DECBB99E",
+    "dim":         "#B29A876E",
+    "divider":     "#4EE2B962",
+
+    // Borderless tonal row & card fills (subtle glass lifts, no heavy borders)
+    "rowFill":     "#16FFF0D4",
+    "hovFill":     "#2CFFF0D4",
+    "selFill":     "#46E2B962",
+
+    // Tabs, toolbar chips, and bottom description strip
+    "chipBg":      "#26F0D8AA",
+    "chipActBg":   "#5CE2B962",
+    "descBg":      "#7A120C08",
+
+    // Warning alerts & Quick Nav pit-stop gold
+    "warn":         "$crimson",
+    "gold":         "#FFFFD466",
+
+    // Frosted-glass custom menu cursor (optional — auto-derived from bgTop/accent1/accent2 if omitted!)
+    "cursorFill":   "#E22A1E15",
+    "cursorBorder": "$brass",
+    "cursorAccent": "$emerald"
+  }
+}

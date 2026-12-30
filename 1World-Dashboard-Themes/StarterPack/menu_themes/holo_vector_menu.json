@@ -1,0 +1,35 @@
+{
+  // =========================================================================
+  // 1World-Dashboard DLC Menu Theme Example 2: "Holo Glass"
+  // Pairs with StarterPack's "Holo Vector" HUD theme.
+  //
+  // Quick-Start Override Pattern:
+  // Pick any of the 6 built-in skins as "base" (SunsetGlass, CoastalMist,
+  // ArtDeco, MidnightNeon, CarbonSport, FrostClear) and override ONLY the
+  // handful of colors you want to change! Every other slot inherits cleanly.
+  // =========================================================================
+  "id": "holo_glass",
+  "name": "Holo Glass",
+  "base": "CoastalMist",
+  "chamfered": true,
+  "decoTicks": false,
+  "cornerRadius": 9,
+  "swatch": "#5AE8FF",
+
+  "colors": {
+    "bgTop":       "#C40E1A2E",
+    "bgBot":       "#D208101E",
+    "sheenTop":    "#3C5AE8FF",
+    "sheenBot":    "#18FF5EA8",
+    "rim":         "#A05AE8FF",
+    "specTop":     "#D2C6F6FF",
+    "accent1":     "#FF5AE8FF",
+    "accent2":     "#FFFF5EA8",
+    "inkOnAccent": "#FF081422",
+    "selFill":      "#465AE8FF",
+    "chipActBg":    "#5C5AE8FF",
+    "cursorFill":   "#E014243D",
+    "cursorBorder": "#FF5AE8FF",
+    "cursorAccent": "#FFFF5EA8"
+  }
+}

@@ -1,9 +1,9 @@
 # 1World-Dashboard — Official Theme DLC Starter Pack & Creator SDK
 
-Official companion repository for **[1World-Dashboard](https://github.com/1World-Studios/1World-Dashboard) (`v3.0.0+`)** — containing the install-ready **Starter DLC Pack** (`Luxury Brass` + `Holo Vector`) and the complete **Theme Creator Guide** for designing your own custom PNG and vector dashboard packs without writing a single line of C++.
+Official companion repository for **[1World-Dashboard](https://github.com/1World-Studios/1World-Dashboard)** — containing the install-ready **Starter DLC Pack** (2 full 8-domain HUD themes + 2 matching frosted-glass Menu Themes) and the complete **Theme Creator Guide** for designing your own custom PNG dashboards, pure-vector dashboards, and custom frosted-glass Menu & Notification Themes without writing a single line of C++.
 
 > [!NOTE]
-> **Requirements:** **1World-Dashboard `v3.0.0` or newer** installed in your `plugins\` folder. This companion repository contains open-source (MIT) starter theme packs and documentation; the core `1World-Dashboard.asi` plugin remains closed-source in its own repository.
+> **Requirements:** **1World-Dashboard `v3.0.0+`** for custom HUD Themes and **`v4.0.0+`** for Custom DLC Menu Themes, custom frosted-glass cursor colors, and expanded Drive Assist / Trip Computer Pro / Live Radio Track tokens. This companion repository contains open-source (MIT) starter theme packs and documentation; the core `1World-Dashboard.asi` plugin remains closed-source in its own repository.
 
 ---
 
@@ -20,40 +20,49 @@ Official companion repository for **[1World-Dashboard](https://github.com/1World
          pack.json
          assets\
          themes\
+         menu_themes\
    ```
-3. Launch the game (or if you are already in-game, open **Quick Menu (`PageDown`) -> `System` -> `Reload Theme Packs`**).
-4. As soon as `1+` DLC packs are detected, a new **Theme Pack** selector automatically unlocks in:
-   - **Quick Menu -> `Profiles`** (`Set All Theme Pack` & `Module Theme Pack`)
-   - **Interactive Layout Editor** (`[P] PACK` toolbar chip — works with `[A] LINK All / One` so you can freely mix built-in `1World Core` and DLC themes on the exact same dashboard!)
+3. Launch the game (or if you are already in-game, open **Quick Menu (`PageDown`) -> `System` -> `Appearance & Theme Packs` -> `Reload Theme Packs`**).
+4. As soon as `1+` DLC packs are detected:
+   - **Dashboard HUD Themes:** A new **Theme Pack** selector (`[P] PACK` chip) automatically unlocks in the **Interactive Layout Editor** (works with `[A] Scope: One / All` so you can freely mix `1World Core` and DLC themes on the exact same dashboard!).
+   - **Custom Menu & Notification Themes:** Open **Quick Menu (`PageDown`) -> `System` -> `Appearance & Theme Packs`** and use **`Menu Theme Pack`** right above **`Menu Theme`** to switch cleanly between **`1World Originals`** (6 built-in defaults), **`HUD Styles`** (15 HUD-matched skins), and each installed DLC pack — restyling the Quick Menu (`PgDn`), Quick Nav (`PgUp`), Draggable 2-Row Editor Toolbar, Info Cards, Floating Notification Capsules, and custom frosted-glass pointer cursor!
 
 > [!TIP]
-> **Safe Uninstall Anytime:** Deleting a DLC pack folder never corrupts your saved `.ini`, `Presets.ini`, or `Garage.ini` files. Any widget pointing to an uninstalled pack smoothly falls back to `1World Core` and automatically restores if you reinstall the pack later.
+> **Safe Uninstall Anytime:** Deleting a DLC pack folder never corrupts your saved `.ini`, `Presets.ini`, or `Garage.ini` files. Any widget pointing to an uninstalled HUD pack smoothly falls back to `1World Core`, any uninstalled DLC Menu Theme safely falls back to `Sunset Glass`, and both automatically restore if you reinstall the pack later.
 
 ---
 
-## Two Ways to Build Themes (Complete Examples of Both Included!)
+## Three Things You Can Build in a Theme Pack (Complete Examples of All Three Included!)
 
-`1World-Dashboard`'s DLC engine gives creators **two completely different ways** to build custom dashboards — and you can even mix both inside the same theme or widget:
+`1World-Dashboard`'s DLC engine (`apiVersion: 1`) lets creators customize **both vehicle dashboards and the mod's own frosted-glass menus & notifications** — and you can ship HUD themes, Menu Themes, or both together in a single pack (menu-only DLC packs are 100% supported too!):
 
-1. **Workflow 1 — Custom PNG Artwork + JSON (Artist-First):** Draw transparent dial faces, bezels, custom needles, or gradient bars in Photoshop, GIMP, Figma, or Aseprite, then wire up live needles, clipped fills, and telemetry text in JSON. **Zero file locking** lets you save over PNGs while the game is running and Hot-Reload live.
-2. **Workflow 2 — 100% Pure JSON Vectors (Zero PNGs Required):** Don't want to open an image editor? Build crisp, resolution-independent cockpits entirely in JSON using 18 built-in vector primitives (`circle`, `ring`, `chamferRect`, `segmentedArc`, `needle`, `ledRow`, `sevenSeg`, `bar`, `ticks`, icons, and live domain graphics).
+1. **Workflow 1 — Custom PNG Artwork + JSON HUD Themes (Artist-First):** Draw transparent dial faces, bezels, custom needles, or gradient bars in Photoshop, GIMP, Figma, or Aseprite, then wire up live needles, clipped fills, and telemetry text in JSON. **Zero file locking** lets you save over PNGs while the game is running and Hot-Reload live.
+2. **Workflow 2 — 100% Pure JSON Vector HUD Themes (Zero PNGs Required):** Don't want to open an image editor? Build crisp, resolution-independent cockpits entirely in JSON using 18 built-in vector primitives (`circle`, `ring`, `chamferRect`, `segmentedArc`, `needle`, `ledRow`, `sevenSeg`, `bar`, `ticks`, icons, and live domain graphics).
+3. **Workflow 3 — Custom Frosted-Glass Menu & Notification Themes (5-Minute JSON Skins):** Style the Quick Menu (`PgDn`), Quick Nav (`PgUp`), Draggable 2-Row Editor Toolbar, Info Cards, and Floating Notification Capsules by inheriting any of the 21 built-in skins (6 Originals like `SunsetGlass` / `CoastalMist` / `ArtDeco` or any of the 15 HUD-matched themes `Default`..`Tokyo88`) and overriding any colors, frosted glass opacity, or chamfered corners!
 
-Our included **`StarterPack`** gives you a **complete, playable reference example of both workflows** covering all 8 vehicle domains + EV (Analog & Digital):
+Our included **`StarterPack`** gives you **complete, playable reference examples of all three** right out of the box:
 
-| Theme | Workflow | What It Showcases |
+| Included Theme | Type / Workflow | What It Showcases |
 | :--- | :--- | :--- |
-| **Luxury Brass** | **Workflow 1:** PNG + JSON Hybrid *(All 8 Domains + EV)* | Complete Analog & Digital coverage across **all 8 dedicated vehicle cockpits + EV** (Land, Sea, Planes, Helicopters, Motorcycles, Commercial, Emergency, Trains) using handcrafted transparent brass/walnut PNG housings (`scaleOpacity: true`), live rotating PNG needle (`pivotX`/`pivotY`), clipped metallic PNG fuel strip (`leftToRight`), and conditional Autopilot GPS Nav Bar (`showIf: "roadApEnabled"`). |
-| **Holo Vector** | **Workflow 2:** 100% Pure JSON Vectors / Zero PNGs *(All 8 Domains + EV)* | Complete Analog & Digital coverage across **all 8 dedicated vehicle cockpits + EV** with **zero external image files** — showcasing chamfered vector cockpits, segmented arcs, vector needles, shift LEDs, 7-segment displays, conditional Autopilot GPS wings, and every built-in domain graphic (`seabedSonar`, `artificialHorizon`, `hoverScope`, `tiltingBike`, `semiRig`, `makeWayHighway`, `consistTrain`). |
+| **Luxury Brass** (`themes/luxury_brass.json`) | **HUD — Workflow 1:** PNG + JSON Hybrid *(All 8 Domains + EV)* | Complete Analog & Digital coverage across **all 8 dedicated vehicle cockpits + EV** using handcrafted transparent brass/walnut PNG housings (`scaleOpacity: true`), live rotating PNG needle (`pivotX`/`pivotY`), clipped metallic PNG fuel strip (`leftToRight`), and conditional Drive Assist / Autopilot GPS Nav Bar. |
+| **Holo Vector** (`themes/holo_vector.json`) | **HUD — Workflow 2:** 100% Pure JSON Vectors *(All 8 Domains + EV)* | Complete Analog & Digital coverage across **all 8 dedicated vehicle cockpits + EV** with **zero external image files** — showcasing chamfered vector cockpits, segmented arcs, vector needles, shift LEDs, 7-segment displays, and every built-in domain graphic (`seabedSonar`, `artificialHorizon`, `hoverScope`, `tiltingBike`, `semiRig`, `makeWayHighway`, `consistTrain`). |
+| **Brass Salon** (`menu_themes/luxury_brass_menu.json`) | **Menu Theme — Full Custom Reference** | Pairs with `Luxury Brass`: smoked walnut-mahogany frosted glass, chamfered corners with subtle Art Deco ticks, antique brass & ivory accents, and custom frosted-glass cursor colors — fully commented across all 24 color slots so you can copy & customize every single surface. |
+| **Holo Glass** (`menu_themes/holo_vector_menu.json`) | **Menu Theme — Quick-Start `"base"` Override** | Pairs with `Holo Vector`: shows how to inherit `"base": "CoastalMist"` and override just ~13 key colors (including cursor rim & accent) to craft a translucent cyan/magenta holographic menu, notification & cursor theme in under 30 lines of JSON. |
 
-### Starter Pack Previews (All 8 Vehicle Domains + EV)
+### Starter Pack `v2.0.0` Previews (Custom Menu Themes + All 8 Vehicle Domains & EV)
 
 <p align="center">
-<strong>Luxury Brass — PNG + JSON Hybrid Example</strong><br />
+<strong>Brass Salon &amp; Holo Glass — Custom DLC Menu Themes, Toolbars, Quick Nav, Capsules &amp; Cursors (New in v2.0.0)</strong><br />
+<img src="https://r2.fivemanage.com/uSbXJlxcL8eE5iDGXa7RQ/v40_dlc_starterpack_menus_v2.jpg" alt="StarterPack v2.0.0 Custom DLC Menu Themes — Brass Salon & Holo Glass" width="100%" />
+</p>
+
+<p align="center">
+<strong>Luxury Brass — PNG + JSON Hybrid HUD Example (All 8 Domains + EV)</strong><br />
 <img src="https://r2.fivemanage.com/uSbXJlxcL8eE5iDGXa7RQ/v30_brass_full_92.jpg" alt="StarterPack Luxury Brass — PNG + JSON Hybrid Across All 8 Vehicle Domains" width="100%" />
 </p>
 
 <p align="center">
-<strong>Holo Vector — Pure JSON (Zero PNGs) Example</strong><br />
+<strong>Holo Vector — Pure JSON (Zero PNGs) HUD Example (All 8 Domains + EV)</strong><br />
 <img src="https://r2.fivemanage.com/uSbXJlxcL8eE5iDGXa7RQ/v30_holo_full_92.jpg" alt="StarterPack Holo Vector — Pure JSON Across All 8 Vehicle Domains" width="100%" />
 </p>
 
@@ -66,7 +75,8 @@ You don't need to be a mod publisher or know a single line of C++ — whether yo
 You can build a full custom theme pack using:
 - **Custom transparent PNG artwork** (created in Photoshop, Figma, GIMP, Aseprite, etc.) for dial faces, rotating needles, or sliding clip-bars — with automatic `20%–100%` in-game opacity scaling and **zero file locking** while editing live!
 - **Pure JSON vector layers** (18 built-in primitives including chamfered panels, segmented arcs, 7-segment displays, LED shift bars, auto-scaling speed ticks, warning icons, and live multi-domain graphics like tilting motorcycles and consist trains).
-- **Live Hot-Reload:** Edit your JSON or save over your PNGs while the game is running, click **`System -> Reload Theme Packs`**, and see your changes immediately without restarting the game.
+- **Custom Frosted-Glass Menu & Notification Themes** (`"menuThemes"` in `pack.json`) that restyle the Quick Menu, Quick Nav, Draggable Layout Editor Toolbar, Info Cards, and Floating Notification Capsules — bundled alongside your HUD themes or shipped as a lightweight menu-only pack.
+- **Live Hot-Reload:** Edit your JSON or save over your PNGs while the game is running, click **`System -> Appearance & Theme Packs -> Reload Theme Packs`**, and see your changes immediately without restarting the game.
 
 ---
 
