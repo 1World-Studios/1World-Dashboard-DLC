@@ -98,14 +98,14 @@ By the end, you will have two working themes live in-game — and you can open `
 
 ### Step 1: Set Up Your Practice Pack Folder
 
-Navigate to your game's `plugins\1World-Dashboard-Themes\` folder (create `1World-Dashboard-Themes` inside `plugins\` if it doesn't exist yet) and create a brand-new folder called **`MyFirstPack`** with two subfolders: `themes` and `assets`.
+Navigate to your game's `plugins\1World-Themes\` folder (create `1World-Themes` inside `plugins\` if it doesn't exist yet) and create a brand-new folder called **`MyFirstPack`** with two subfolders: `themes` and `assets`.
 
-Copy 4 sample PNG files from this repo's `1World-Dashboard-Themes\StarterPack\assets\` into your new `MyFirstPack\assets\` folder so your folder looks like this:
+Copy 4 sample PNG files from this repo's `1World-Themes\StarterPack\assets\` into your new `MyFirstPack\assets\` folder so your folder looks like this:
 
 ```text
 plugins\
   1World-Dashboard.asi
-  1World-Dashboard-Themes\
+  1World-Themes\
     MyFirstPack\
       pack.json                      <-- Created in Step 2
       themes\
@@ -533,6 +533,7 @@ Pick any of the **21 built-in skins** as your `"base"` — either one of the **6
 - **Want a full 24-slot reference to copy?** Open **`StarterPack\menu_themes\luxury_brass_menu.json`** (`Brass Salon`) — every single property (`bgTop`, `bgBot`, `sheenTop`, `sheenBot`, `rim`, `specTop`, `accent1`, `accent2`, `inkOnAccent`, `text`, `muted`, `dim`, `divider`, `rowFill`, `hovFill`, `selFill`, `chipBg`, `chipActBg`, `descBg`, `warn`, `gold`, plus optional `cursorFill`, `cursorBorder`, `cursorAccent`) is commented line-by-line, and supports reusable `"$palette"` color variables just like HUD themes.
 - **Want a quick-start minimal override example?** Open **`StarterPack\menu_themes\holo_vector_menu.json`** (`Holo Glass`).
 - **Menu-Only Packs:** You do **not** need a `"themes"` array if you only want to release a pack of Menu Themes! A `pack.json` with just `"apiVersion": 1`, `"id"`, `"name"`, and `"menuThemes": [...]` loads cleanly without cluttering the dashboard `[P] PACK` selector.
+- **Future-Proof Across 1World Studios Mods:** Because `"menuThemes"` define semantic frosted-glass colors and geometry rather than specific tabs or buttons, **every `"menuThemes"` entry you put in `plugins\1World-Themes\` automatically works across `1World-Dashboard` (`v4.1.0+`) and upcoming 1World Studios mods too!** Each mod simply loads the sections it uses (`"themes"` for Dashboard HUDs, `"menuThemes"` for menus, capsules, and cursors). *(Older `plugins\1World-Dashboard-Themes\` folders still load cleanly as a backwards-compatible fallback.)*
 
 ### Menu Theme Design Tips (Glass Alpha & Text Contrast)
 
@@ -632,7 +633,7 @@ If your pack doesn't show up or a widget/menu theme looks wrong after clicking *
 
 | Symptom | Most Likely Cause & Fix |
 | :--- | :--- |
-| **Pack doesn't appear in `Theme Packs` at all** | Check that `pack.json` sits directly inside `plugins\1World-Dashboard-Themes\<YourFolder>\pack.json` (not nested an extra folder deep) and isn't accidentally named `pack.json.txt`. |
+| **Pack doesn't appear in `Theme Packs` at all** | Check that `pack.json` sits directly inside `plugins\1World-Themes\<YourFolder>\pack.json` (not nested an extra folder deep) and isn't accidentally named `pack.json.txt`. |
 | **Custom Menu Theme doesn't appear in `Appearance & Theme Packs`** | Verify `"menuThemes"` is an array in `pack.json`, the relative path matches your file in `menu_themes\`, and the menu theme's `"id"` uses only lowercase `a-z`, `0-9`, `_`, or `-` (not `"core"`). |
 | **`ThemeDLC warning:` syntax error in log** | Usually a missing comma between two `{ ... }` objects, an unclosed `"` quote, or a missing `]` / `}`. Check the exact line number printed in the log! |
 | **Image doesn't show up** | Verify the `"src"` path is relative to your pack folder (e.g. `"assets/my_dial.png"` — never `"C:\..."` and never `"..\..."`) and matches the exact filename. |

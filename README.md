@@ -3,25 +3,26 @@
 Official companion repository for **[1World-Dashboard](https://github.com/1World-Studios/1World-Dashboard)** — containing the install-ready **Starter DLC Pack** (2 full 8-domain HUD themes + 2 matching frosted-glass Menu Themes) and the complete **Theme Creator Guide** for designing your own custom PNG dashboards, pure-vector dashboards, and custom frosted-glass Menu & Notification Themes without writing a single line of C++.
 
 > [!NOTE]
-> **Requirements:** **1World-Dashboard `v3.0.0+`** for custom HUD Themes and **`v4.0.0+`** for Custom DLC Menu Themes, custom frosted-glass cursor colors, and expanded Drive Assist / Trip Computer Pro / Live Radio Track tokens. This companion repository contains open-source (MIT) starter theme packs and documentation; the core `1World-Dashboard.asi` plugin remains closed-source in its own repository.
+> **Requirements & Shared Portfolio Folder:** **1World-Dashboard `v4.1.0+`** uses the unified **`plugins\1World-Themes\`** folder (while staying backwards-compatible with legacy `plugins\1World-Dashboard-Themes\` installs from `v3.0.0`–`v4.0.0`). Standardizing on `plugins\1World-Themes\` future-proofs the Theme DLC system so upcoming **1World Studios** mods can share your custom frosted-glass `"menuThemes"` from one single folder! This companion repository contains open-source (MIT) starter theme packs and documentation; core `.asi` plugins remain closed-source in their own repositories.
 
 ---
 
 ## Quick Install (For Players)
 
 1. Download or clone this repository (click **Code -> Download ZIP** on GitHub, or download the latest release archive).
-2. Copy the **`1World-Dashboard-Themes`** folder into your game's **`plugins\`** folder — right next to `1World-Dashboard.asi`:
+2. Copy the **`1World-Themes`** folder into your game's **`plugins\`** folder — right next to `1World-Dashboard.asi`:
    ```text
    plugins\
      1World-Dashboard.asi
      1World-Dashboard.ini
-     1World-Dashboard-Themes\
+     1World-Themes\
        StarterPack\
          pack.json
          assets\
          themes\
          menu_themes\
    ```
+   *(Upgrading from `StarterPack v1.0` / `v2.0`? You can safely delete the old `plugins\1World-Dashboard-Themes\` folder once `plugins\1World-Themes\StarterPack\` is in place!)*
 3. Launch the game (or if you are already in-game, open **Quick Menu (`PageDown`) -> `System` -> `Appearance & Theme Packs` -> `Reload Theme Packs`**).
 4. As soon as `1+` DLC packs are detected:
    - **Dashboard HUD Themes:** A new **Theme Pack** selector (`[P] PACK` chip) automatically unlocks in the **Interactive Layout Editor** (works with `[A] Scope: One / All` so you can freely mix `1World Core` and DLC themes on the exact same dashboard!).
@@ -38,7 +39,7 @@ Official companion repository for **[1World-Dashboard](https://github.com/1World
 
 1. **Workflow 1 — Custom PNG Artwork + JSON HUD Themes (Artist-First):** Draw transparent dial faces, bezels, custom needles, or gradient bars in Photoshop, GIMP, Figma, or Aseprite, then wire up live needles, clipped fills, and telemetry text in JSON. **Zero file locking** lets you save over PNGs while the game is running and Hot-Reload live.
 2. **Workflow 2 — 100% Pure JSON Vector HUD Themes (Zero PNGs Required):** Don't want to open an image editor? Build crisp, resolution-independent cockpits entirely in JSON using 18 built-in vector primitives (`circle`, `ring`, `chamferRect`, `segmentedArc`, `needle`, `ledRow`, `sevenSeg`, `bar`, `ticks`, icons, and live domain graphics).
-3. **Workflow 3 — Custom Frosted-Glass Menu & Notification Themes (5-Minute JSON Skins):** Style the Quick Menu (`PgDn`), Quick Nav (`PgUp`), Draggable 2-Row Editor Toolbar, Info Cards, and Floating Notification Capsules by inheriting any of the 21 built-in skins (6 Originals like `SunsetGlass` / `CoastalMist` / `ArtDeco` or any of the 15 HUD-matched themes `Default`..`Tokyo88`) and overriding any colors, frosted glass opacity, or chamfered corners!
+3. **Workflow 3 — Custom Frosted-Glass Menu & Notification Themes (5-Minute JSON Skins — Shared Across Upcoming 1World Studios Mods!):** Style the Quick Menu, Quick Nav, Editor Toolbar, Info Cards, Floating Notification Capsules, and custom frosted-glass cursor by inheriting any of the 21 built-in skins (6 Originals like `SunsetGlass` / `CoastalMist` / `ArtDeco` or any of the 15 HUD-matched themes `Default`..`Tokyo88`) and overriding any colors, frosted glass opacity, or chamfered corners! Because `"menuThemes"` are layout-agnostic and live in `plugins\1World-Themes\`, **one pack automatically carries over to upcoming 1World Studios mods too.**
 
 Our included **`StarterPack`** gives you **complete, playable reference examples of all three** right out of the box:
 
@@ -49,7 +50,7 @@ Our included **`StarterPack`** gives you **complete, playable reference examples
 | **Brass Salon** (`menu_themes/luxury_brass_menu.json`) | **Menu Theme — Full Custom Reference** | Pairs with `Luxury Brass`: smoked walnut-mahogany frosted glass, chamfered corners with subtle Art Deco ticks, antique brass & ivory accents, and custom frosted-glass cursor colors — fully commented across all 24 color slots so you can copy & customize every single surface. |
 | **Holo Glass** (`menu_themes/holo_vector_menu.json`) | **Menu Theme — Quick-Start `"base"` Override** | Pairs with `Holo Vector`: shows how to inherit `"base": "CoastalMist"` and override just ~13 key colors (including cursor rim & accent) to craft a translucent cyan/magenta holographic menu, notification & cursor theme in under 30 lines of JSON. |
 
-### Starter Pack `v2.0.0` Previews (Custom Menu Themes + All 8 Vehicle Domains & EV)
+### Starter Pack `v2.1.0` Previews (Custom Menu Themes + All 8 Vehicle Domains & EV)
 
 <p align="center">
 <strong>Brass Salon &amp; Holo Glass — Custom DLC Menu Themes, Toolbars, Quick Nav, Capsules &amp; Cursors (New in v2.0.0)</strong><br />
