@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "hubName": "1World Studios Community Theme Hub",
+  "updatedAt": "2026-12-31",
+  "packs": [
+    {
+      "id": "1world-starter-pack",
+      "name": "Official Starter Pack",
+      "author": "1World Studios",
+      "authorUrl": "https://github.com/1World-Studios",
+      "version": "2.1.0",
+      "type": "hybrid",
+      "official": true,
+      "featured": true,
+      "coverage": "All 8 Vehicle Domains + EV + Shared Menu Themes",
+      "themes": [
+        "Luxury Brass (PNG+JSON HUD)",
+        "Holo Vector (Pure-JSON HUD)",
+        "Brass Salon (Menu Theme)",
+        "Holo Glass (Menu Theme)"
+      ],
+      "description": "The official install-ready reference pack and creator template: includes two complete 8-domain + EV dashboard themes (PNG + JSON hybrid and 100% pure JSON vectors) plus two matching frosted-glass Menu & Cursor themes ready for plugins\\1World-Themes\\.",
+      "downloadUrl": "https://github.com/1World-Studios/1World-Dashboard-DLC/releases/latest",
+      "sourceUrl": "https://github.com/1World-Studios/1World-Dashboard-DLC",
+      "previews": [
+        {
+          "url": "https://r2.fivemanage.com/uSbXJlxcL8eE5iDGXa7RQ/v40_dlc_starterpack_menus_v2.jpg",
+          "caption": "Brass Salon & Holo Glass — Custom Frosted-Glass Menu Themes, Toolbars & Cursors"
+        },
+        {
+          "url": "https://r2.fivemanage.com/uSbXJlxcL8eE5iDGXa7RQ/v30_brass_full_92.jpg",
+          "caption": "Luxury Brass — PNG + JSON Hybrid HUD Theme (All 8 Domains + EV)"
+        },
+        {
+          "url": "https://r2.fivemanage.com/uSbXJlxcL8eE5iDGXa7RQ/v30_holo_full_92.jpg",
+          "caption": "Holo Vector — 100% Pure JSON Vector HUD Theme (All 8 Domains + EV)"
+        }
+      ],
+      "addedAt": "2026-12-30"
+    }
+  ]
+}

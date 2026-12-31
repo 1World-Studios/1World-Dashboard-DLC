@@ -1,6 +1,11 @@
-# 1World-Dashboard — Official Theme DLC Starter Pack & Creator SDK
+# 1World-Dashboard — Official Theme Pack Hub, Starter Pack & Creator SDK
 
-Official companion repository for **[1World-Dashboard](https://github.com/1World-Studios/1World-Dashboard)** — containing the install-ready **Starter DLC Pack** (2 full 8-domain HUD themes + 2 matching frosted-glass Menu Themes) and the complete **Theme Creator Guide** for designing your own custom PNG dashboards, pure-vector dashboards, and custom frosted-glass Menu & Notification Themes without writing a single line of C++.
+Official companion repository for **[1World-Dashboard](https://github.com/1World-Studios/1World-Dashboard)** — hosting the **[Community Theme Pack Hub](https://1world-studios.github.io/1World-Dashboard-DLC/)**, the install-ready **Starter Pack** (2 full 8-domain HUD themes + 2 matching frosted-glass Menu Themes), and the complete **Theme Creator Guide** for designing your own custom PNG dashboards, pure-vector dashboards, and custom frosted-glass Menu & Notification Themes without writing a single line of C++.
+
+> [!TIP]
+> **Browse or Share Community Theme Packs:**
+> - **[Open the Community Theme Pack Hub](https://1world-studios.github.io/1World-Dashboard-DLC/)** — Visual gallery of official and community-made HUD & Shared Frosted-Glass Menu Theme Packs with preview screenshots and 1-click download links.
+> - **[Submit Your Own Theme Pack](https://github.com/1World-Studios/1World-Dashboard-DLC/issues/new?template=submit-theme-pack.yml)** — Built a custom HUD or Menu Theme? Host your `.zip` wherever you like (GitHub Releases, mod sites, etc.) and fill out the 1-minute form to list it on the live hub automatically once approved!
 
 > [!NOTE]
 > **Requirements & Shared Portfolio Folder:** **1World-Dashboard `v4.1.0+`** uses the unified **`plugins\1World-Themes\`** folder (while staying backwards-compatible with legacy `plugins\1World-Dashboard-Themes\` installs from `v3.0.0`–`v4.0.0`). Standardizing on `plugins\1World-Themes\` future-proofs the Theme DLC system so upcoming **1World Studios** mods can share your custom frosted-glass `"menuThemes"` from one single folder! This companion repository contains open-source (MIT) starter theme packs and documentation; core `.asi` plugins remain closed-source in their own repositories.
@@ -83,7 +88,8 @@ You can build a full custom theme pack using:
 
 ## Links & Support
 
+- **Community Theme Pack Hub (Browse & Submit):** https://1world-studios.github.io/1World-Dashboard-DLC/
 - **Core Mod (`1World-Dashboard` — GitHub):** https://github.com/1World-Studios/1World-Dashboard
-- **Official Mod Mirrors:** [gta6-mods.io](https://gta6-mods.io/mods/1world-dashboard) | [gta6-mods.fr](https://gta6-mods.fr/en/world-dashboard-8-dedicated-vehicle-cockpits-15-themes-unlimited-theme-dlc-packs/)
+- **Official Mod Mirrors:** [gta6-mods.io](https://gta6-mods.io/mods/1world-dashboard) | [gta6-mods.fr](https://gta6-mods.fr/en/world-dashboard-8-dedicated-vehicle-cockpits-15-themes-unlimited-theme-dlc-packs/) | [gtaviki.com](https://gtaviki.com/mods/1212/1World-Dashboard)
 - **Bug Reports / Feature Requests:** https://github.com/1World-Studios/1World-Dashboard/issues
 - **License (this DLC Starter Pack & Templates only):** [MIT License](LICENSE) — fork, remix, and share your own Theme DLC Packs freely!

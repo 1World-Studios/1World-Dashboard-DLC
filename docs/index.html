@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>1World Studios — Community Theme Pack Hub</title>
+<meta name="description" content="Browse, preview, download, and submit community-made HUD and Frosted-Glass Menu Theme Packs for 1World-Dashboard and upcoming 1World Studios mods." />
+<style>
+  :root {
+    --bg: #08090f;
+    --bg-elev: rgba(18, 22, 34, 0.72);
+    --glass: rgba(24, 29, 44, 0.62);
+    --glass-hover: rgba(33, 40, 60, 0.76);
+    --border: rgba(255, 255, 255, 0.11);
+    --border-strong: rgba(255, 255, 255, 0.22);
+    --text: #f2f5fb;
+    --text-soft: #aeb8cc;
+    --text-muted: #7a859d;
+    --coral: #ff8c72;
+    --coral-soft: rgba(255, 140, 114, 0.16);
+    --aqua: #6ceae0;
+    --aqua-soft: rgba(108, 234, 224, 0.14);
+    --gold: #ffd384;
+    --gold-soft: rgba(255, 211, 132, 0.15);
+    --violet: #c59cff;
+    --violet-soft: rgba(197, 156, 255, 0.15);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-pill: 999px;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 520px at 12% -5%, rgba(255, 140, 114, 0.18), transparent 65%),
+      radial-gradient(850px 500px at 88% 0%, rgba(108, 234, 224, 0.14), transparent 62%),
+      radial-gradient(700px 480px at 50% 105%, rgba(197, 156, 255, 0.10), transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--aqua); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 22px 64px;
+  }
+
+  /* Top Nav */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 12px 18px;
+    margin-bottom: 26px;
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: #0b0d14;
+    background: linear-gradient(135deg, var(--coral), var(--gold) 52%, var(--aqua));
+    box-shadow: 0 4px 16px rgba(255, 140, 114, 0.35);
+  }
+  .brand-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 11px;
+    font-size: 13.5px;
+    font-weight: 650;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    text-decoration: none !important;
+  }
+  .btn:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #ff8c72, #ff6c8a);
+    color: #0b0d14;
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 24px rgba(255, 120, 125, 0.28);
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #ff9d86, #ff809a);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+  .btn-aqua {
+    background: linear-gradient(135deg, rgba(108, 234, 224, 0.20), rgba(108, 234, 224, 0.10));
+    color: var(--aqua);
+    border-color: rgba(108, 234, 224, 0.35);
+  }
+  .btn-aqua:hover {
+    background: linear-gradient(135deg, rgba(108, 234, 224, 0.30), rgba(108, 234, 224, 0.16));
+    border-color: rgba(108, 234, 224, 0.60);
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 32px;
+    margin-bottom: 24px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01)),
+      var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--coral), var(--gold), var(--aqua), transparent);
+    opacity: 0.75;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--gold-soft);
+    border: 1px solid rgba(255, 211, 132, 0.3);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--coral), var(--gold), var(--aqua));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p {
+    margin: 0 0 22px;
+    max-width: 780px;
+    color: var(--text-soft);
+    font-size: 15.5px;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .stats-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .stat-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    background: rgba(10, 12, 20, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+  .stat-chip strong {
+    font-size: 16px;
+    color: var(--text);
+  }
+
+  /* Controls Bar */
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    background: var(--bg-elev);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  .filter-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .pill:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  .pill.active {
+    background: var(--coral-soft);
+    border-color: rgba(255, 140, 114, 0.55);
+    color: #fff;
+  }
+  .search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 240px;
+    max-width: 420px;
+  }
+  .search-input, .sort-select {
+    width: 100%;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(8, 10, 16, 0.65);
+    color: var(--text);
+    font-size: 13.5px;
+    outline: none;
+  }
+  .search-input:focus, .sort-select:focus {
+    border-color: rgba(108, 234, 224, 0.6);
+  }
+  .sort-select {
+    width: auto;
+    min-width: 145px;
+    cursor: pointer;
+  }
+
+  /* Pack Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+    margin-bottom: 34px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)),
+      var(--glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 140, 114, 0.35);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015)),
+      var(--glass-hover);
+  }
+
+  .card-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #0d1018;
+    overflow: hidden;
+    cursor: zoom-in;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+  .card:hover .card-media img { transform: scale(1.025); }
+
+  .media-badges {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .tag-hybrid  { background: rgba(18, 22, 34, 0.84); color: var(--aqua); border: 1px solid rgba(108, 234, 224, 0.45); }
+  .tag-hud     { background: rgba(18, 22, 34, 0.84); color: var(--coral); border: 1px solid rgba(255, 140, 114, 0.45); }
+  .tag-menu    { background: rgba(18, 22, 34, 0.84); color: var(--violet); border: 1px solid rgba(197, 156, 255, 0.45); }
+  .tag-official { background: rgba(255, 211, 132, 0.22); color: var(--gold); border: 1px solid rgba(255, 211, 132, 0.55); }
+  .tag-community { background: rgba(18, 22, 34, 0.82); color: var(--text-soft); border: 1px solid rgba(255, 255, 255, 0.2); }
+
+  .media-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: var(--radius-pill);
+    background: rgba(8, 10, 16, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: transform 0.14s ease, background 0.14s ease;
+  }
+  .dot.active {
+    background: var(--coral);
+    transform: scale(1.2);
+  }
+  .gallery-hint {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+    background: rgba(8, 10, 16, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    pointer-events: none;
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px 20px 20px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 750;
+    color: var(--text);
+  }
+  .version-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-soft);
+    white-space: nowrap;
+  }
+  .card-meta {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .card-meta strong { color: var(--text-soft); }
+  .card-desc {
+    margin: 0 0 14px;
+    font-size: 13.8px;
+    color: var(--text-soft);
+    flex: 1;
+  }
+  .theme-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .theme-chip {
+    font-size: 11.5px;
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: rgba(8, 10, 16, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: var(--text-soft);
+  }
+  .card-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: auto;
+  }
+  .card-actions .btn { flex: 1; min-width: 120px; }
+
+  /* Submit / Invite Card */
+  .invite-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 26px 24px;
+    border-radius: var(--radius-lg);
+    border: 1px dashed rgba(255, 140, 114, 0.42);
+    background:
+      radial-gradient(400px 220px at 85% 15%, rgba(255, 140, 114, 0.13), transparent 70%),
+      rgba(20, 24, 38, 0.48);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .invite-card h3 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    color: var(--text);
+  }
+  .invite-card p {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--text-soft);
+  }
+  .invite-list {
+    margin: 0 0 20px;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+  .invite-list li { margin: 4px 0; }
+
+  /* Install Strip */
+  .install-panel {
+    padding: 24px 26px;
+    margin-bottom: 26px;
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+  .install-panel h2 {
+    margin: 0 0 14px;
+    font-size: 19px;
+    color: var(--text);
+  }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+  }
+  .step-box {
+    padding: 15px 16px;
+    border-radius: var(--radius-md);
+    background: rgba(8, 10, 16, 0.52);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .step-num {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 800;
+    color: #0b0d14;
+    background: linear-gradient(135deg, var(--coral), var(--gold));
+    margin-bottom: 8px;
+  }
+  .step-box h4 { margin: 0 0 5px; font-size: 14px; color: var(--text); }
+  .step-box p { margin: 0; font-size: 13px; color: var(--text-soft); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--aqua);
+  }
+
+  /* Empty state */
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 44px 20px;
+    border-radius: var(--radius-lg);
+    background: var(--glass);
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    padding-top: 12px;
+  }
+  .footer a { color: var(--text-soft); }
+
+  /* Lightbox Modal */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(5, 7, 12, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .lightbox.open { display: flex; }
+  .lb-inner {
+    position: relative;
+    max-width: 1120px;
+    width: 100%;
+    background: #101420;
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+  }
+  .lb-img-wrap {
+    position: relative;
+    background: #07090f;
+    display: grid;
+    place-items: center;
+    max-height: 76vh;
+    overflow: hidden;
+  }
+  .lb-img-wrap img {
+    max-width: 100%;
+    max-height: 76vh;
+    display: block;
+    object-fit: contain;
+  }
+  .lb-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: rgba(18, 22, 34, 0.96);
+    border-top: 1px solid var(--border);
+  }
+  .lb-caption { font-size: 13.5px; color: var(--text-soft); }
+  .lb-nav { display: flex; gap: 8px; }
+  .lb-btn {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lb-btn:hover { background: rgba(255, 255, 255, 0.14); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">1W</div>
+      <div>
+        1World Studios
+        <span class="brand-sub">Community Theme Pack Hub</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a class="btn" href="https://github.com/1World-Studios/1World-Dashboard" target="_blank" rel="noopener">1World-Dashboard</a>
+      <a class="btn" href="https://github.com/1World-Studios/1World-Dashboard-DLC/blob/main/THEME-CREATOR-GUIDE.md" target="_blank" rel="noopener">Creator Guide</a>
+      <a class="btn btn-primary" href="https://github.com/1World-Studios/1World-Dashboard-DLC/issues/new?template=submit-theme-pack.yml" target="_blank" rel="noopener">+ Submit Your Pack</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-badge">Open Community Gallery &middot; plugins\1World-Themes\</div>
+    <h1>Discover &amp; Share <span>Custom Theme Packs</span></h1>
+    <p>
+      Browse community-made <strong>Dashboard HUD Themes</strong> (PNG + JSON or pure-vector) and
+      <strong>Shared Frosted-Glass Menu Themes</strong> for <strong>1World-Dashboard</strong> and upcoming
+      <strong>1World Studios</strong> mods. Every pack links directly to its creator's own release, installs in seconds
+      with live Hot-Reload, and safely falls back if removed.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://github.com/1World-Studios/1World-Dashboard-DLC/issues/new?template=submit-theme-pack.yml" target="_blank" rel="noopener">Submit Your Theme Pack</a>
+      <a class="btn btn-aqua" href="https://github.com/1World-Studios/1World-Dashboard-DLC/blob/main/THEME-CREATOR-GUIDE.md" target="_blank" rel="noopener">Read the Beginner Creator Guide</a>
+      <a class="btn" href="https://github.com/1World-Studios/1World-Dashboard-DLC" target="_blank" rel="noopener">View SDK Repo on GitHub</a>
+    </div>
+    <div class="stats-row" id="stats-row">
+      <div class="stat-chip"><strong id="stat-total">—</strong> Total Packs</div>
+      <div class="stat-chip"><strong id="stat-hud">—</strong> HUD Packs</div>
+      <div class="stat-chip"><strong id="stat-menu">—</strong> Shared Menu Packs</div>
+      <div class="stat-chip"><strong>100% Free</strong> Zero-Code JSON / PNG SDK</div>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="Filter and search theme packs">
+    <div class="filter-pills" id="filter-pills">
+      <button class="pill active" data-filter="all">All Packs</button>
+      <button class="pill" data-filter="hybrid">HUD + Menu</button>
+      <button class="pill" data-filter="hud">HUD Only</button>
+      <button class="pill" data-filter="menu">Menu Only</button>
+      <button class="pill" data-filter="official">Official Starter</button>
+    </div>
+    <div class="search-wrap">
+      <input id="search-input" class="search-input" type="search" placeholder="Search packs, authors, or themes..." aria-label="Search theme packs" />
+      <select id="sort-select" class="sort-select" aria-label="Sort theme packs">
+        <option value="featured">Featured &amp; Newest</option>
+        <option value="newest">Newest First</option>
+        <option value="alpha">Name (A–Z)</option>
+      </select>
+    </div>
+  </section>
+
+  <main class="grid" id="pack-grid"></main>
+
+  <section class="install-panel">
+    <h2>How to Install Any Theme Pack (30 Seconds)</h2>
+    <div class="steps-grid">
+      <div class="step-box">
+        <div class="step-num">1</div>
+        <h4>Download the Pack</h4>
+        <p>Click <strong>Download Pack</strong> on any card to grab the creator's archive from GitHub or their preferred mod host.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">2</div>
+        <h4>Drop Into <code>plugins\1World-Themes\</code></h4>
+        <p>Extract the pack folder (containing <code>pack.json</code>) inside <code>plugins\1World-Themes\&lt;PackName&gt;\</code> right next to <code>1World-Dashboard.asi</code>.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">3</div>
+        <h4>Hot-Reload Live In-Game</h4>
+        <p>Open <strong>Quick Menu (<code>PageDown</code>) &rarr; System &rarr; Appearance &amp; Theme Packs &rarr; Reload Theme Packs</strong> — no restart required!</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">4</div>
+        <h4>Mix Freely &amp; Safe Uninstall</h4>
+        <p>Mix any DLC HUD theme with the 15 Core themes per widget, and apply shared <code>menuThemes</code> across 1World-Dashboard &amp; upcoming 1World mods.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Hosted free on GitHub Pages by <a href="https://github.com/1World-Studios" target="_blank" rel="noopener">1World Studios</a> &middot;
+    <a href="https://github.com/1World-Studios/1World-Dashboard" target="_blank" rel="noopener">1World-Dashboard</a> &middot;
+    <a href="https://github.com/1World-Studios/1World-Dashboard-DLC" target="_blank" rel="noopener">Theme SDK &amp; Starter Pack (MIT)</a> &middot;
+    <a href="https://github.com/1World-Studios/1World-Dashboard/issues" target="_blank" rel="noopener">Report a Bug</a>
+  </footer>
+
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Theme pack preview">
+  <div class="lb-inner">
+    <div class="lb-img-wrap">
+      <img id="lb-img" src="" alt="Theme preview" />
+    </div>
+    <div class="lb-bar">
+      <div class="lb-caption" id="lb-caption"></div>
+      <div class="lb-nav">
+        <button class="lb-btn" id="lb-prev" type="button">&larr; Prev</button>
+        <button class="lb-btn" id="lb-next" type="button">Next &rarr;</button>
+        <button class="lb-btn" id="lb-close" type="button">Close (Esc)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const SUBMIT_URL = "https://github.com/1World-Studios/1World-Dashboard-DLC/issues/new?template=submit-theme-pack.yml";
+  const GUIDE_URL  = "https://github.com/1World-Studios/1World-Dashboard-DLC/blob/main/THEME-CREATOR-GUIDE.md";
+
+  let allPacks = [];
+  let activeFilter = "all";
+  let searchQuery = "";
+  let sortMode = "featured";
+
+  // Lightbox state
+  let lbSlides = [];
+  let lbIdx = 0;
+
+  const gridEl    = document.getElementById("pack-grid");
+  const searchEl  = document.getElementById("search-input");
+  const sortEl    = document.getElementById("sort-select");
+  const lbEl      = document.getElementById("lightbox");
+  const lbImg     = document.getElementById("lb-img");
+  const lbCap     = document.getElementById("lb-caption");
+  const lbPrevBtn = document.getElementById("lb-prev");
+  const lbNextBtn = document.getElementById("lb-next");
+
+  function esc(str) {
+    return String(str ?? "").replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[ch]));
+  }
+
+  function safeUrl(url) {
+    try {
+      const u = new URL(String(url || ""));
+      return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "#";
+    } catch { return "#"; }
+  }
+
+  function typeInfo(type) {
+    const t = String(type || "hud").toLowerCase();
+    if (t === "hybrid") return { cls: "tag-hybrid", label: "HUD + Menu" };
+    if (t === "menu")   return { cls: "tag-menu",   label: "Shared Menu" };
+    return { cls: "tag-hud", label: "HUD Pack" };
+  }
+
+  function updateStats(packs) {
+    const hudCount  = packs.filter(p => p.type === "hud" || p.type === "hybrid").length;
+    const menuCount = packs.filter(p => p.type === "menu" || p.type === "hybrid").length;
+    document.getElementById("stat-total").textContent = packs.length;
+    document.getElementById("stat-hud").textContent   = hudCount;
+    document.getElementById("stat-menu").textContent  = menuCount;
+  }
+
+  function openLightbox(slides, startIdx) {
+    if (!slides || !slides.length) return;
+    lbSlides = slides;
+    lbIdx = Math.max(0, Math.min(startIdx || 0, slides.length - 1));
+    renderLightbox();
+    lbEl.classList.add("open");
+  }
+
+  function renderLightbox() {
+    const slide = lbSlides[lbIdx];
+    lbImg.src = safeUrl(slide.url);
+    lbImg.alt = slide.caption || "Theme pack preview";
+    lbCap.textContent = (slide.caption || "Preview") + (lbSlides.length > 1 ? ` (${lbIdx + 1} / ${lbSlides.length})` : "");
+    const multi = lbSlides.length > 1;
+    lbPrevBtn.style.display = multi ? "" : "none";
+    lbNextBtn.style.display = multi ? "" : "none";
+  }
+
+  function closeLightbox() { lbEl.classList.remove("open"); }
+
+  lbPrevBtn.addEventListener("click", () => {
+    lbIdx = (lbIdx - 1 + lbSlides.length) % lbSlides.length;
+    renderLightbox();
+  });
+  lbNextBtn.addEventListener("click", () => {
+    lbIdx = (lbIdx + 1) % lbSlides.length;
+    renderLightbox();
+  });
+  document.getElementById("lb-close").addEventListener("click", closeLightbox);
+  lbEl.addEventListener("click", e => { if (e.target === lbEl) closeLightbox(); });
+  window.addEventListener("keydown", e => {
+    if (!lbEl.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft" && lbSlides.length > 1) lbPrevBtn.click();
+    if (e.key === "ArrowRight" && lbSlides.length > 1) lbNextBtn.click();
+  });
+
+  function renderCards() {
+    const q = searchQuery.trim().toLowerCase();
+    let list = allPacks.filter(p => {
+      if (activeFilter === "official" && !p.official) return false;
+      if (activeFilter === "hybrid" && p.type !== "hybrid") return false;
+      if (activeFilter === "hud" && p.type !== "hud") return false;
+      if (activeFilter === "menu" && p.type !== "menu") return false;
+      if (!q) return true;
+      const hay = [
+        p.name, p.author, p.description, p.coverage, p.type,
+        ...(Array.isArray(p.themes) ? p.themes : [])
+      ].join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+
+    list.sort((a, b) => {
+      if (sortMode === "alpha") return String(a.name).localeCompare(String(b.name));
+      if (sortMode === "newest") return String(b.addedAt || "").localeCompare(String(a.addedAt || ""));
+      // featured & newest
+      const fa = (a.featured ? 2 : 0) + (a.official ? 1 : 0);
+      const fb = (b.featured ? 2 : 0) + (b.official ? 1 : 0);
+      if (fb !== fa) return fb - fa;
+      return String(b.addedAt || "").localeCompare(String(a.addedAt || ""));
+    });
+
+    gridEl.innerHTML = "";
+
+    if (!list.length) {
+      gridEl.innerHTML = `
+        <div class="empty-state">
+          <p style="margin:0 0 12px;font-size:16px;color:var(--text);">No theme packs match that filter yet.</p>
+          <p style="margin:0 0 18px;">Built a custom HUD or Frosted-Glass Menu Theme? Be the first to share it in this category!</p>
+          <a class="btn btn-primary" href="${SUBMIT_URL}" target="_blank" rel="noopener">+ Submit Your Theme Pack</a>
+        </div>`;
+      return;
+    }
+
+    for (const pack of list) {
+      const ti = typeInfo(pack.type);
+      const slides = Array.isArray(pack.previews) && pack.previews.length
+        ? pack.previews
+        : [{ url: "https://r2.fivemanage.com/uSbXJlxcL8eE5iDGXa7RQ/v40_dlc_starterpack_menus_v2.jpg", caption: pack.name }];
+      let slideIdx = 0;
+
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const themesHtml = (Array.isArray(pack.themes) ? pack.themes : [])
+        .slice(0, 6)
+        .map(t => `<span class="theme-chip">${esc(t)}</span>`)
+        .join("");
+
+      const authorHtml = pack.authorUrl
+        ? `<a href="${safeUrl(pack.authorUrl)}" target="_blank" rel="noopener"><strong>${esc(pack.author)}</strong></a>`
+        : `<strong>${esc(pack.author)}</strong>`;
+
+      const dotsHtml = slides.length > 1
+        ? `<div class="media-dots">${slides.map((_, i) =>
+            `<button class="dot${i === 0 ? " active" : ""}" data-idx="${i}" aria-label="Show preview ${i + 1}"></button>`
+          ).join("")}</div>`
+        : "";
+
+      card.innerHTML = `
+        <div class="card-media" title="Click to enlarge preview">
+          <img src="${safeUrl(slides[0].url)}" alt="${esc(pack.name)} preview" loading="lazy" />
+          <div class="media-badges">
+            <span class="tag ${ti.cls}">${ti.label}</span>
+            <span class="tag ${pack.official ? "tag-official" : "tag-community"}">${pack.official ? "Official" : "Community"}</span>
+          </div>
+          ${dotsHtml}
+          <span class="gallery-hint">${slides.length > 1 ? `1 / ${slides.length} &middot; Zoom` : "Zoom"}</span>
+        </div>
+        <div class="card-body">
+          <div class="card-head">
+            <h3 class="card-title">${esc(pack.name)}</h3>
+            <span class="version-pill">v${esc(pack.version || "1.0.0")}</span>
+          </div>
+          <div class="card-meta">By ${authorHtml}${pack.coverage ? ` &middot; ${esc(pack.coverage)}` : ""}</div>
+          <p class="card-desc">${esc(pack.description)}</p>
+          ${themesHtml ? `<div class="theme-chips">${themesHtml}</div>` : ""}
+          <div class="card-actions">
+            <a class="btn btn-primary" href="${safeUrl(pack.downloadUrl)}" target="_blank" rel="noopener">Download Pack</a>
+            ${pack.sourceUrl && pack.sourceUrl !== pack.downloadUrl
+              ? `<a class="btn" href="${safeUrl(pack.sourceUrl)}" target="_blank" rel="noopener">Details</a>`
+              : ""}
+          </div>
+        </div>
+      `;
+
+      const mediaEl = card.querySelector(".card-media");
+      const imgEl   = mediaEl.querySelector("img");
+      const hintEl  = mediaEl.querySelector(".gallery-hint");
+      const dots    = mediaEl.querySelectorAll(".dot");
+
+      dots.forEach(dot => {
+        dot.addEventListener("click", e => {
+          e.stopPropagation();
+          slideIdx = Number(dot.dataset.idx);
+          imgEl.src = safeUrl(slides[slideIdx].url);
+          dots.forEach((d, idx) => d.classList.toggle("active", idx === slideIdx));
+          if (slides.length > 1) hintEl.textContent = `${slideIdx + 1} / ${slides.length} · Zoom`;
+        });
+      });
+
+      mediaEl.addEventListener("click", () => openLightbox(slides, slideIdx));
+      gridEl.appendChild(card);
+    }
+
+    // Always show creator invite card when not narrowing to a zero-hit query
+    const invite = document.createElement("aside");
+    invite.className = "invite-card";
+    invite.innerHTML = `
+      <span class="tag tag-hud" style="margin-bottom:12px;">Open Submissions</span>
+      <h3>Share Your Theme Pack Here</h3>
+      <p>Made a custom PNG gauge cluster, a pure-JSON vector dashboard, or a 5-minute Frosted-Glass Menu Theme? List it in the hub for free so players can find it in one click.</p>
+      <ul class="invite-list">
+        <li>Host your zip anywhere you like (GitHub, mod sites, etc.)</li>
+        <li>Fill out a 1-minute GitHub form with your screenshots</li>
+        <li>Auto-publishes to this live gallery once approved</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;width:100%;">
+        <a class="btn btn-primary" style="flex:1;" href="${SUBMIT_URL}" target="_blank" rel="noopener">+ Submit a Pack</a>
+        <a class="btn" style="flex:1;" href="${GUIDE_URL}" target="_blank" rel="noopener">Creator Guide</a>
+      </div>
+    `;
+    gridEl.appendChild(invite);
+  }
+
+  document.getElementById("filter-pills").addEventListener("click", e => {
+    const btn = e.target.closest(".pill");
+    if (!btn) return;
+    activeFilter = btn.dataset.filter;
+    document.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p === btn));
+    renderCards();
+  });
+
+  searchEl.addEventListener("input", () => {
+    searchQuery = searchEl.value;
+    renderCards();
+  });
+
+  sortEl.addEventListener("change", () => {
+    sortMode = sortEl.value;
+    renderCards();
+  });
+
+  fetch("community-packs.json", { cache: "no-cache" })
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(data => {
+      allPacks = Array.isArray(data.packs) ? data.packs : [];
+      updateStats(allPacks);
+      renderCards();
+    })
+    .catch(err => {
+      gridEl.innerHTML = `<div class="empty-state">Could not load <code>community-packs.json</code> (${esc(err.message)}).</div>`;
+    });
+})();
+</script>
+</body>
+</html>

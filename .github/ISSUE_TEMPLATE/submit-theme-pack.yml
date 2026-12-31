@@ -1,0 +1,117 @@
+name: Submit a Community Theme Pack
+description: List your custom 1World-Dashboard HUD or Shared Frosted-Glass Menu Theme Pack on the official Community Theme Hub.
+title: "[Theme Pack] "
+labels: ["theme-pack-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing your theme pack with the community!
+        Once reviewed and labeled **`approved`**, your pack is **automatically published** to the [1World Studios Community Theme Hub](https://1world-studios.github.io/1World-Dashboard-DLC/) within ~30 seconds.
+
+        *Note: You host your own `.zip` file wherever you prefer (your own GitHub Release, mod site page, etc.) — this hub links directly to your release so you stay in full control of updates.*
+
+  - type: input
+    id: pack_name
+    attributes:
+      label: Pack Name
+      description: The display name shown on your gallery card.
+      placeholder: "e.g. Vice Synthwave Pack"
+    validations:
+      required: true
+
+  - type: input
+    id: author
+    attributes:
+      label: Creator Name
+      description: The handle/credit you want displayed on the gallery card.
+      placeholder: "e.g. YourHandle"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Pack Version
+      description: Semantic version without the leading 'v' (e.g. 1.0.0).
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: pack_type
+    attributes:
+      label: Pack Type
+      description: Choose whether your pack includes Dashboard HUD themes, Shared Menu themes, or both.
+      options:
+        - HUD + Menu (Hybrid)
+        - HUD Only
+        - Shared Menu Only
+    validations:
+      required: true
+
+  - type: input
+    id: coverage
+    attributes:
+      label: Coverage / Compatibility
+      description: Which vehicle domains or mods does this pack cover?
+      placeholder: "e.g. All 8 Domains + EV, or Land Cars Only, or Shared Menu Theme (All 1World Mods)"
+    validations:
+      required: true
+
+  - type: input
+    id: themes
+    attributes:
+      label: Included Theme Names
+      description: Comma-separated list of the HUD and/or Menu themes inside your pack (up to 6 shown as tags).
+      placeholder: "e.g. Synthwave Dial (HUD), Neon Glass (Menu)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Short Description
+      description: 1–2 concise sentences explaining the style and what makes your pack special.
+      placeholder: "A retro 1980s pastel-neon cockpit and matching frosted-glass menu theme with Analog & Digital layouts."
+    validations:
+      required: true
+
+  - type: input
+    id: download_url
+    attributes:
+      label: Download URL
+      description: Direct HTTPS link to your GitHub Releases page or mod-site download page.
+      placeholder: "https://github.com/your-name/your-theme-pack/releases/latest"
+    validations:
+      required: true
+
+  - type: input
+    id: source_url
+    attributes:
+      label: Creator Page / Source URL (Optional)
+      description: Optional link to your GitHub profile, repo, or creator page for the Details button.
+      placeholder: "https://github.com/your-name/your-theme-pack"
+    validations:
+      required: false
+
+  - type: textarea
+    id: previews
+    attributes:
+      label: Preview Screenshot(s)
+      description: Drag and drop 1–4 screenshots directly into this box (or paste direct HTTPS image links, one per line). The first image is used as your card cover!
+      placeholder: "Drag and drop screenshots here, or paste https://... image URLs (one per line)."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Submission Checklist
+      options:
+        - label: My pack contains only theme assets (`pack.json`, `.json`, `.png`) — no `.exe`, `.dll`, or `.asi` binaries.
+          required: true
+        - label: I tested installing my pack inside `plugins\1World-Themes\<PackName>\` with live Hot-Reload in-game.
+          required: true
+        - label: All artwork and JSON in this pack are my own work or properly credited under compatible licenses.
+          required: true

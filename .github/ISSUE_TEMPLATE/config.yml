@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Browse the Community Theme Pack Hub
+    url: https://1world-studios.github.io/1World-Dashboard-DLC/
+    about: Visual gallery of official & community HUD and Frosted-Glass Menu Theme Packs.
+  - name: Read the Beginner Theme Creator Guide
+    url: https://github.com/1World-Studios/1World-Dashboard-DLC/blob/main/THEME-CREATOR-GUIDE.md
+    about: Step-by-step tutorial for building PNG+JSON HUDs, pure-vector HUDs, and Menu Themes.
+  - name: Report a 1World-Dashboard Mod Bug
+    url: https://github.com/1World-Studios/1World-Dashboard/issues
+    about: Please open core 1World-Dashboard bug reports in the main mod repository.
