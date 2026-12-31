@@ -88,7 +88,9 @@ You can build a full custom theme pack using:
 
 ## Links & Support
 
+- **1World Studios Home (All Mods):** https://1world-studios.github.io/
 - **Community Theme Pack Hub (Browse & Submit):** https://1world-studios.github.io/1World-Dashboard-DLC/
+- **1World-Dashboard Showcase Site:** https://1world-studios.github.io/1World-Dashboard/
 - **Core Mod (`1World-Dashboard` — GitHub):** https://github.com/1World-Studios/1World-Dashboard
 - **Official Mod Mirrors:** [gta6-mods.io](https://gta6-mods.io/mods/1world-dashboard) | [gta6-mods.fr](https://gta6-mods.fr/en/world-dashboard-8-dedicated-vehicle-cockpits-15-themes-unlimited-theme-dlc-packs/) | [gtaviki.com](https://gtaviki.com/mods/1212/1World-Dashboard)
 - **Bug Reports / Feature Requests:** https://github.com/1World-Studios/1World-Dashboard/issues
