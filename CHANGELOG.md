@@ -1,8 +1,8 @@
 # 1World-Dashboard-DLC Changelog
 
-### v2.1.0 Docs Update — `F8` Diagnostic Console Support & Optional `"console"` Color Keys (`1World-Dashboard v4.3.0+`)
-- **Zero-Edit `F8` Console Theming:** All existing `StarterPack v2.1.0` and community `"menuThemes"` (`Brass Salon`, `Holo Glass`, etc.) automatically style the new **`1World Diagnostic Console (F8)`** introduced in `1World-Dashboard v4.3.0` with no archive re-download required.
-- **Documented Optional `"console"` Color Overrides & Live Debugging (`THEME-CREATOR-GUIDE.md` & `README.md`):** Documented the optional `"console"` color block (`bg`, `ok`, `info`, `tip`, `warn`, `error`, `selection`) in Section 5.7 and updated Part 4 Troubleshooting to highlight live `F8` Console `reload` and plain-English `ThemeDLC` fix hints.
+### v2.1.0 Docs Update — `~` Diagnostic Console Support & Optional `"console"` Color Keys (`1World-Dashboard v4.3.0+`)
+- **Zero-Edit `~` Console Theming:** All existing `StarterPack v2.1.0` and community `"menuThemes"` (`Brass Salon`, `Holo Glass`, etc.) automatically style the new **`1World Diagnostic Console (~ / Tilde)`** introduced in `1World-Dashboard v4.3.0` (`~` default in `v4.3.1+`) with no archive re-download required.
+- **Documented Optional `"console"` Color Overrides & Live Debugging (`THEME-CREATOR-GUIDE.md` & `README.md`):** Documented the optional `"console"` color block (`bg`, `ok`, `info`, `tip`, `warn`, `error`, `selection`) in Section 5.7 and updated Part 4 Troubleshooting to highlight live `~` Console `reload` and plain-English `ThemeDLC` fix hints.
 
 ### v2.1.0 - Unified `plugins\1World-Themes\` Portfolio Folder
 - **Standardized Install Folder (`plugins\1World-Themes\`):** Renamed the Starter Pack root folder from `1World-Dashboard-Themes\` to **`1World-Themes\`** to future-proof the Theme DLC ecosystem so upcoming **1World Studios** mods can share custom frosted-glass Menu Themes (`"menuThemes"`) directly from one unified folder.

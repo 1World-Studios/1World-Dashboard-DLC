@@ -525,7 +525,7 @@ Pick any of the **21 built-in skins** as your `"base"` — either one of the **6
 1. Save `pack.json` and `my_sunset_mint.json`.
 2. In-game, press **`PageDown -> System -> Appearance & Theme Packs`**.
 3. Click **`Reload Theme Packs`** to scan your new file.
-4. Use **`Menu Theme Pack`** at the top of `Appearance & Theme Packs` to switch from **`1World Originals`** / **`HUD Styles`** to your pack, then cycle **`Menu Theme`** right below it — your new **`Sunset Mint`** skin previews live across the entire Quick Menu, Quick Nav, Draggable Editor Toolbar, Floating Capsules, **Built-In Diagnostic Console (`F8`)**, and custom frosted-glass pointer cursor immediately! *(Your custom pointer cursor automatically matches your `bgTop`, `accent1`, and `accent2` colors — or you can fine-tune it directly using `"cursorFill"`, `"cursorBorder"`, and `"cursorAccent"` inside `"colors"`, and optionally fine-tune `F8` console log colors using a `"console"` object!)*
+4. Use **`Menu Theme Pack`** at the top of `Appearance & Theme Packs` to switch from **`1World Originals`** / **`HUD Styles`** to your pack, then cycle **`Menu Theme`** right below it — your new **`Sunset Mint`** skin previews live across the entire Quick Menu, Quick Nav, Draggable Editor Toolbar, Floating Capsules, **Built-In Diagnostic Console (`~`)**, and custom frosted-glass pointer cursor immediately! *(Your custom pointer cursor automatically matches your `bgTop`, `accent1`, and `accent2` colors — or you can fine-tune it directly using `"cursorFill"`, `"cursorBorder"`, and `"cursorAccent"` inside `"colors"`, and optionally fine-tune `~` console log colors using a `"console"` object!)*
 5. Keep tweaking colors in Notepad/VS Code, click **`Reload Theme Packs`**, and watch the menu and cursor repaint live without restarting the game!
 
 ### Full Custom Palette & Menu-Only DLC Packs
@@ -533,7 +533,7 @@ Pick any of the **21 built-in skins** as your `"base"` — either one of the **6
 - **Want a full 24-slot reference to copy?** Open **`StarterPack\menu_themes\luxury_brass_menu.json`** (`Brass Salon`) — every single property (`bgTop`, `bgBot`, `sheenTop`, `sheenBot`, `rim`, `specTop`, `accent1`, `accent2`, `inkOnAccent`, `text`, `muted`, `dim`, `divider`, `rowFill`, `hovFill`, `selFill`, `chipBg`, `chipActBg`, `descBg`, `warn`, `gold`, plus optional `cursorFill`, `cursorBorder`, `cursorAccent`) is commented line-by-line, and supports reusable `"$palette"` color variables just like HUD themes.
 - **Want a quick-start minimal override example?** Open **`StarterPack\menu_themes\holo_vector_menu.json`** (`Holo Glass`).
 - **Menu-Only Packs:** You do **not** need a `"themes"` array if you only want to release a pack of Menu Themes! A `pack.json` with just `"apiVersion": 1`, `"id"`, `"name"`, and `"menuThemes": [...]` loads cleanly without cluttering the dashboard `[P] PACK` selector.
-- **Future-Proof Across 1World Studios Mods (Including the `F8` Diagnostic Console):** Because `"menuThemes"` define semantic frosted-glass colors and geometry rather than specific tabs or buttons, **every `"menuThemes"` entry you put in `plugins\1World-Themes\` automatically works across `1World-Dashboard` (`v4.1.0+`), the built-in `1World Diagnostic Console` (`F8`, `v4.3.0+`), and upcoming 1World Studios mods too!** Each mod simply loads the sections it uses (`"themes"` for Dashboard HUDs, `"menuThemes"` for menus, capsules, console, and cursors). *(Older `plugins\1World-Dashboard-Themes\` folders still load cleanly as a backwards-compatible fallback.)*
+- **Future-Proof Across 1World Studios Mods (Including the `~` Diagnostic Console):** Because `"menuThemes"` define semantic frosted-glass colors and geometry rather than specific tabs or buttons, **every `"menuThemes"` entry you put in `plugins\1World-Themes\` automatically works across `1World-Dashboard` (`v4.1.0+`), the built-in `1World Diagnostic Console` (`~`, `v4.3.0+`), and upcoming 1World Studios mods too!** Each mod simply loads the sections it uses (`"themes"` for Dashboard HUDs, `"menuThemes"` for menus, capsules, console, and cursors). *(Older `plugins\1World-Dashboard-Themes\` folders still load cleanly as a backwards-compatible fallback.)*
 
 ### Menu Theme Design Tips (Glass Alpha & Text Contrast)
 
@@ -629,7 +629,7 @@ If you are drawing custom PNG graphics:
 
 ## Part 4: Troubleshooting & Common Mistakes
 
-If your pack doesn't show up or a widget/menu theme looks wrong after clicking **`System -> Appearance & Theme Packs -> Reload Theme Packs`**, press **`F8`** in-game to open the **1World Diagnostic Console** (you can even click **`Actions ▾ -> [Dashboard] Reload Theme Packs`** or type `reload` right inside the console!) or open **`plugins\1World-Dashboard.log`** in Notepad and search for **`ThemeDLC`**. The loader prints the exact filename, line number, column, and a plain-English fix hint for every problem!
+If your pack doesn't show up or a widget/menu theme looks wrong after clicking **`System -> Appearance & Theme Packs -> Reload Theme Packs`**, press **`~` (Tilde)** in-game to open the **1World Diagnostic Console** (you can even click **`Actions ▾ -> [Dashboard] Reload Theme Packs`** or type `reload` right inside the console!) or open **`plugins\1World-Dashboard.log`** in Notepad and search for **`ThemeDLC`**. The loader prints the exact filename, line number, column, and a plain-English fix hint for every problem!
 
 | Symptom | Most Likely Cause & Fix |
 | :--- | :--- |
@@ -789,7 +789,7 @@ Every menu theme JSON object inside `"menuThemes"` (either as a relative `.json`
 | `swatch` | color | `accent1` | Preview dot color shown next to the theme name in `Appearance & Theme Packs -> Menu Theme`. |
 | `palette` | object | `{}` | Optional named color variables (referenced inside `colors` using `"$key"`). |
 | `colors` | object | `{}` | Any subset of the 24 color slots below (all omitted slots inherit from `base`; cursor slots auto-derive from `bgTop`/`accent1`/`accent2` if omitted). |
-| `console` | object | *(auto-derived)* | Optional `v4.3.0+` color overrides for the **1World Diagnostic Console (`F8`)** log area (omitted keys auto-derive cleanly from your menu colors). |
+| `console` | object | *(auto-derived)* | Optional `v4.3.0+` color overrides for the **1World Diagnostic Console (`~`)** log area (omitted keys auto-derive cleanly from your menu colors). |
 
 #### Menu Theme `"colors"` Slots
 
@@ -812,9 +812,9 @@ Every menu theme JSON object inside `"menuThemes"` (either as a relative `.json`
 | `cursorBorder` | Crisp luminous outer rim of the custom pointer cursor *(optional — auto-derived from `accent1` if omitted)*. |
 | `cursorAccent` | Secondary inner-notch bevel glint on the custom pointer cursor *(optional — auto-derived from `accent2` if omitted)*. |
 
-#### Optional `"console"` Overrides *(1World Diagnostic Console `F8`, `v4.3.0+`)*
+#### Optional `"console"` Overrides *(1World Diagnostic Console `~`, `v4.3.0+`)*
 
-Every `"menuThemes"` entry automatically themes the `F8` Diagnostic Console with zero extra JSON. If you want custom terminal/log colors, add an optional `"console"` object (or place the `console*` keys directly inside `"colors"`):
+Every `"menuThemes"` entry automatically themes the `~` Diagnostic Console with zero extra JSON. If you want custom terminal/log colors, add an optional `"console"` object (or place the `console*` keys directly inside `"colors"`):
 
 | Key *(or Alias)* | Where It Appears |
 | :--- | :--- |
